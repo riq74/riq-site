@@ -173,152 +173,42 @@
     });
   }
 
-  const asciiImage = workbench.querySelector('[data-ascii-image]');
-  const asciiControl = workbench.querySelector('#ascii-detalhe');
-  const asciiMode = workbench.querySelector('#ascii-modo');
-  const asciiColor = workbench.querySelector('#ascii-colorido');
-  const asciiArt = workbench.querySelector('[data-ascii-art]');
-  const asciiDisplay = asciiArt.parentElement;
-  const asciiFeedback = workbench.querySelector('[data-ascii-feedback]');
-  const asciiValue = panels[1].querySelector('[data-demo-value]');
-  const asciiEnlarge = workbench.querySelector('[data-ascii-enlarge]');
-  const asciiDialog = document.querySelector('[data-ascii-dialog]');
-  const asciiLarge = asciiDialog.querySelector('[data-ascii-large]');
-  const ramps = {
-    standard: ' .:-=+*#%@',
-    detailed: " .'\x60^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLOQ0OZmwqpdbkhao*#MW&8%B@$",
-    blocks: ' ░▒▓█',
-    simple: ' .-+*#',
-    binary: ' 01',
-  };
-  const brailleBits = [[1, 8], [2, 16], [4, 32], [64, 128]];
-
-  function fitAsciiPreview() {
-    if (!asciiDisplay.clientWidth || !asciiArt.offsetWidth || !asciiArt.offsetHeight) return;
-    // Measure the rendered glyphs, including fallback fonts for Braille and blocks.
-    const width = (asciiDisplay.clientWidth - 12) / asciiArt.offsetWidth;
-    const height = (asciiDisplay.clientHeight - 12) / asciiArt.offsetHeight;
-    asciiArt.style.setProperty('--ascii-fit', Math.max(0, Math.min(1.25, width, height)));
+  const typeInput = workbench.querySelector('#tipografia-texto');
+  const typePreview = workbench.querySelector('[data-type-preview]');
+  const typeLetters = new Map();
+  for (const letter of window.streetCollection?.letters ?? []) {
+    if (!typeLetters.has(letter.char)) typeLetters.set(letter.char, []);
+    typeLetters.get(letter.char).push(letter);
   }
 
-  function asciiGrid(context, braille) {
-    const style = getComputedStyle(asciiArt);
-    context.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
-    const glyph = braille ? '⣿' : asciiMode.value === 'blocks' ? '█' : 'M';
-    const cellRatio = context.measureText(glyph).width / parseFloat(style.lineHeight);
-    const rowsPerColumn = asciiImage.naturalHeight / asciiImage.naturalWidth * cellRatio;
-    const requested = Number(asciiControl.value);
-    const columns = Math.max(1, Math.min(requested, Math.floor(Number(asciiControl.max) / rowsPerColumn)));
-    const rows = Math.max(1, Math.min(Number(asciiControl.max), Math.round(columns * rowsPerColumn)));
-    return { columns, rows };
-  }
-
-  function renderAscii() {
-    if (!asciiImage.complete || !asciiImage.naturalWidth) return;
-    const braille = asciiMode.value === 'braille';
-    const ramp = ramps[asciiMode.value];
-    const canvas = document.createElement('canvas');
-
-    try {
-      const context = canvas.getContext('2d');
-      const { columns, rows } = asciiGrid(context, braille);
-      canvas.width = columns * (braille ? 2 : 1);
-      canvas.height = rows * (braille ? 4 : 1);
-      context.drawImage(asciiImage, 0, 0, canvas.width, canvas.height);
-      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
-      const lines = [];
-
-      function lightness(x, y) {
-        const offset = (y * canvas.width + x) * 4;
-        const luma = pixels[offset] * 0.2126 + pixels[offset + 1] * 0.7152 + pixels[offset + 2] * 0.0722;
-        return Math.max(0, Math.min(1, (luma / 255 - 0.06) * 1.18)) * pixels[offset + 3] / 255;
-      }
-
-      for (let row = 0; row < rows; row++) {
-        let line = '';
-        for (let column = 0; column < columns; column++) {
-          if (!braille) {
-            line += ramp[Math.round(lightness(column, row) * (ramp.length - 1))];
-            continue;
-          }
-          let bits = 0;
-          for (let dy = 0; dy < 4; dy++) {
-            for (let dx = 0; dx < 2; dx++) {
-              if (lightness(column * 2 + dx, row * 4 + dy) > 0.19 + ((dx + dy) % 2) * 0.12) {
-                bits |= brailleBits[dy][dx];
-              }
-            }
-          }
-          line += String.fromCharCode(0x2800 + bits);
+  function renderType() {
+    const text = typeInput.value.normalize('NFD').replace(/\p{M}/gu, '')
+      .toUpperCase().replace(/[^A-Z ]/g, '').slice(0, typeInput.maxLength).trim();
+    const words = text.split(/\s+/).filter(Boolean);
+    typePreview.replaceChildren();
+    typePreview.setAttribute('aria-label', text ? 'Colagem: ' + text : 'Colagem vazia');
+    for (const word of words) {
+      const group = document.createElement('span');
+      for (const char of word) {
+        const options = typeLetters.get(char);
+        if (!options?.length) {
+          group.append(char);
+          continue;
         }
-        lines.push(line);
+        const letter = options[Math.floor(Math.random() * options.length)];
+        const image = document.createElement('img');
+        image.src = 'tipografia-de-rua/' + letter.dataUrl;
+        image.alt = '';
+        image.width = letter.width;
+        image.height = letter.height;
+        group.append(image);
       }
-
-      if (asciiColor.checked) {
-        const colored = document.createDocumentFragment();
-        for (const [row, line] of lines.entries()) {
-          let run = '';
-          let color = '';
-          function appendRun() {
-            if (!run) return;
-            if (!color) { colored.append(run); return; }
-            const span = document.createElement('span');
-            span.style.color = color;
-            span.textContent = run;
-            colored.append(span);
-          }
-          for (let column = 0; column < columns; column++) {
-            const glyph = line[column];
-            const x = braille ? column * 2 + 1 : column;
-            const y = braille ? row * 4 + 2 : row;
-            const offset = (y * canvas.width + x) * 4;
-            const tone = channel => Math.min(255, Math.round(pixels[offset + channel] / 16) * 16);
-            const next = glyph === ' ' || glyph === '\u2800' ? '' :
-              'rgb(' + tone(0) + ' ' + tone(1) + ' ' + tone(2) + ')';
-            if (next !== color) { appendRun(); run = ''; color = next; }
-            run += glyph;
-          }
-          appendRun();
-          if (row < rows - 1) colored.append('\n');
-        }
-        asciiArt.replaceChildren(colored);
-      } else {
-        asciiArt.textContent = lines.join('\n');
-      }
-      asciiDisplay.setAttribute('aria-label', asciiImage.alt + ' convertida em ' + asciiMode.options[asciiMode.selectedIndex].textContent);
-      const description = columns + ' colunas';
-      asciiValue.textContent = description;
-      asciiControl.setAttribute('aria-valuetext', description + ' por ' + rows + ' linhas');
-      asciiEnlarge.hidden = typeof asciiDialog.showModal !== 'function';
-      asciiFeedback.hidden = true;
-      fitAsciiPreview();
-    } catch {
-      showAsciiError();
+      typePreview.append(group);
     }
   }
 
-  function showAsciiError() {
-    asciiFeedback.textContent = 'Não foi possível converter a imagem. Tente outra foto.';
-    asciiFeedback.hidden = false;
-  }
-
-  asciiImage.addEventListener('load', renderAscii);
-  asciiImage.addEventListener('error', showAsciiError);
-  asciiControl.addEventListener('input', renderAscii);
-  asciiMode.addEventListener('change', renderAscii);
-  asciiColor.addEventListener('change', renderAscii);
-  new ResizeObserver(fitAsciiPreview).observe(asciiDisplay);
-  document.fonts?.ready.then(() => { if (!panels[1].hidden) renderAscii(); });
-  asciiEnlarge.addEventListener('click', () => {
-    const content = document.createRange();
-    content.selectNodeContents(asciiArt);
-    asciiLarge.replaceChildren(content.cloneContents());
-    asciiDialog.showModal();
-    const scroll = asciiLarge.parentElement;
-    scroll.scrollLeft = scroll.scrollTop = 0;
-  });
-  connectPhotoPicker(workbench.querySelector('[data-ascii-choose]'), workbench.querySelector('[data-ascii-file]'),
-    asciiFeedback, data => { asciiImage.alt = 'Imagem escolhida'; asciiImage.src = data; }, 560);
+  typeInput.addEventListener('input', renderType);
+  workbench.querySelector('[data-type-shuffle]').addEventListener('click', renderType);
 
   const pixValue = workbench.querySelector('#pix-valor');
   const pixKey = workbench.querySelector('#pix-chave-demo');
@@ -408,7 +298,7 @@
       panels[at].hidden = !selected;
     });
     if (index !== 0) pauseRoute();
-    if (index === 1 && !asciiImage.hasAttribute('src')) asciiImage.src = riqBenchSamples.ascii;
+    if (panels[index].id === 'demo-tipografia' && !typePreview.firstChild) renderType();
     if (index === 2 && !qrPreview.firstChild) renderPix();
     if (panels[index].id === 'demo-escrita') {
       writing ??= import('./workbench-writing.mjs').catch(() => {
@@ -421,7 +311,8 @@
   }
 
   function panelFromHash() {
-    return panels.findIndex(panel => '#' + panel.id === location.hash);
+    const hash = location.hash === '#demo-ascii' ? '#demo-tipografia' : location.hash;
+    return panels.findIndex(panel => '#' + panel.id === hash);
   }
 
   tabs.setAttribute('role', 'tablist');
