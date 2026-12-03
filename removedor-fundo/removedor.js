@@ -668,7 +668,7 @@ async function loadEditor(file, item) {
     byId('editorDimensions').textContent = `${image.width} × ${image.height} px`;
     loadStatus.hidden = true;
     byId('mRefine').open = false;
-    byId('manualTools').open = false;
+    byId('manualTools').open = true;
     byId('editorFileOptions').open = false;
     byId('stageOptions').open = false;
     status(editorStatus, '');
@@ -711,9 +711,9 @@ function syncEditorButtons() {
   const heading = !selection
     ? state.choosing ? 'Como você quer recortar?' : 'Imagem pronta'
     : state.busy ? 'Preparando a imagem'
-    : selection.retry ? 'O recorte não terminou'
-    : reviewing ? 'Confira o recorte'
-    : drawing ? 'Desenhe na imagem' : 'Confira seu desenho';
+      : selection.retry ? 'O recorte não terminou'
+        : reviewing ? 'Confira o recorte'
+          : drawing ? 'Desenhe na imagem' : 'Confira seu desenho';
   const title = byId('editorAiTitle');
   if (title.textContent !== heading) title.textContent = heading;
   byId('editorChoices').hidden = Boolean(selection) || !state.choosing;
@@ -762,21 +762,23 @@ function syncEditorButtons() {
   byId('mEdge').disabled = state.busy || state.saving;
   byId('mEdge').value = String(selection?.edgeStrength ?? state.edgeStrength);
   byId('mWrap').setAttribute('aria-busy', String(state.busy));
-  byId('manualTools').hidden = Boolean(selection);
+  byId('manualTools').hidden = Boolean(selection) && !reviewing;
   byId('editorFileOptions').hidden = Boolean(selection) || byId('mSaveButton').hidden;
   byId('mNewImage').hidden = Boolean(selection);
 }
 
 function refreshEditor() {
   if (!editor) return;
-  byId('mPrevBtn').textContent = editor.preview ? 'Voltar à edição' : 'Pré-visualizar';
+  const prevBtn = byId('mPrevBtn');
+  prevBtn.textContent = editor.preview ? 'Voltar à edição' : 'Ver resultado';
+  prevBtn.setAttribute('aria-pressed', String(Boolean(editor.preview)));
   for (const [tool, id] of Object.entries(editorTools)) {
     const active = editor.selection ? tool === 'pan' && Boolean(editor.selection.pan) : editor.tool === tool;
     byId(id).classList.toggle('on', active);
     byId(id).setAttribute('aria-pressed', String(active));
   }
-  byId('slTol').style.display = editor.tool === 'wand' && !editor.selection ? 'grid' : 'none';
-  byId('slBrush').style.display = ['brush', 'eraser'].includes(editor.tool) && !editor.selection ? 'grid' : 'none';
+  byId('slTol').style.display = editor.tool === 'wand' ? 'grid' : 'none';
+  byId('slBrush').style.display = ['brush', 'eraser'].includes(editor.tool) ? 'grid' : 'none';
   byId('mWrap').dataset.panning = String(editor.selection ? Boolean(editor.selection.pan) : editor.tool === 'pan');
   syncEditorButtons();
   updateImage();
@@ -784,14 +786,19 @@ function refreshEditor() {
 }
 
 function setTool(tool) {
-  if (!editor || editor.saving) return;
+  if (!editor || editor.saving || editor.busy) return;
   if (tool === 'pan' && editor.selection) {
     editor.selection.pan = !editor.selection.pan;
     refreshEditor();
     return;
   }
-  endSelection();
-  editor.tool = tool;
+  const hadSelection = Boolean(editor.selection);
+  if (editor.selection?.mask && !editor.selection.retry) {
+    applySelection();
+  } else {
+    endSelection();
+  }
+  editor.tool = !hadSelection && editor.tool === tool ? null : tool;
   editor.preview = false;
   refreshEditor();
 }
@@ -904,12 +911,22 @@ function drawEditor() {
   const { x, y, scale } = view;
   const width = originalCanvas.width * scale;
   const height = originalCanvas.height * scale;
+  const refineGhost = showingResult
+    && Boolean(editor.selection?.mask)
+    && byId('mRefine').open
+    && (editor.selection.tool === 'keep' || editor.selection.tool === 'remove');
   if (showingResult) {
     canvasCtx.save();
     if (frame) {
       canvasCtx.beginPath();
       canvasCtx.rect(x + frame.x * scale, y + frame.y * scale, frame.width * scale, frame.height * scale);
       canvasCtx.clip();
+    }
+    if (refineGhost) {
+      canvasCtx.save();
+      canvasCtx.globalAlpha = 0.28;
+      canvasCtx.drawImage(originalCanvas, x, y, width, height);
+      canvasCtx.restore();
     }
     canvasCtx.drawImage(displayCanvas, x, y, width, height);
     canvasCtx.restore();
@@ -1101,10 +1118,11 @@ function startSelection(mode) {
   }
 }
 
-async function runSelection() {
+async function runSelection({ preserveOnPoint = true } = {}) {
   const state = editor;
   const selection = state?.selection;
   if (!selection || state.busy || batchBusy || (selection.mode === 'guided' && !selection.confirmed)) return;
+  const prevMask = preserveOnPoint ? selection.mask : null;
   state.busy = true;
   selection.retry = false;
   selection.comparing = false;
@@ -1117,7 +1135,16 @@ async function runSelection() {
       if (editor === state && state.selection === selection) status(editorStatus, message);
     });
     if (editor !== state || state.selection !== selection) return;
-    selection.mask = scaleAiMask(mask, state.rgba.width, state.rgba.height, state.original);
+    const nextMask = scaleAiMask(mask, state.rgba.width, state.rgba.height, state.original);
+    const lastPoint = points.at(-1);
+    if (prevMask && lastPoint && prevMask.length === nextMask.length) {
+      if (lastPoint[2] === 1) {
+        for (let i = 0; i < nextMask.length; i++) nextMask[i] = Math.max(prevMask[i], nextMask[i]);
+      } else {
+        for (let i = 0; i < nextMask.length; i++) nextMask[i] = Math.min(prevMask[i], nextMask[i]);
+      }
+    }
+    selection.mask = nextMask;
     if (selection.tool === 'circle') selection.tool = null;
     status(editorStatus, 'Gostou do resultado? Use este recorte para liberar o download.');
   } catch (error) {
@@ -1216,7 +1243,7 @@ canvas.addEventListener('pointerdown', event => {
     }
     return;
   }
-  if (editor.preview) return;
+  if (editor.preview || !editor.tool) return;
   const [x, y] = pixelPoint(point);
   undoSnapshot();
   syncEditorButtons();
@@ -1271,7 +1298,7 @@ canvas.addEventListener('wheel', event => {
 
 window.addEventListener('keydown', event => {
   if (!editor || !byId('tab-manual').classList.contains('active')
-      || event.target.closest?.('input, textarea, button, select, [contenteditable], [role="button"]')) return;
+    || event.target.closest?.('input, textarea, button, select, [contenteditable], [role="button"]')) return;
   if (event.code === 'Space') {
     event.preventDefault();
     spaceHeld = true;
@@ -1369,19 +1396,32 @@ byId('mCompare').addEventListener('click', () => {
 });
 byId('mCancel').addEventListener('click', backFromPreview);
 byId('mRetry').addEventListener('click', runSelection);
+byId('mRefine').addEventListener('toggle', () => {
+  if (!byId('mRefine').open && editor?.selection && ['keep', 'remove'].includes(editor.selection.tool)) {
+    editor.selection.tool = null;
+    status(editorStatus, '');
+    refreshEditor();
+    return;
+  }
+  drawEditor();
+});
 for (const [id, tool] of [['mKeepPoint', 'keep'], ['mRemovePoint', 'remove']]) {
   byId(id).addEventListener('click', () => {
     if (!editor?.selection) return;
-    editor.selection.tool = tool;
+    const deselecting = editor.selection.tool === tool;
+    editor.selection.tool = deselecting ? null : tool;
     editor.selection.pan = false;
     editor.selection.comparing = false;
-    status(editorStatus, tool === 'keep' ? 'Toque em uma parte que deve ficar.' : 'Toque em uma parte que deve sair.');
+    status(
+      editorStatus,
+      deselecting ? '' : (tool === 'keep' ? 'Toque em uma parte que deve ficar.' : 'Toque em uma parte que deve sair.')
+    );
     refreshEditor();
   });
 }
 byId('mUndoPoint').addEventListener('click', () => {
   editor.selection.points.pop();
-  runSelection();
+  runSelection({ preserveOnPoint: false });
 });
 byId('mSaveBatch').addEventListener('click', () => mSave(true));
 byId('mZoomIn').addEventListener('click', () => zoomAt(canvas.width / 2, canvas.height / 2, 1.25));

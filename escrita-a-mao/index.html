@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR" data-default-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff1f9" data-light="#eff1f9" data-dark="#15182a">
+  <title>Escrita à mão | RIQ</title>
+  <meta name="description" content="Veja um modelo de escrita manuscrita gerar movimentos de caneta ao vivo no navegador.">
+  <link rel="canonical" href="https://riq.ia.br/escrita-a-mao/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Escrita à mão | RIQ">
+  <meta property="og:description" content="Veja um modelo de escrita manuscrita gerar movimentos de caneta ao vivo no navegador.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://riq.ia.br/escrita-a-mao/">
+  <meta property="og:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Logotipo do site RIQ">
+  <meta property="og:site_name" content="RIQ">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Escrita à mão | RIQ">
+  <meta name="twitter:description" content="Veja um modelo de escrita manuscrita gerar movimentos de caneta ao vivo no navegador.">
+  <meta name="twitter:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
+  <meta name="twitter:image:alt" content="Logotipo do site RIQ">
+  <link rel="icon" href="../Logo-RIQ-S-Fundo.png" type="image/png">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="estudio.css">
+  <script src="../shared/theme.js"></script>
+  <script type="module" src="estudio.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-bar">
+    <a class="brand" href="../index.html">
+      <img src="../Logo-RIQ-S-Fundo.png" alt="" width="30" height="30">
+      <span>riq<span class="brand-domain">.ia.br</span></span>
+    </a>
+    <nav aria-label="Navegação do site">
+      <a href="../index.html#oficina">Oficina</a>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="studio" tabindex="-1">
+    <header class="studio-heading">
+      <h1>Escrita à mão<span aria-hidden="true">.</span></h1>
+      <p>Digite um texto e veja a caneta escrevê-lo ao vivo, traço por traço.</p>
+    </header>
+    <noscript><p>Ative o JavaScript para usar o estúdio de escrita.</p></noscript>
+    <p id="startup-error" class="notice" role="alert" hidden>O estúdio não carregou. Abra a página por um servidor local ou pelo GitHub Pages e recarregue.</p>
+
+    <div class="workspace" id="workspace">
+      <section class="panel editor" aria-labelledby="edit-title">
+        <div class="panel-heading">
+          <h2 id="edit-title"><label for="text">Seu texto</label></h2>
+          <button type="button" class="quiet" id="generate"><span aria-hidden="true">✦</span> Sortear frase</button>
+        </div>
+        <textarea id="text" rows="4" maxlength="6000" placeholder="Escreva ou cole algo aqui…" aria-describedby="char-limit">Às vezes, uma frase muda o dia.
+João trouxe café, pão e açúcar.</textarea>
+        <div class="editor-foot">
+          <button type="button" id="clear" class="text-button">Limpar</button>
+          <span id="char-limit"><span id="count">0</span> / 6.000</span>
+        </div>
+        <button type="button" id="write" class="primary write-button" aria-keyshortcuts="Control+Enter Meta+Enter">Escrever</button>
+      </section>
+
+      <section class="panel preview" aria-labelledby="preview-title">
+        <div class="preview-bar">
+          <h2 id="preview-title" tabindex="-1">Prévia <span id="sheet-format">A4</span></h2>
+          <div class="preview-actions">
+            <a class="mobile-jump" href="#controls-title">Ajustes</a>
+            <button type="button" id="pause" class="quiet" hidden>Pausar</button>
+            <button type="button" id="reroll" class="quiet" hidden><span aria-hidden="true">↻</span> Novo traço</button>
+          </div>
+        </div>
+        <div class="desk" id="desk" data-paper="ruled" data-format="a4">
+          <svg class="sheet" id="sheet" role="img" aria-label="Prévia manuscrita da página 1" width="794" height="1123" viewBox="0 0 794 1123">
+            <g id="paper-layer"></g>
+            <g id="ink-layer" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+            <circle id="pen-tip" r="3.3" fill="#344a91" opacity=".38" hidden></circle>
+          </svg>
+          <p class="desk-message" id="desk-message">Preparando o papel…</p>
+        </div>
+        <p class="activity" id="activity" role="status"></p>
+        <div class="preview-footer">
+          <div class="preview-state">
+            <p id="page-status" aria-live="polite">Página 1 de 1</p>
+            <div id="pagination" role="group" aria-label="Navegação da prévia" hidden>
+              <button type="button" id="previous" aria-label="Página anterior">‹</button>
+              <button type="button" id="next" aria-label="Próxima página">›</button>
+            </div>
+          </div>
+          <div class="exports" role="group" aria-label="Exportar composição">
+            <button type="button" id="download-svg" disabled>SVG</button>
+            <button type="button" id="print" disabled>Imprimir / PDF</button>
+            <button type="button" id="download-png" class="primary" disabled><span aria-hidden="true">↓</span> Baixar PNG</button>
+          </div>
+        </div>
+        <p id="notice" class="notice" role="status" hidden></p>
+      </section>
+
+      <section class="panel controls" aria-labelledby="controls-title">
+        <div class="panel-heading">
+          <h2 id="controls-title" tabindex="-1">Traço e papel</h2>
+          <button type="button" class="text-button" id="reset">Restaurar ajustes</button>
+        </div>
+        <div class="control">
+          <label for="writer">Estilo de escrita</label>
+          <select id="writer">
+            <option value="sam">Cursiva</option>
+            <option value="tp7qm">Arredondada</option>
+            <option value="9uis5">Letra de forma</option>
+            <option value="54psw">Compacta</option>
+          </select>
+        </div>
+        <div class="control range-control">
+          <label for="legibility">Legibilidade</label>
+          <output id="legibility-value" for="legibility">78%</output>
+          <input type="range" id="legibility" min="0" max="100" value="78">
+        </div>
+        <div class="control range-control">
+          <label for="speed">Velocidade da caneta</label>
+          <output id="speed-value" for="speed">1×</output>
+          <input type="range" id="speed" min=".5" max="3" value="1" step=".25">
+        </div>
+        <div class="control-row">
+          <div class="control">
+            <label for="paper">Papel</label>
+            <select id="paper">
+              <option value="ruled">Pautado</option>
+              <option value="plain">Liso</option>
+              <option value="grid">Quadriculado</option>
+              <option value="dots">Pontilhado</option>
+              <option value="transparent">Transparente</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="format">Formato</label>
+            <select id="format">
+              <option value="a4">A4</option>
+              <option value="note">Bilhete (5:3)</option>
+              <option value="square">Quadrado (1:1)</option>
+              <option value="story">Story (9:16)</option>
+            </select>
+          </div>
+        </div>
+        <div class="ink-control">
+          <label for="ink">Cor da tinta</label>
+          <div class="ink-colors" role="group" aria-label="Cores da tinta">
+            <button type="button" data-color="#263c78" style="--ink:#263c78" aria-label="Azul" aria-pressed="true"></button>
+            <button type="button" data-color="#28232c" style="--ink:#28232c" aria-label="Preta" aria-pressed="false"></button>
+            <button type="button" data-color="#803c51" style="--ink:#803c51" aria-label="Bordô" aria-pressed="false"></button>
+            <button type="button" data-color="#2e6054" style="--ink:#2e6054" aria-label="Verde" aria-pressed="false"></button>
+            <input type="color" id="ink" value="#263c78" title="Escolher outra cor">
+          </div>
+        </div>
+        <details>
+          <summary>Espessura, tamanho e alinhamento</summary>
+          <div class="control range-control">
+            <label for="weight">Espessura do traço</label>
+            <output id="weight-value" for="weight">2,4</output>
+            <input type="range" id="weight" min="1" max="5" value="2.4" step=".2">
+          </div>
+          <div class="control range-control">
+            <label for="size">Tamanho da letra</label>
+            <output id="size-value" for="size">56</output>
+            <input type="range" id="size" min="24" max="104" value="56">
+          </div>
+          <div class="control range-control">
+            <label for="leading">Entrelinhas</label>
+            <output id="leading-value" for="leading">145%</output>
+            <input type="range" id="leading" min="120" max="190" value="145" step="5">
+          </div>
+          <div class="control">
+            <label for="align">Alinhamento</label>
+            <select id="align">
+              <option value="left">À esquerda</option>
+              <option value="center">Ao centro</option>
+              <option value="right">À direita</option>
+            </select>
+          </div>
+        </details>
+        <a class="mobile-jump" href="#preview-title">Ver prévia</a>
+      </section>
+    </div>
+    <footer class="studio-footer">
+      <span>O modelo roda no navegador. O texto fica neste dispositivo.</span>
+      <details>
+        <summary>Modelo e créditos</summary>
+        <p>Trajetórias geradas com <a href="https://github.com/greydanus/pengpt">PenGPT</a>, de Sam Greydanus.
+          O estúdio acrescenta os diacríticos do português durante a escrita. <a href="vendor/PenGPT-LICENSE.txt">Licença Apache 2.0</a>.</p>
+      </details>
+    </footer>
+  </main>
+  <div id="print-pages" aria-hidden="true"></div>
+</body>
+</html>

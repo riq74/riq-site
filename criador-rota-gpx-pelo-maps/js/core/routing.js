@@ -427,7 +427,7 @@ export function routeLengthKm(points) {
  * @param {Function} [options.fetchImpl] fetch injetado (testes).
  * @param {AbortSignal} [options.signal]
  * @param {number} [options.timeoutMs=30000]
- * @returns {Promise<{ok:boolean, profile:string, source?:string, routes:object[], error?:string, attempts?:string[], reducedFrom?:number}>}
+ * @returns {Promise<{ok:boolean, profile:string, source?:string, routes:Array<{points:Array<{lat:number,lng:number,ele?:number}>}>, error?:string, attempts?:string[], reducedFrom?:number}>}
  */
 export async function fetchRoute(options) {
   const opts = options || {};
@@ -529,6 +529,7 @@ export async function fetchRoute(options) {
   const providers = profile === "driving" ? ["osrm", "valhalla", "brouter"] : ["valhalla", "brouter"];
 
   for (const provider of providers) {
+    if (opts.signal?.aborted) break;
     try {
       if (provider === "osrm") {
         const url = buildOsrmUrl(reduced, { alternatives: alternatives });

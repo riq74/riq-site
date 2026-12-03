@@ -1,0 +1,135 @@
+/* Identidade da página inicial, compartilhada com a oficina RIQ. */
+.home {
+  color: #e8eef8;
+  background-color: #05080e;
+  background-image:
+    radial-gradient(ellipse at 18% 0%, rgba(56, 189, 248, .12), transparent 45%),
+    radial-gradient(ellipse at 84% 30%, rgba(216, 240, 87, .06), transparent 42%),
+    url("../assets/home-stars.svg");
+  background-size: auto, auto, 68rem auto;
+  background-attachment: fixed;
+}
+
+.home-head {
+  width: min(1120px, calc(100% - 32px));
+  margin: 14px auto 0;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 999px;
+  background: rgba(10, 17, 32, .86);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 16px 40px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(22px);
+}
+
+.home .logo {
+  border-color: rgba(56, 189, 248, .5);
+  color: #5cc9fa;
+  background: rgba(56, 189, 248, .1);
+}
+
+.home-main {
+  width: min(1120px, calc(100% - 48px));
+  padding: clamp(44px, 6vw, 80px) 0 56px;
+}
+
+.home-intro {
+  padding-bottom: clamp(12px, 3vw, 28px);
+}
+
+.home-intro h1 {
+  font-size: clamp(38px, 5.5vw, 70px);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  color: #f1f5fc;
+}
+
+.home-intro p {
+  margin-top: 20px;
+  color: #c7d2e2;
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.55;
+}
+
+.home .create-card,
+.home .project-card,
+.home .empty,
+.home-route-example,
+.home-footer {
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: linear-gradient(155deg, rgba(25, 35, 52, .86), rgba(8, 15, 27, .92));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 18px 45px rgba(0, 0, 0, .25);
+  border-radius: 18px;
+}
+
+.home .create-card {
+  padding: clamp(20px, 2.8vw, 30px);
+}
+
+.home .create-card h2,
+.home #projects-title {
+  color: #edf3fb;
+  letter-spacing: -.02em;
+}
+
+.home .btn {
+  border-radius: 999px;
+  border-color: rgba(255, 255, 255, .2);
+}
+
+.home .create-card .btn:not(.ghost):not(.sm) {
+  color: #0a0d0a;
+  background: linear-gradient(180deg, #ecff90, #d8f057 48%, #aecc1e 53%, #d8f057);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.home .create-card .btn:disabled {
+  opacity: .55;
+}
+
+.home .input,
+.home textarea {
+  border-color: rgba(255, 255, 255, .18);
+  background: rgba(3, 8, 15, .72);
+  color: #e8eef8;
+}
+
+.home :is(button, a, input, textarea):focus-visible {
+  outline: 2px solid #d8f057;
+  outline-offset: 3px;
+}
+
+.home-route-example figcaption {
+  color: #e8eef8;
+}
+
+@media (max-width: 640px) {
+  .home-head {
+    border-radius: 22px;
+    padding: 10px 12px;
+  }
+  .home-main {
+    width: calc(100% - 32px);
+    padding-top: 38px;
+  }
+  .home-intro h1 {
+    font-size: clamp(36px, 10vw, 48px);
+  }
+  .home .create-card {
+    padding: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home { background-attachment: scroll; }
+}
+
+/* O símbolo do cabeçalho usa a marca do próprio editor. */
+.home .home-head .logo {
+  background: transparent url("./favicon.png") center / contain no-repeat;
+  border: 0;
+}
+.home .home-head .logo svg { visibility: hidden; }
+
+/* O mapa permanece visível também atrás do painel flutuante. */
+.study-editor.study-panel-open .ed-stage { right: 0; }

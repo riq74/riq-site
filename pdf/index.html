@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#05080e">
+  <title>Ferramentas de PDF | RIQ</title>
+  <meta name="description" content="Junte, comprima, divida, organize e converta PDFs no navegador. Seus arquivos ficam no seu dispositivo.">
+  <link rel="canonical" href="https://riq.ia.br/pdf/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Ferramentas de PDF | RIQ">
+  <meta property="og:description" content="Junte, comprima, divida, organize e converta PDFs no navegador. Seus arquivos ficam no seu dispositivo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://riq.ia.br/pdf/">
+  <meta property="og:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Logotipo do site RIQ">
+  <meta property="og:site_name" content="RIQ">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ferramentas de PDF | RIQ">
+  <meta name="twitter:description" content="Junte, comprima, divida, organize e converta PDFs no navegador. Seus arquivos ficam no seu dispositivo.">
+  <meta name="twitter:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
+  <meta name="twitter:image:alt" content="Logotipo do site RIQ">
+  <link rel="icon" href="../Logo-RIQ-S-Fundo.png">
+  <link rel="stylesheet" href="../css/redesign.css">
+  <link rel="stylesheet" href="pdf.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body class="pdf-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="field" aria-hidden="true">
+    <div class="field__clip">
+      <div class="field__stars"></div>
+      <div class="field__stars field__stars--dense"></div>
+      <div class="field__glow field__glow--top"></div>
+      <div class="field__mesh"></div>
+    </div>
+  </div>
+  <header class="dock">
+    <div class="dock__inner glass glass--blur">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark"><img src="../Logo-RIQ-S-Fundo.png" alt="" width="28" height="28"></span>
+        <span>riq<span class="brand__domain">.ia.br</span></span>
+        <span class="brand__dot" aria-hidden="true"></span>
+      </a>
+      <a class="pill-btn" href="../index.html#oficina">Voltar à oficina</a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="pdf-shell">
+    <header class="pdf-hero">
+      <div>
+        <h1 class="hero__title">Ferramentas<br>de PDF<span class="hero-period">.</span></h1>
+        <p>Edite e converta arquivos aqui mesmo. Tudo é processado no seu dispositivo. Nenhum arquivo é enviado a um servidor.</p>
+      </div>
+      <div class="pdf-illustration" aria-hidden="true">
+        <div class="pdf-sheet pdf-sheet--back"></div>
+        <div class="pdf-sheet pdf-sheet--middle"></div>
+        <div class="pdf-sheet pdf-sheet--front"><span>PDF</span><i></i><i></i><i></i></div>
+      </div>
+    </header>
+
+    <div class="pdf-workbench glass">
+      <nav class="pdf-modes" aria-label="Ferramentas de PDF">
+        <a href="#juntar"><span class="pdf-mode-icon" aria-hidden="true"></span> Juntar PDF</a>
+        <a href="#comprimir"><span class="pdf-mode-icon" aria-hidden="true"></span> Comprimir PDF</a>
+        <a href="#dividir"><span class="pdf-mode-icon" aria-hidden="true"></span> Dividir PDF</a>
+        <a href="#organizar"><span class="pdf-mode-icon" aria-hidden="true"></span> Organizar PDF</a>
+        <a href="#remover"><span class="pdf-mode-icon" aria-hidden="true"></span> Remover páginas</a>
+        <a href="#girar"><span class="pdf-mode-icon" aria-hidden="true"></span> Girar PDF</a>
+        <a href="#imagem-para-pdf"><span class="pdf-mode-icon" aria-hidden="true"></span> Imagem para PDF</a>
+        <a href="#pdf-para-jpg"><span class="pdf-mode-icon" aria-hidden="true"></span> PDF para JPG</a>
+      </nav>
+      <section class="pdf-panel" aria-labelledby="modo-titulo">
+        <h2 id="modo-titulo">Juntar PDF</h2>
+        <p id="modo-descricao"></p>
+        <noscript>Ative o JavaScript para processar arquivos no navegador.</noscript>
+
+        <label class="pdf-drop" id="soltar">
+          <input id="arquivos" type="file" accept="application/pdf,.pdf" multiple>
+          <span class="pdf-drop-mark" aria-hidden="true">↑</span>
+          <strong id="selecionar">Escolher PDFs</strong>
+          <small>Você também pode soltar arquivos aqui.</small>
+        </label>
+        <p id="arquivo-atual" class="pdf-source" hidden></p>
+        <div id="opcoes" class="pdf-options" hidden></div>
+        <div class="pdf-toolbar">
+          <div id="controles-paginas" class="pdf-controls" hidden></div>
+          <div id="zoom-controles" class="pdf-zoom" hidden>
+            <button id="miniaturas-voltar" class="pill-btn pdf-strip-arrow" type="button" aria-label="Ver miniaturas anteriores" aria-controls="miniaturas" hidden>←</button>
+            <button id="miniaturas-avancar" class="pill-btn pdf-strip-arrow" type="button" aria-label="Ver próximas miniaturas" aria-controls="miniaturas" hidden>→</button>
+            <button id="zoom-miniaturas" class="pill-btn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg>
+              <span>Miniaturas <span id="zoom-nivel">1 de 3</span></span>
+            </button>
+          </div>
+        </div>
+        <ol id="miniaturas" class="pdf-items" aria-label="Arquivos e páginas" hidden></ol>
+
+        <footer class="pdf-actions">
+          <button id="executar" class="pill-btn pill-btn--lime" type="button" disabled>Juntar PDFs</button>
+          <button id="limpar" class="pill-btn" type="button" hidden>Limpar seleção</button>
+          <button id="cancelar" class="pill-btn" type="button" hidden>Cancelar</button>
+          <progress id="progresso" aria-label="Progresso do processamento" hidden></progress>
+          <p id="estado" role="status" aria-live="polite"></p>
+        </footer>
+
+        <section id="resultado" class="pdf-result" aria-labelledby="resultado-titulo" hidden>
+          <h3 id="resultado-titulo" tabindex="-1">Arquivo pronto</h3>
+          <p id="resultado-detalhe"></p>
+          <div class="pdf-controls">
+            <a id="baixar" class="pill-btn pill-btn--lime" download>Baixar arquivo</a>
+            <button id="compartilhar" class="pill-btn" type="button" hidden>Compartilhar arquivo</button>
+            <a id="abrir-resultado" class="pill-btn" target="_blank" rel="noopener" hidden>Abrir resultado</a>
+          </div>
+          <small id="ajuda-instagram" hidden>Se o Instagram bloquear o download, toque em ⋯ e escolha abrir no navegador. A seleção de arquivos é feita novamente no navegador externo.</small>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-panel glass glass--blur">
+      <div class="footer-panel__row">
+        <a class="footer-name" href="../index.html">Henrique Coelho<span>RIQ</span></a>
+        <nav class="footer-panel__contact" aria-label="Links do rodapé">
+          <a href="../curriculo.html">Currículo</a>
+          <a href="mailto:dev@riq.ia.br">E-mail</a>
+          <a href="https://linkedin.com/in/henrique-coelho01/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://instagram.com/riq74_" target="_blank" rel="noopener">Instagram</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="visualizar" aria-labelledby="visualizar-titulo">
+    <div class="pdf-modal">
+      <header>
+        <h2 id="visualizar-titulo"></h2>
+        <button id="visualizar-fechar" class="pill-btn" type="button" aria-label="Fechar prévia" autofocus>×</button>
+      </header>
+      <div id="visualizar-corpo" class="pdf-modal-image"></div>
+    </div>
+  </dialog>
+
+  <dialog id="senha">
+    <form method="dialog">
+      <h2>PDF protegido</h2>
+      <p id="arquivo-protegido"></p>
+      <label>Senha do PDF <input id="senha-valor" type="password" autocomplete="off"></label>
+      <div class="pdf-controls">
+        <button class="pill-btn pill-btn--lime" value="abrir" autofocus>Abrir PDF</button>
+        <button class="pill-btn" value="cancelar">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
