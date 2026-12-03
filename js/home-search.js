@@ -10,10 +10,10 @@
   const suggestions = [
     { title: 'Projetos', href: '#oficina', kind: 'Seção', detail: 'Índice da oficina' },
     { title: 'Bancada de teste', href: '#bancada', kind: 'Seção', detail: 'Demonstrações interativas' },
-    { title: 'Trabalho', href: 'trabalho.html', kind: 'Página', detail: 'Experiência e casos de trabalho' },
+    { title: 'Trabalho', href: '/trabalho/', kind: 'Página', detail: 'Experiência e casos de trabalho' },
     { title: 'Ferramentas', href: '#ferramentas', kind: 'Seção', detail: 'Ferramentas que uso' },
-    { title: 'Sobre', href: 'sobre.html', kind: 'Página', detail: 'Sobre Henrique Coelho' },
-    { title: 'Currículo', href: 'curriculo.html', kind: 'Página', detail: 'Experiência e formação profissional' },
+    { title: 'Sobre', href: '/sobre/', kind: 'Página', detail: 'Sobre Henrique Coelho' },
+    { title: 'Currículo', href: '/curriculo/', kind: 'Página', detail: 'Experiência e formação profissional' },
   ];
 
   function normalize(text) {
@@ -27,7 +27,7 @@
 
   function buildIndex() {
     const cases = [...document.querySelectorAll('.work-links a')].map(link => namedLink(link, 'Caso de trabalho'));
-    cases.push({ title: 'Fila de triagem para checkouts', href: 'trabalho.html#triagem', kind: 'Caso de trabalho' });
+    cases.push({ title: 'Fila de triagem para checkouts', href: '/trabalho/#triagem', kind: 'Caso de trabalho' });
 
     const projects = [...document.querySelectorAll('.project-card')].map(card => {
       const name = card.querySelector('.project-name');

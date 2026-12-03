@@ -1,35 +1,302 @@
 <!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="refresh" content="0; url=./removedor-fundo.html" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Removedor de fundo | RIQ</title>
-    <meta name="description" content="Recorte imagens e exporte em PNG direto no navegador. Os arquivos ficam no seu dispositivo.">
-    <link rel="canonical" href="https://riq.ia.br/removedor-fundo/removedor-fundo.html">
+<html lang="pt-BR" data-default-theme="dark">
+<head>
+  <base href="/removedor-fundo/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Removedor de fundo | RIQ</title>
+  <meta name="description" content="Recorte imagens e exporte em PNG direto no navegador. Os arquivos ficam no seu dispositivo.">
+  <link rel="canonical" href="https://riq.ia.br/removedor-fundo/">
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Removedor de fundo | RIQ">
-    <meta property="og:description" content="Recorte imagens e exporte em PNG direto no navegador. Os arquivos ficam no seu dispositivo.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://riq.ia.br/removedor-fundo/removedor-fundo.html">
-    <meta property="og:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1024">
-    <meta property="og:image:height" content="1024">
-    <meta property="og:image:alt" content="Logotipo do site RIQ">
-    <meta property="og:site_name" content="RIQ">
-    <meta property="og:locale" content="pt_BR">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Removedor de fundo | RIQ">
+  <meta property="og:description" content="Recorte imagens e exporte em PNG direto no navegador. Os arquivos ficam no seu dispositivo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://riq.ia.br/removedor-fundo/">
+  <meta property="og:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Logotipo do site RIQ">
+  <meta property="og:site_name" content="RIQ">
+  <meta property="og:locale" content="pt_BR">
 
-    <!-- X / Twitter -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Removedor de fundo | RIQ">
-    <meta name="twitter:description" content="Recorte imagens e exporte em PNG direto no navegador. Os arquivos ficam no seu dispositivo.">
-    <meta name="twitter:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
-    <meta name="twitter:image:alt" content="Logotipo do site RIQ">
-    <link rel="icon" type="image/png" sizes="64x64" href="../assets/icones/removedor-fundo.png" />
-  </head>
-  <body>
-    <p>Redirecionando para <a href="./removedor-fundo.html">Removedor de fundo</a>...</p>
-  </body>
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Removedor de fundo | RIQ">
+  <meta name="twitter:description" content="Recorte imagens e exporte em PNG direto no navegador. Os arquivos ficam no seu dispositivo.">
+  <meta name="twitter:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
+  <meta name="twitter:image:alt" content="Logotipo do site RIQ">
+  <meta name="theme-color" content="#060a10" data-light="#e9f0f1" data-dark="#060a10">
+  <link rel="icon" type="image/png" href="/assets/icones/removedor-fundo.png">
+  <script src="../shared/theme.js"></script>
+  <script src="../js/home.js"></script>
+  <link rel="stylesheet" href="../css/redesign.css">
+  <link rel="stylesheet" href="./removedor.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="./recorte-worker.js" defer></script>
+  <script src="./removedor.js" defer></script>
+</head>
+<body class="removedor-page" data-home-href="/">
+  <a class="skip-link" href="/removedor-fundo/#conteudo">Pular para o conteúdo</a>
+  <div class="field" aria-hidden="true">
+    <div class="field__clip">
+      <div class="field__stars"></div>
+      <div class="field__stars field__stars--dense"></div>
+      <div class="field__glow field__glow--top"></div>
+      <div class="field__glow field__glow--side"></div>
+      <div class="field__mesh"></div>
+      <div class="field__glow field__glow--base"></div>
+    </div>
+  </div>
+
+  <header class="dock">
+    <div class="dock__inner glass glass--blur">
+      <a class="brand" href="/">
+        <span class="brand__mark"><img src="../Logo-RIQ-S-Fundo.png" alt="" width="28" height="28"></span>
+        <span>riq<span class="brand__domain">.ia.br</span></span>
+        <span class="brand__dot" aria-hidden="true"></span>
+      </a>
+      <a class="dock__link" href="/">Voltar ao início</a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="workspace" tabindex="-1">
+    <div class="removedor-intro">
+      <div>
+        <h1>Removedor de fundo</h1>
+        <p>Recorte imagens e exporte em PNG. Os arquivos ficam no seu dispositivo.</p>
+      </div>
+      <span class="removedor-local">Processamento local</span>
+    </div>
+
+    <nav class="tab-bar" aria-label="Modo de trabalho">
+      <button class="tab-btn active" data-tab="manual" aria-pressed="true" aria-controls="tab-manual" onclick="switchTab('manual')">Uma imagem</button>
+      <button class="tab-btn" data-tab="batch" aria-pressed="false" aria-controls="tab-batch" onclick="switchTab('batch')">Várias imagens</button>
+    </nav>
+
+    <section class="tab-pane active" id="tab-manual" aria-label="Editor de imagem">
+      <button class="m-drop upload-area" id="mDrop" type="button" aria-label="Selecionar imagem para o editor">
+        <span class="upload-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 16l4-4 4 4 4-8 4 6"/><rect x="2" y="3" width="20" height="18" rx="2"/>
+          </svg>
+        </span>
+        <strong>Selecione uma imagem</strong>
+        <span>Ou arraste e solte aqui</span>
+        <small>JPG, PNG e WebP · até 16 MP</small>
+      </button>
+      <input type="file" id="mFileIn" accept="image/*" hidden>
+      <p id="manualLoadStatus" class="ai-status" role="status" hidden></p>
+
+      <div class="m-editor" id="mEditor" hidden>
+        <section class="panel editor-ai" aria-labelledby="editorAiTitle">
+          <h2 id="editorAiTitle" tabindex="-1">Como você quer recortar?</h2>
+          <div class="ai-bar" id="editorChoices">
+            <button class="tbtn ai-primary mode-card" id="mAuto">
+              <strong>Remover fundo automaticamente</strong>
+              <span>A ferramenta escolhe o que fica.</span>
+            </button>
+            <button class="tbtn mode-card" id="mCircle">
+              <strong>Circular o que fica</strong>
+              <span>Desenhe ao redor da pessoa ou do objeto.</span>
+            </button>
+          </div>
+          <p class="ai-status" id="editorStatus" role="status"></p>
+          <div class="selection-actions">
+            <button class="tbtn ai-primary" id="mConfirmTrace" hidden>Ver prévia do recorte</button>
+            <button class="tbtn ai-primary" id="mApply" hidden>Usar este recorte</button>
+            <button class="tbtn ai-primary" id="mRetry" hidden>Tentar novamente</button>
+            <button class="tbtn" id="mTryCircle" hidden>Escolher o que fica</button>
+            <button class="tbtn" id="mRedraw" hidden>Desenhar de novo</button>
+            <button class="tbtn" id="mCancel" hidden>Voltar (etapa anterior)</button>
+            <button class="tbtn ai-primary" id="mSaveBatch" hidden>Atualizar no lote</button>
+            <button class="tbtn ai-primary" id="mSaveButton" onclick="mSave()" hidden>Baixar imagem (PNG)</button>
+            <button class="tbtn" id="mChooseAgain" hidden>Voltar (etapa anterior)</button>
+          </div>
+          <details class="inline-options" id="mRefine" hidden>
+            <summary id="mRefineLabel">Preciso corrigir o recorte</summary>
+            <p class="hint" id="pointHint">Escolha o que corrigir e clique ou toque na imagem.</p>
+            <div class="point-tools">
+              <button class="tbtn" id="mKeepPoint" aria-pressed="false" hidden><span class="point-mark keep-mark" aria-hidden="true">+</span> Recuperar parte</button>
+              <button class="tbtn" id="mRemovePoint" aria-pressed="false" hidden><span class="point-mark remove-mark" aria-hidden="true">−</span> Apagar parte</button>
+              <button class="tbtn" id="mUndoPoint" hidden>Desfazer ponto</button>
+              <button class="tbtn" id="mUseTrace" hidden>Manter tudo dentro do desenho</button>
+            </div>
+          </details>
+        </section>
+
+        <section class="panel editor-stage" aria-label="Visualização">
+          <div class="stage-head">
+            <div class="image-meta">
+              <strong id="editorFileName"></strong>
+              <span id="editorDimensions"></span>
+            </div>
+            <button class="tbtn" id="mCompare" aria-pressed="false" hidden>Ver original</button>
+            <button class="tbtn" id="mPrevBtn" aria-pressed="false" onclick="togglePrev()">Ver resultado</button>
+          </div>
+          <div class="m-wrap" id="mWrap"><canvas id="mCv" aria-label="Área de recorte da imagem"></canvas></div>
+          <div class="edge-controls" id="edgeControls" hidden>
+            <label class="checkbox-row"><input type="checkbox" id="autoFrame" checked> Enquadrar automaticamente</label>
+            <div class="edge-setting">
+              <label for="mEdge">Suavizar bordas</label>
+              <select id="mEdge">
+                <option value="0">Desligado</option>
+                <option value="1">Leve</option>
+                <option value="2">Média</option>
+                <option value="3">Forte</option>
+              </select>
+            </div>
+          </div>
+          <details class="stage-options" id="stageOptions">
+            <summary>Zoom e fundo da prévia</summary>
+            <div class="stage-tools">
+              <div class="bg-toggle" role="group" aria-label="Fundo da prévia">
+                <button class="bgt on" id="bgChk" aria-pressed="true" onclick="setBg('chk')">Xadrez</button>
+                <button class="bgt" id="bgLt" aria-pressed="false" onclick="setBg('lt')">Claro</button>
+                <button class="bgt" id="bgDk" aria-pressed="false" onclick="setBg('dk')">Escuro</button>
+              </div>
+              <div class="zoom-tools" role="group" aria-label="Navegação da prévia">
+                <button class="tbtn" id="tPan" onclick="setTool('pan')">Mover</button>
+                <button class="tbtn zoom-button" id="mZoomOut" aria-label="Diminuir zoom">−</button>
+                <span id="mZoom">100%</span>
+                <button class="tbtn zoom-button" id="mZoomIn" aria-label="Aumentar zoom">+</button>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <details class="panel editor-tools" id="manualTools" open>
+          <summary>Ajuste manual</summary>
+          <div class="manual-content">
+            <div class="manual-actions">
+              <button class="tbtn on" id="tWand" onclick="setTool('wand')">Varinha</button>
+              <button class="tbtn" id="tBrush" onclick="setTool('brush')">Pincel de remoção</button>
+              <button class="tbtn" id="tEraser" onclick="setTool('eraser')">Pincel de restauração</button>
+            </div>
+            <div class="sl-grp" id="slTol">
+              <label for="mTol">Tolerância</label>
+              <span class="ctrl-val" id="mTolV">30</span>
+              <input type="range" id="mTol" min="5" max="100" value="30" oninput="document.getElementById('mTolV').textContent=this.value">
+            </div>
+            <div class="sl-grp" id="slBrush" style="display:none">
+              <label for="mBr">Tamanho do pincel</label>
+              <span class="ctrl-val" id="mBrV">18</span>
+              <input type="range" id="mBr" min="3" max="120" value="18" oninput="document.getElementById('mBrV').textContent=this.value">
+            </div>
+            <button class="tbtn" onclick="mReset()">Restaurar do zero</button>
+          </div>
+        </details>
+
+        <details class="panel save-row" id="editorFileOptions">
+          <summary>Opções do arquivo</summary>
+          <div class="manual-content">
+            <label for="mSaveName">Nome do arquivo</label>
+            <input type="text" id="mSaveName" placeholder="produto-sem-fundo" maxlength="120">
+          </div>
+        </details>
+        <div class="secondary-actions editor-other">
+          <button class="tbtn" id="editorUndo" onclick="mUndo()" hidden>Desfazer alteração</button>
+          <button class="tbtn" id="mNewImage" onclick="mNewImg()">Trocar imagem</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-pane" id="tab-batch" aria-label="Remoção em lote">
+      <div class="batch-layout">
+        <section class="panel batch-settings" aria-labelledby="batchSettingsTitle">
+          <h2 id="batchSettingsTitle">Configuração do lote</h2>
+          <div class="mode-select">
+            <label for="batchMode">Tipo de fundo</label>
+            <select id="batchMode">
+              <option value="white">Fundo branco</option>
+              <option value="auto">Qualquer fundo (automático)</option>
+            </select>
+          </div>
+          <label class="checkbox-row"><input type="checkbox" id="batchAutoFrame" checked> Enquadrar automaticamente</label>
+          <p class="hint" id="batchAiHint" hidden>O primeiro uso pode baixar cerca de 44 MB. Para várias fotos, prefira um computador.</p>
+          <details class="inline-options" id="whiteControls">
+            <summary>Ajustar fundo branco</summary>
+            <div class="controls">
+              <div class="ctrl-group">
+                <label for="tolerance">Tolerância do branco</label>
+                <span class="ctrl-val" id="tolVal">30</span>
+                <input type="range" id="tolerance" min="5" max="100" value="30">
+              </div>
+              <div class="ctrl-group">
+                <label for="feather">Suavização de bordas</label>
+                <span class="ctrl-val" id="featherVal">8</span>
+                <input type="range" id="feather" min="0" max="30" value="8">
+              </div>
+              <label class="checkbox-row"><input type="checkbox" id="reprocess"> Reprocessar ao mudar os ajustes</label>
+            </div>
+          </details>
+          <details class="inline-options" id="batchNameOptions" hidden>
+            <summary>Alterar nomes dos arquivos</summary>
+            <div class="rename-bar">
+              <label for="baseName">Renomear lote</label>
+              <input type="text" id="baseName" placeholder="ex: produto" maxlength="80" oninput="updatePreview()">
+              <div class="rstart">
+                <label for="startNum">Primeiro número</label>
+                <input type="number" id="startNum" value="1" min="0" max="9999" oninput="updatePreview()">
+              </div>
+              <span class="rpreview" id="renamePreview">Nome original mantido</span>
+            </div>
+          </details>
+        </section>
+
+        <div class="batch-main">
+          <button class="drop-zone upload-area" id="dropZone" type="button" aria-label="Selecionar imagens para o lote">
+            <span class="upload-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 7v10M7 12h10"/><rect x="2" y="2" width="20" height="20" rx="4"/>
+              </svg>
+            </span>
+            <strong>Adicionar imagens</strong>
+            <span>Selecione vários arquivos ou arraste aqui</span>
+            <small>JPG, PNG e WebP · até 16 MP por imagem</small>
+          </button>
+          <input type="file" id="fileInput" multiple accept="image/*" hidden>
+          <div class="batch-toolbar" id="batchToolbar" style="display:none">
+            <button class="btn btn-p" id="btnProcess">Remover fundo das imagens</button>
+            <button class="btn btn-s" id="btnStop" hidden>Interromper</button>
+            <button class="btn btn-s" id="btnDownloadAll" disabled>Baixar ZIP</button>
+            <button class="btn btn-s" id="btnClear">Limpar lista</button>
+          </div>
+          <div class="prog-bar" id="progressBar" style="display:none"><div class="prog-fill" id="progressFill" style="width:0%"></div></div>
+          <p class="ai-status" id="batchStatus" role="status"></p>
+          <div class="grid" id="grid"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-panel glass glass--blur">
+      <div class="footer-panel__row">
+        <a class="footer-name" href="/">Henrique Coelho<span>RIQ</span></a>
+        <nav class="footer-panel__contact" aria-label="Contato">
+          <a href="mailto:dev@riq.ia.br">E-mail</a>
+          <a href="https://linkedin.com/in/henrique-coelho01/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://instagram.com/riq74_" target="_blank" rel="noopener">Instagram</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="batchPreview" class="preview-dialog" aria-labelledby="previewTitle">
+    <div class="preview-panel">
+      <div class="preview-head">
+        <h2 id="previewTitle"></h2>
+        <form method="dialog"><button class="btn btn-s" autofocus>Fechar</button></form>
+      </div>
+      <div class="preview-modes">
+        <button id="previewOriginal" class="btn btn-s" aria-pressed="true">Original</button>
+        <button id="previewResult" class="btn btn-s" aria-pressed="false">Recorte</button>
+      </div>
+      <div class="preview-stage"><img id="previewImage" alt=""></div>
+    </div>
+  </dialog>
+</body>
 </html>
