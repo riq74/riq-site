@@ -112,18 +112,6 @@
     <ul class="home-search__results" role="list" data-search-results></ul>
   </dialog>
 
-  <dialog class="home-search ascii-inspect" aria-labelledby="ascii-inspect-titulo" data-ascii-dialog>
-    <div class="home-search__heading">
-      <h2 id="ascii-inspect-titulo">ASCII em tamanho real</h2>
-      <form method="dialog">
-        <button class="home-search__close" type="submit">Fechar</button>
-      </form>
-    </div>
-    <div class="ascii-inspect__scroll" role="region" aria-label="Prévia rolável do resultado" tabindex="0">
-      <pre data-ascii-large aria-hidden="true"></pre>
-    </div>
-  </dialog>
-
   <main id="conteudo" class="page-main" tabindex="-1">
     <section id="inicio" class="hero" aria-labelledby="titulo-inicio">
       <div class="hero__grid">
@@ -145,7 +133,7 @@
 
           <div class="workbench__tabs" aria-label="Demonstrações" hidden>
             <button type="button" id="aba-rota" aria-controls="demo-rota">Rota GPX</button>
-            <button type="button" id="aba-ascii" aria-controls="demo-ascii">ASCII</button>
+            <button type="button" id="aba-tipografia" aria-controls="demo-tipografia">Tipografia de Rua</button>
             <button type="button" id="aba-pix" aria-controls="demo-pix">QR Pix</button>
             <button type="button" id="aba-escrita" aria-controls="demo-escrita">Escrita à mão</button>
           </div>
@@ -193,49 +181,21 @@
             </div>
           </div>
 
-          <div class="workbench__demo" id="demo-ascii" aria-labelledby="aba-ascii" hidden>
-            <div class="workbench__screen workbench__screen--ascii">
-              <div class="workbench__comparison">
-                <figure>
-                  <figcaption>Original</figcaption>
-                  <img class="workbench__ascii-image" data-ascii-image alt="Paisagem espacial de exemplo" width="480" height="315">
-                </figure>
-                <figure>
-                  <figcaption>Conversão ASCII</figcaption>
-                  <div class="workbench__ascii-display" role="img" aria-label="Paisagem espacial convertida em ASCII">
-                    <pre class="demo-ascii" data-ascii-art aria-hidden="true"></pre>
-                  </div>
-                </figure>
-              </div>
+          <div class="workbench__demo" id="demo-tipografia" aria-labelledby="aba-tipografia" hidden>
+            <div class="workbench__screen workbench__screen--type">
+              <div class="demo-type" role="img" aria-label="Colagem de letras" data-type-preview></div>
             </div>
-            <div class="workbench__control">
-              <div class="workbench__control-line">
-                <label for="ascii-detalhe">Nível de detalhe</label>
-                <span data-demo-value>140 colunas</span>
+            <div class="workbench__controls">
+              <div class="workbench__toolbar">
+                <label for="tipografia-texto">Texto da colagem</label>
+                <input class="demo-type-input" type="text" id="tipografia-texto" value="RIQ DE RUA" maxlength="16" autocomplete="off" spellcheck="false" aria-describedby="tipografia-ajuda">
+                <button class="workbench__minor" type="button" data-type-shuffle>Sortear recortes</button>
               </div>
-              <input type="range" id="ascii-detalhe" min="20" max="300" step="4" value="140">
-              <div class="workbench__extras">
-                <div class="workbench__field">
-                  <label for="ascii-modo">Caracteres</label>
-                  <select id="ascii-modo">
-                    <option value="standard">Padrão</option>
-                    <option value="detailed">Detalhado</option>
-                    <option value="braille">Braille</option>
-                    <option value="blocks">Blocos</option>
-                    <option value="simple">Minimalista</option>
-                    <option value="binary">Binário</option>
-                  </select>
-                </div>
-                <button class="workbench__minor" type="button" data-ascii-choose>Testar foto</button>
-                <button class="workbench__minor" type="button" data-ascii-enlarge aria-haspopup="dialog" hidden>Ampliar</button>
-                <label class="workbench__check"><input type="checkbox" id="ascii-colorido"> Colorido</label>
-                <input type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" data-ascii-file hidden>
-              </div>
-              <p class="workbench__feedback" data-ascii-feedback role="status" hidden></p>
+              <p class="workbench__feedback" id="tipografia-ajuda">Use até 16 letras e espaços.</p>
             </div>
             <div class="workbench__caption">
-              <div><h3>Conversor ASCII</h3><p>Aqui você testa uma foto. No conversor, experimente vídeos e webcam, ajuste as cores e o contraste e baixe o resultado.</p></div>
-              <a class="pill-btn pill-btn--lime" href="/ascii/">Abrir conversor</a>
+              <div><h3>Tipografia de Rua</h3><p>Monte uma colagem com letras recortadas de fachadas brasileiras.</p></div>
+              <a class="pill-btn pill-btn--lime" href="/tipografia-de-rua/">Abrir estúdio</a>
             </div>
           </div>
 
@@ -705,6 +665,7 @@
   <script src="js/site.js" defer></script>
   <script src="js/home-search.js" defer></script>
   <script src="js/workbench-samples.js" defer></script>
+  <script src="tipografia-de-rua/acervo/acervo.js" defer></script>
   <script src="js/workbench.js" defer></script>
   <script src="js/galaxy.js" defer></script>
 </body>
