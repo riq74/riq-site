@@ -811,7 +811,7 @@
         appVersion: "1.0",
       });
 
-      window.location.href = "resultado.html";
+      window.location.href = "/gerador-pix/resultado/";
     } catch (error) {
       setNotice(error.message || "Não foi possível gerar o QR Code.", "error");
     }
@@ -1003,7 +1003,7 @@
   function fillResultPage() {
     const state = readState();
     if (!state || !state.payload) {
-      window.location.replace("index.html");
+      window.location.replace("/gerador-pix/");
       return;
     }
 
@@ -1066,7 +1066,7 @@
 
     if (backButton) {
       backButton.addEventListener("click", () => {
-        window.location.href = "index.html";
+        window.location.href = "/gerador-pix/";
       });
     }
   }
