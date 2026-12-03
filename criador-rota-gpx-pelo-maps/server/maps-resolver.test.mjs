@@ -4,6 +4,13 @@ import { resolveGoogleMapsLink } from './maps-resolver.mjs';
 
 const short = 'https://maps.app.goo.gl/test123';
 
+test('aceita destino de direções no domínio do Google Maps de Hong Kong', async () => {
+  const location = 'https://www.google.com.hk/maps/dir/22.3092,114.1820/22.3151,114.1802/';
+  const result = await resolveGoogleMapsLink(short, async () => new Response(null, { status: 302, headers: { location } }));
+  assert.equal(result.finalUrl, location);
+  assert.equal(result.pontos.length, 2);
+});
+
 test('expande uma rota curta com parada e ignora a posição da câmera', async () => {
   const destination = 'https://www.google.com.br/maps/dir/38.7,-9.1/39,-8/41.1,-8.6/@40,-7,10z';
   const result = await resolveGoogleMapsLink(short, async (url, options) => {

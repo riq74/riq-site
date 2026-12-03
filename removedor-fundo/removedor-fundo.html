@@ -1,26 +1,73 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-default-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Removedor de fundo · RIQ</title>
+  <title>Removedor de fundo | RIQ</title>
+  <meta name="description" content="Recorte imagens e exporte em PNG direto no navegador. Os arquivos ficam no seu dispositivo.">
+  <link rel="canonical" href="https://riq.ia.br/removedor-fundo/removedor-fundo.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Removedor de fundo | RIQ">
+  <meta property="og:description" content="Recorte imagens e exporte em PNG direto no navegador. Os arquivos ficam no seu dispositivo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://riq.ia.br/removedor-fundo/removedor-fundo.html">
+  <meta property="og:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Logotipo do site RIQ">
+  <meta property="og:site_name" content="RIQ">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Removedor de fundo | RIQ">
+  <meta name="twitter:description" content="Recorte imagens e exporte em PNG direto no navegador. Os arquivos ficam no seu dispositivo.">
+  <meta name="twitter:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
+  <meta name="twitter:image:alt" content="Logotipo do site RIQ">
+  <meta name="theme-color" content="#060a10" data-light="#e9f0f1" data-dark="#060a10">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/icones/removedor-fundo.png">
-  <link rel="stylesheet" href="../shared/theme.css">
+  <script src="../shared/theme.js"></script>
+  <script src="../js/home.js"></script>
+  <link rel="stylesheet" href="../css/redesign.css">
   <link rel="stylesheet" href="./removedor.css">
-  <script src="../shared/theme.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
   <script src="./recorte-worker.js" defer></script>
   <script src="./removedor.js" defer></script>
 </head>
-<body data-home-href="../index.html" data-default-theme="dark">
-  <main class="workspace">
-    <header class="page-header">
+<body class="removedor-page" data-home-href="../index.html">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="field" aria-hidden="true">
+    <div class="field__clip">
+      <div class="field__stars"></div>
+      <div class="field__stars field__stars--dense"></div>
+      <div class="field__glow field__glow--top"></div>
+      <div class="field__glow field__glow--side"></div>
+      <div class="field__mesh"></div>
+      <div class="field__glow field__glow--base"></div>
+    </div>
+  </div>
+
+  <header class="dock">
+    <div class="dock__inner glass glass--blur">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark"><img src="../Logo-RIQ-S-Fundo.png" alt="" width="28" height="28"></span>
+        <span>riq<span class="brand__domain">.ia.br</span></span>
+        <span class="brand__dot" aria-hidden="true"></span>
+      </a>
+      <a class="dock__link" href="../index.html">Voltar ao início</a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="workspace" tabindex="-1">
+    <div class="removedor-intro">
       <div>
         <h1>Removedor de fundo</h1>
         <p>Recorte imagens e exporte em PNG. Os arquivos ficam no seu dispositivo.</p>
       </div>
-      <div class="theme-floating-slot" data-theme-slot></div>
-    </header>
+      <span class="removedor-local">Processamento local</span>
+    </div>
 
     <nav class="tab-bar" aria-label="Modo de trabalho">
       <button class="tab-btn active" data-tab="manual" aria-pressed="true" aria-controls="tab-manual" onclick="switchTab('manual')">Uma imagem</button>
@@ -61,10 +108,10 @@
             <button class="tbtn ai-primary" id="mRetry" hidden>Tentar novamente</button>
             <button class="tbtn" id="mTryCircle" hidden>Escolher o que fica</button>
             <button class="tbtn" id="mRedraw" hidden>Desenhar de novo</button>
-            <button class="tbtn" id="mCancel" hidden>Voltar</button>
+            <button class="tbtn" id="mCancel" hidden>Voltar (etapa anterior)</button>
             <button class="tbtn ai-primary" id="mSaveBatch" hidden>Atualizar no lote</button>
             <button class="tbtn ai-primary" id="mSaveButton" onclick="mSave()" hidden>Baixar imagem (PNG)</button>
-            <button class="tbtn" id="mChooseAgain" hidden>Escolher outro recorte</button>
+            <button class="tbtn" id="mChooseAgain" hidden>Voltar (etapa anterior)</button>
           </div>
           <details class="inline-options" id="mRefine" hidden>
             <summary id="mRefineLabel">Preciso corrigir o recorte</summary>
@@ -85,7 +132,7 @@
               <span id="editorDimensions"></span>
             </div>
             <button class="tbtn" id="mCompare" aria-pressed="false" hidden>Ver original</button>
-            <button class="tbtn" id="mPrevBtn" onclick="togglePrev()">Pré-visualizar</button>
+            <button class="tbtn" id="mPrevBtn" aria-pressed="false" onclick="togglePrev()">Ver resultado</button>
           </div>
           <div class="m-wrap" id="mWrap"><canvas id="mCv" aria-label="Área de recorte da imagem"></canvas></div>
           <div class="edge-controls" id="edgeControls" hidden>
@@ -118,7 +165,7 @@
           </details>
         </section>
 
-        <details class="panel editor-tools" id="manualTools">
+        <details class="panel editor-tools" id="manualTools" open>
           <summary>Ajuste manual</summary>
           <div class="manual-content">
             <div class="manual-actions">
@@ -222,8 +269,20 @@
       </div>
     </section>
 
-    <footer>Feito por <a href="https://riq.ia.br">RIQ</a></footer>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-panel glass glass--blur">
+      <div class="footer-panel__row">
+        <a class="footer-name" href="../index.html">Henrique Coelho<span>RIQ</span></a>
+        <nav class="footer-panel__contact" aria-label="Contato">
+          <a href="mailto:dev@riq.ia.br">E-mail</a>
+          <a href="https://linkedin.com/in/henrique-coelho01/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://instagram.com/riq74_" target="_blank" rel="noopener">Instagram</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
 
   <dialog id="batchPreview" class="preview-dialog" aria-labelledby="previewTitle">
     <div class="preview-panel">

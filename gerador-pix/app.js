@@ -1,6 +1,8 @@
 (function () {
   const STORAGE_KEY = "geradorPixState";
   const MAX_LOGO_BYTES = 1_500_000;
+  let logoRevision = 0;
+  let logoPending = false;
   const CITY = "BRASIL";
   const CURRENCY = "986";
   const PIX_KEY_TYPES = ["random", "phone", "email", "cpf", "cnpj"];
@@ -533,7 +535,7 @@
       }
     }
 
-    button.disabled = !type || Boolean(keyError) || !name || Boolean(valueError);
+    button.disabled = logoPending || !type || Boolean(keyError) || !name || Boolean(valueError);
   }
 
   function syncDraft(extra = {}) {
@@ -552,7 +554,7 @@
       txid: getInputValue("txid_pix"),
       qrColor: getInputValue("qr_color"),
       bgColor: getInputValue("bg_color"),
-      includeLogo: Boolean($("#include_logo")?.checked),
+      includeLogo: Boolean(current.logoDataUrl),
     };
 
     if (Object.prototype.hasOwnProperty.call(extra, "logoDataUrl")) {
@@ -581,26 +583,41 @@
     if ($("#txid_pix") && typeof state.txid === "string") $("#txid_pix").value = state.txid;
     if ($("#qr_color") && typeof state.qrColor === "string") $("#qr_color").value = state.qrColor;
     if ($("#bg_color") && typeof state.bgColor === "string") $("#bg_color").value = state.bgColor;
-    if ($("#include_logo")) $("#include_logo").checked = Boolean(state.includeLogo);
-    if (state.logoDataUrl && $("#include_logo")) $("#include_logo").checked = true;
-    syncLogoConfigVisibility();
-
     if (state.logoDataUrl) {
-      setLogoPreview(state.logoName || "Logo enviada", state.logoSize || 0);
+      setLogoPreview(state.logoName || "Logo enviada", state.logoSize || 0, state.logoDataUrl);
     }
   }
 
-  function setLogoPreview(name, size) {
+  function setLogoPreview(name, size, dataUrl) {
     const preview = $("#logo_preview");
     if (!preview) return;
-    const sizeLabel = size ? `${(size / 1024).toFixed(1)} KB` : "";
-    preview.innerHTML = `
-      <div class="file-badge">IMG</div>
-      <div class="file-meta">
-        <p class="file-name">${escapeHtml(name)}</p>
-        <p class="file-size">${sizeLabel ? `Arquivo carregado: ${sizeLabel}` : "Arquivo carregado"}</p>
-      </div>
-    `;
+    preview.replaceChildren();
+    const image = document.createElement("img");
+    image.src = dataUrl;
+    image.alt = "Prévia da logo selecionada";
+    image.className = "logo-thumbnail";
+    const info = document.createElement("div");
+    info.className = "file-meta";
+    const filename = document.createElement("p");
+    filename.className = "file-name";
+    filename.textContent = name;
+    const filesize = document.createElement("p");
+    filesize.className = "file-size";
+    filesize.textContent = `Imagem pronta · ${(size / 1024).toFixed(1)} KB`;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "secondary-button logo-remove";
+    remove.textContent = "Remover logo";
+    remove.addEventListener("click", () => {
+      logoRevision++;
+      logoPending = false;
+      $("#logo_pix").value = "";
+      clearLogo();
+      setNotice("");
+      updateGenerateButtonState();
+    });
+    info.append(filename, filesize, remove);
+    preview.append(image, info);
     preview.hidden = false;
   }
 
@@ -608,63 +625,74 @@
     const preview = $("#logo_preview");
     if (!preview) return;
     preview.hidden = true;
-    preview.innerHTML = "";
+    preview.replaceChildren();
   }
 
-  function syncLogoConfigVisibility() {
-    const includeLogo = $("#include_logo");
-    const config = $("#logo_config");
-    if (!includeLogo || !config) return;
-    config.classList.toggle("is-hidden", !includeLogo.checked);
+  function clearLogo() {
+    clearLogoPreview();
+    const current = readState() || {};
+    delete current.logoDataUrl;
+    delete current.logoName;
+    delete current.logoSize;
+    current.includeLogo = false;
+    writeState(current);
+  }
+
+  async function prepareLogo(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      if (file.size <= MAX_LOGO_BYTES) return file;
+      const scale = Math.min(1, 1600 / Math.max(image.naturalWidth, image.naturalHeight));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      for (const quality of [.86, .72, .58, .42]) {
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/webp", quality));
+        if (blob && blob.size <= MAX_LOGO_BYTES) return blob;
+      }
+      throw new Error("Não foi possível reduzir a imagem para 1,5 MB. Escolha outra imagem.");
+    } finally {
+      URL.revokeObjectURL(url);
+    }
   }
 
   async function handleLogoChange(event) {
     const input = event.target;
     const file = input.files && input.files[0];
-
-    if (!file) {
-      clearLogoPreview();
-      if ($("#include_logo")) {
-        $("#include_logo").checked = false;
-        syncLogoConfigVisibility();
-      }
-      const current = readState() || {};
-      delete current.logoDataUrl;
-      delete current.logoName;
-      delete current.logoSize;
-      current.includeLogo = Boolean($("#include_logo")?.checked);
-      writeState(current);
-      return;
-    }
-
+    const revision = ++logoRevision;
+    logoPending = Boolean(file);
+    clearLogo();
+    updateGenerateButtonState();
+    if (!file) return;
     if (!file.type.startsWith("image/")) {
       input.value = "";
-      setNotice("Envie uma imagem válida no formato PNG, JPEG, WEBP, GIF, AVIF ou SVG.", "error");
+      logoPending = false;
+      setNotice("Envie uma imagem válida.", "error");
+      updateGenerateButtonState();
       return;
     }
-
-    if (file.size > MAX_LOGO_BYTES) {
-      input.value = "";
-      setNotice("A logo deve ter no máximo 1,5 MB para preservar o armazenamento e a leitura do QR.", "error");
-      return;
-    }
-
+    setNotice("Preparando imagem…");
     try {
-      const dataUrl = await fileToDataUrl(file);
-      if ($("#include_logo")) {
-        $("#include_logo").checked = true;
-        syncLogoConfigVisibility();
-      }
-      setLogoPreview(file.name, file.size);
-      syncDraft({
-        logoDataUrl: dataUrl,
-        logoName: file.name,
-        logoSize: file.size,
-      });
-      setNotice("Logo carregada. O QR será gerado com margem segura e erro de correção alto.", "success");
+      const prepared = await prepareLogo(file);
+      const dataUrl = await fileToDataUrl(prepared);
+      if (revision !== logoRevision) return;
+      syncDraft({ logoDataUrl: dataUrl, logoName: file.name, logoSize: prepared.size, includeLogo: true });
+      setLogoPreview(file.name, prepared.size, dataUrl);
+      setNotice(file.size > MAX_LOGO_BYTES ? "Imagem reduzida e pronta para usar." : "Imagem pronta para usar.", "success");
     } catch (error) {
-      setNotice(error.message || "Não foi possível ler a imagem enviada.", "error");
+      if (revision !== logoRevision) return;
       input.value = "";
+      setNotice(error.message || "Não foi possível ler a imagem enviada.", "error");
+    } finally {
+      if (revision === logoRevision) {
+        logoPending = false;
+        updateGenerateButtonState();
+      }
     }
   }
 
@@ -692,8 +720,8 @@
 
   function validateColors(qrColor, bgColor) {
     const ratio = getContrastRatio(qrColor, bgColor);
-    if (ratio < 4.5) {
-      throw new Error("A cor do QR e a cor de fundo precisam ter contraste alto para manter a leitura.");
+    if (ratio < 1.35) {
+      throw new Error("As cores do QR e do fundo estão muito próximas, o que pode impedir a leitura.");
     }
   }
 
@@ -732,7 +760,7 @@
       txid: txidSanitized || "***",
       qrColor,
       bgColor,
-      includeLogo: Boolean($("#include_logo")?.checked),
+      includeLogo: Boolean(rawState.logoDataUrl),
       logoDataUrl: rawState.logoDataUrl || "",
       logoName: rawState.logoName || "",
       logoSize: rawState.logoSize || 0,
@@ -830,7 +858,6 @@
 
     const savedMode = state && state.valorMode === "free" ? "free" : "fixed";
     setMode(savedMode);
-    syncLogoConfigVisibility();
 
     getPixKeyTypeButtons().forEach((button) => {
       button.addEventListener("click", () => {
@@ -898,14 +925,6 @@
       logoInput.addEventListener("change", handleLogoChange);
     }
 
-    const includeLogo = $("#include_logo");
-    if (includeLogo) {
-      includeLogo.addEventListener("change", () => {
-        syncDraft({ includeLogo: includeLogo.checked });
-        syncLogoConfigVisibility();
-      });
-    }
-
     const fixedButton = $("#mode_fixed");
     const freeButton = $("#mode_free");
     if (fixedButton) {
@@ -918,13 +937,14 @@
     const clearButton = $("#clear_form");
     if (clearButton) {
       clearButton.addEventListener("click", () => {
+        logoRevision++;
+        logoPending = false;
         clearState();
         form.reset();
         clearErrors();
         clearLogoPreview();
         setSelectedPixKeyType("");
-        syncLogoConfigVisibility();
-        setMode("fixed");
+            setMode("fixed");
         updateGenerateButtonState();
       });
     }
@@ -971,7 +991,7 @@
       imageOptions: {
         crossOrigin: "anonymous",
         margin: 8,
-        imageSize: 0.18,
+        imageSize: 0.25,
         hideBackgroundDots: true,
       },
     });

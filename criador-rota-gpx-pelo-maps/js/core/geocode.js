@@ -269,8 +269,8 @@ export async function geocodePlace(place, options) {
   if (!place || typeof place !== "object") {
     throw new GeocodeError("Local invalido para geocodificar.", "invalid_place");
   }
-  const lat = Number(place.lat);
-  const lng = Number(place.lng);
+  const lat = place.lat == null ? NaN : Number(place.lat);
+  const lng = place.lng == null ? NaN : Number(place.lng);
   if (Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
     return Object.assign({}, place, { lat: lat, lng: lng, needsGeocode: false });
   }
@@ -291,7 +291,7 @@ export async function geocodePlace(place, options) {
  *
  * @param {object} parsed Resultado de parseMapsUrl.
  * @param {{apiBase?:string|null, fetchImpl?:Function, signal?:AbortSignal, timeoutMs?:number}} [options]
- * @returns {Promise<{origin:object|null, destination:object|null, waypoints:object[], places:object[]}>}
+ * @returns {Promise<{origin:object|null, destination:object|null, waypoints:object[], places:Array<{lat:number,lng:number,name?:string}>}>}
  * @throws {GeocodeError} Se algum local obrigatorio nao puder ser resolvido.
  */
 export async function resolvePlaces(parsed, options) {
@@ -341,7 +341,7 @@ export async function resolvePlaces(parsed, options) {
  *
  * @param {string} url
  * @param {{apiBase?:string|null, fetchImpl?:Function, signal?:AbortSignal, timeoutMs?:number}} [options]
- * @returns {Promise<{finalUrl:string, parsed:object}>}
+ * @returns {Promise<{finalUrl:string, parsed:ReturnType<typeof parseMapsUrl>}>}
  */
 export async function resolveShortLink(url, options) {
   const opts = options || {};
@@ -409,8 +409,8 @@ export async function resolveShortLink(url, options) {
   }
 
   // O servidor so devolve lat/lng de paginas de LUGAR (nunca de direcoes).
-  const lat = Number(payload.lat);
-  const lng = Number(payload.lng);
+  const lat = payload.lat == null ? NaN : Number(payload.lat);
+  const lng = payload.lng == null ? NaN : Number(payload.lng);
   if (Number.isFinite(lat) && Number.isFinite(lng) && parsed.origin && parsed.origin.needsGeocode) {
     parsed.origin.lat = lat;
     parsed.origin.lng = lng;

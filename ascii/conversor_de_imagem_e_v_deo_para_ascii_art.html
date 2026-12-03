@@ -1,0 +1,2317 @@
+<!doctype html>
+<html lang="pt-BR" class="ascii-document" data-default-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversor ASCII | RIQ</title>
+  <meta name="description" content="Converta imagens, vídeos ou a webcam em arte ASCII ou Braille. Exporte imagens e vídeos com processamento local.">
+  <link rel="canonical" href="https://riq.ia.br/ascii/conversor_de_imagem_e_v_deo_para_ascii_art.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Conversor ASCII | RIQ">
+  <meta property="og:description" content="Converta imagens, vídeos ou a webcam em arte ASCII ou Braille. Exporte imagens e vídeos com processamento local.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://riq.ia.br/ascii/conversor_de_imagem_e_v_deo_para_ascii_art.html">
+  <meta property="og:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Logotipo do site RIQ">
+  <meta property="og:site_name" content="RIQ">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Conversor ASCII | RIQ">
+  <meta name="twitter:description" content="Converta imagens, vídeos ou a webcam em arte ASCII ou Braille. Exporte imagens e vídeos com processamento local.">
+  <meta name="twitter:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
+  <meta name="twitter:image:alt" content="Logotipo do site RIQ">
+  <meta name="theme-color" content="#060a10" data-light="#e9f0f1" data-dark="#060a10">
+  <link rel="icon" type="image/png" href="../Logo-RIQ-S-Fundo.png">
+  <script src="../shared/theme.js"></script>
+  <script src="../js/home.js"></script>
+  <link rel="stylesheet" href="../css/redesign.css">
+  <link rel="stylesheet" href="ascii.css">
+</head>
+
+<body class="ascii-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="field" aria-hidden="true">
+    <div class="field__clip">
+      <div class="field__stars"></div>
+      <div class="field__stars field__stars--dense"></div>
+      <div class="field__glow field__glow--top"></div>
+      <div class="field__glow field__glow--side"></div>
+      <div class="field__mesh"></div>
+      <div class="field__glow field__glow--base"></div>
+    </div>
+  </div>
+
+  <header class="dock">
+    <div class="dock__inner glass glass--blur">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark"><img src="../Logo-RIQ-S-Fundo.png" alt="" width="28" height="28"></span>
+        <span>riq<span class="brand__domain">.ia.br</span></span>
+        <span class="brand__dot" aria-hidden="true"></span>
+      </a>
+      <a class="dock__link" href="../index.html">Voltar ao início</a>
+    </div>
+  </header>
+
+  <main class="ascii-main" id="conteudo" tabindex="-1">
+    <div class="ascii-intro">
+      <div>
+        <h1>Conversor ASCII</h1>
+        <p>Transforme imagens, vídeos e a webcam em arte ASCII ou Braille.</p>
+      </div>
+      <span class="ascii-local">Processamento local</span>
+    </div>
+
+    <div class="ascii-workspace">
+      <section class="ascii-card ascii-source glass" aria-labelledby="titulo-midia">
+        <div class="ascii-card-heading">
+          <h2 id="titulo-midia">Mídia de origem</h2>
+        </div>
+
+        <button type="button" id="dropzone" class="dropzone">
+          <strong>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <path d="m17 8-5-5-5 5m5-5v12"></path>
+            </svg>
+            <span id="dropzoneTitle">Escolher arquivo</span>
+          </strong>
+          <span class="dropzone-hint">Também dá para arrastar ou colar.</span>
+        </button>
+        <input type="file" id="fileInput" accept="image/*,video/*" hidden>
+
+        <div id="previewBox" class="preview-box">
+          <img id="previewThumb" class="preview-thumb hidden" alt="">
+          <video id="previewVideo" class="preview-thumb hidden" muted playsinline loop aria-hidden="true"></video>
+          <div class="preview-meta">
+            <span id="previewName" class="preview-name"></span>
+            <span id="previewDims" class="preview-dims"></span>
+          </div>
+        </div>
+
+        <div class="ascii-source-actions">
+          <button type="button" id="webcamBtn" class="pill-btn">
+            <span id="webcamBtnLabel">Usar webcam</span>
+          </button>
+          <button type="button" id="loadDemoBtn" class="pill-btn">Imagem de teste</button>
+          <button type="button" id="loadDemoVideoBtn" class="pill-btn">Vídeo de teste</button>
+        </div>
+      </section>
+
+      <section class="ascii-card ascii-stage glass" id="previa" aria-labelledby="titulo-previa" tabindex="-1">
+        <div class="ascii-card-heading">
+          <h2 id="titulo-previa">Prévia da arte</h2>
+          <div id="stageStats" class="stage-stats" hidden>
+            <span id="gridStats"></span>
+            <span id="fpsStats" hidden></span>
+          </div>
+          <a class="ascii-jump" href="#ajustes">Ajustar arte</a>
+        </div>
+
+        <div id="asciiViewport" class="ascii-viewport" data-canvas-style="dark">
+          <div id="emptyState" class="empty-state">
+            <pre class="empty-art" aria-hidden="true">
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⣤⣤⣤⣤⣤⣀⣀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⣶⣶⣶⣶⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣶⣶⣶⣶⣶⣤⣤⣄⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣶⣤⣤⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣿⣿⣿⣿⠃⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣦⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢠⣾⣿⣿⣿⣿⡇⠀⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠻⠿⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢀⣿⣿⣿⣿⣿⣿⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇⣀⠀⠀⠀⠀⠈⠉⠛⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⣾⣿⣿⣿⣿⣿⡟⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠿⠷⠶⠤⣄⣀⠀⠀⣹⣿⣿⣿⣿⣿⣿⣿⠟⠛⠻⠿⠟⠛⠛⠋⠙⢿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣷⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⡿⠛⠉⠀⠀⠀⠀⠀⠀⠀⠈⠙⠻⣿⣿⣿⣿⣿⣿⣿⣿⣆⣀⣀⣤⣤⣤⣤⣤⣄⣨⣿⣿⣿⣿⣿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⣿⣿⣿⣿⣿⡿⢻⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣌⢿⣿⣿⣿⣿⣿⣿⣿⠿⠋⠁⠀⠀⠀⠀⠉⠛⠿⣿⣿⣿⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⡿⠆⣀⣤⠿⠋⠁⠀⠀⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣻⡇⢻⣿⣿⣿⣿⠟⠡⠁⠀⠀⠀⠀⠀⠀⠀⠀⢑⣌⡻⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢿⣿⣿⣿⣿⣿⡵⠚⠉⠀⠀⠐⠺⠿⠛⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠒⠦⠠⠘⠈⠁⠈⠠⢤⣌⡉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⣿⣷⠹⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⡿⠉⠀⠀⠀⠀⢀⣤⣶⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣶⣶⣶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⠋⠹⠀⠙⠻⠶⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⣸⣿⠟⠉⣀⣤⣶⣿⠃⠀⠸⣿⣿⣿⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠲⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⡟⢡⣶⣿⣿⣿⣿⣿⡇⠀⠀⣿⣿⣿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣾⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⡖⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⣿⣿⣿⣿⣇⠀⠀⣿⣿⣿⣿⣿⣿⣦⣄⣀⠀⠀⠀⠀⠀⠀⠀⣀⣠⣾⣿⣿⣿⣿⣿⣿⣿⣿⣷⡄⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⢀⣾⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⣀⣤⡼⠿⠟⠛⠛⠛⠛⠛⠂⠀⠘⠛⠿⠿⠿⣿⣿⣿⣿⣿⣿⣷⣶⣶⣿⣿⣿⣿⣿⡙⠻⢿⣿⣿⣿⣿⣿⡿⢿⣷⣦⣄⡈⠀⠀⠀⢀⣠⣾⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⢠⣿⡁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣤⣀⣀⣉⣉⣀⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠘⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠉⠛⣲⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠘⢿⣿⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⣠⠔⠚⠉⠉⣹⡇⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠻⣿⣷⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠟⠁⠀⠀⠀⠀⣠⣾⡟⠁⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⠿⠿⠿⢿⣿⣿⣿⡿⠿⠿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠉⠀⠀⠀⠀⠀⢀⣾⡟⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠠⣤⣴⣤⣬⡻⡦⣠⣤⣤⣹⣿⡟⠉⠁⠀⠀⠀⠀⠀⠀⢠⣟⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⠀⠀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠾⠖⢀⠀⠠⡤⠈⠛⠛⠉⠀⠀⠀⠀⢀⣀⣀⠀⠙⢟⣟⠟⠇⠹⠟⠛⠋⠁⠈⠙⠀⠀⠀⠀⠀⠀⠀⠀⢴⣽⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢣⣀⣴⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⢸⠁⢰⠀⠀⣠⣤⣶⣶⣾⣿⣿⠿⠇⠀⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⢀⣻⣷⣶⠲⢤⣄⣠⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠀⠀⠀⠘⠻⠟⠛⠛⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⡼⡾⠿⠿⠿⣿⣿⣿⣿⣿⡏⠉⠳⠍⠻⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀</pre>
+            <h3>Nenhuma mídia carregada</h3>
+            <p>Escolha um arquivo ou use a imagem e o vídeo de teste.</p>
+          </div>
+
+          <div id="asciiFitContainer" class="ascii-fit-container" role="img" aria-label="Prévia em texto da arte ASCII">
+            <pre id="asciiOutput"></pre>
+          </div>
+          <canvas id="videoAsciiCanvas" aria-label="Prévia em vídeo da arte ASCII"></canvas>
+        </div>
+
+        <div id="videoToolbar" class="video-toolbar" role="group" aria-label="Controles do vídeo">
+          <div id="videoSeekWrap" class="video-seek-wrap">
+            <input type="range" id="videoSeekRange" min="0" max="100" value="0" step="0.1"
+              aria-label="Posição do vídeo">
+            <span id="videoTimeLabel" class="video-time">00:00 / 00:00</span>
+          </div>
+          <button type="button" id="playPauseBtn" class="pill-btn">Pausar</button>
+          <button type="button" id="muteBtn" class="pill-btn">Ativar som</button>
+          <button type="button" id="renderVideoBtn" class="pill-btn pill-btn--lime"
+            title="Exportar em WebM, 1080p e 24 quadros por segundo">
+            <span id="renderVideoLabel">Baixar WebM</span>
+          </button>
+        </div>
+
+        <div id="renderProgressBar" class="render-progress-bar">
+          <div class="render-progress-meter">
+            <div id="renderProgressText" class="render-progress-text" role="status"></div>
+            <div id="renderProgressTrack" class="render-progress-track" role="progressbar"
+              aria-label="Exportação do vídeo" aria-valuenow="0">
+              <div id="renderProgressFill" class="render-progress-fill"></div>
+            </div>
+          </div>
+          <button type="button" id="cancelRenderBtn" class="pill-btn btn-danger">Cancelar</button>
+        </div>
+
+        <div id="stageActions" class="stage-actions" role="group" aria-labelledby="stageActionsLabel" hidden>
+          <p id="stageActionsLabel">Exportar arte</p>
+          <button type="button" id="copyBtn" class="pill-btn" disabled>Copiar texto</button>
+          <button type="button" id="downloadTxtBtn" class="pill-btn" aria-label="Baixar TXT" disabled>TXT</button>
+          <button type="button" id="downloadHtmlBtn" class="pill-btn" aria-label="Baixar HTML" disabled>HTML</button>
+          <button type="button" id="downloadPngBtn" class="pill-btn" aria-label="Baixar PNG" disabled>PNG</button>
+        </div>
+      </section>
+
+      <section class="ascii-card ascii-adjustments glass" id="ajustes" aria-labelledby="titulo-ajustes" tabindex="-1">
+        <div class="ascii-card-heading">
+          <h2 id="titulo-ajustes">Ajustes da arte</h2>
+          <button type="button" id="resetSettingsBtn" class="pill-btn">Restaurar</button>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="widthRange">
+            Nível de detalhe
+            <span class="control-value" id="widthValue" aria-hidden="true">500 cols</span>
+          </label>
+          <input type="range" id="widthRange" min="25" max="800" value="500" step="1">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="charsetSelect">Caracteres</label>
+          <select id="charsetSelect">
+            <option value="standard" selected>Padrão (@%#*+=-:. )</option>
+            <option value="detailed">Detalhado (70 níveis)</option>
+            <option value="braille">Braille (pontos 2×4)</option>
+            <option value="blocks">Blocos Unicode (█▓▒░ )</option>
+            <option value="simple">Minimalista (#*+-. )</option>
+            <option value="binary">Binário (10 )</option>
+            <option value="custom">Personalizado</option>
+          </select>
+          <div id="customCharsWrap" class="custom-chars-wrap">
+            <label class="sr-only" for="customCharsInput">Caracteres personalizados</label>
+            <input type="text" id="customCharsInput" value="@#S%?*+;:,." aria-describedby="customCharsHelp">
+            <span id="customCharsHelp" class="helper-text">Digite do mais denso ao mais leve. Use um espaço no final
+              para deixar áreas em branco.</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="canvasStyleSelect">Paleta da arte</label>
+          <select id="canvasStyleSelect">
+            <option value="dark" selected>Escuro clássico</option>
+            <option value="light">Claro (papel)</option>
+            <option value="matrix">Terminal verde</option>
+            <option value="amber">Terminal âmbar</option>
+          </select>
+        </div>
+
+        <label class="toggle-row" for="colorModeToggle">
+          Manter cores da mídia
+          <input type="checkbox" id="colorModeToggle">
+        </label>
+
+        <details class="ascii-advanced" open>
+          <summary>Ajustes avançados</summary>
+          <div class="control-group">
+            <label class="control-label" for="brightnessRange">Brilho <span class="control-value" id="brightnessValue"
+                aria-hidden="true">0</span></label>
+            <input type="range" id="brightnessRange" min="-100" max="100" value="0" step="1">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="contrastRange">Contraste <span class="control-value" id="contrastValue"
+                aria-hidden="true">10</span></label>
+            <input type="range" id="contrastRange" min="-100" max="100" value="10" step="1">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="sharpnessRange">Nitidez <span class="control-value" id="sharpnessValue"
+                aria-hidden="true">0%</span></label>
+            <input type="range" id="sharpnessRange" min="0" max="100" value="0" step="5">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="aspectRange">Proporção vertical <span class="control-value"
+                id="aspectValue" aria-hidden="true">0.52</span></label>
+            <input type="range" id="aspectRange" min="0.35" max="0.80" value="0.52" step="0.01">
+          </div>
+          <label class="toggle-row" for="ditherToggle">
+            Suavizar degradês (dithering)
+            <input type="checkbox" id="ditherToggle">
+          </label>
+          <label class="toggle-row" for="invertToggle">
+            Inverter luminosidade
+            <input type="checkbox" id="invertToggle">
+          </label>
+        </details>
+        <a class="ascii-jump" href="#previa">Voltar à prévia</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-panel glass glass--blur">
+      <div class="footer-panel__row">
+        <a class="footer-name" href="../index.html">Henrique Coelho<span>RIQ</span></a>
+        <nav class="footer-panel__contact" aria-label="Contato">
+          <a href="mailto:dev@riq.ia.br">E-mail</a>
+          <a href="https://linkedin.com/in/henrique-coelho01/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://instagram.com/riq74_" target="_blank" rel="noopener">Instagram</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Elementos ocultos usados para amostragem dos pixels e geração de vídeo demo -->
+  <canvas id="workCanvas" style="display:none;" aria-hidden="true"></canvas>
+  <canvas id="demoVideoCanvas" width="320" height="200" style="display:none;" aria-hidden="true"></canvas>
+
+  <!-- Container de Notificações Toast -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         Constantes de Taxa de Quadros, Conjuntos de Caracteres e Temas
+         ======================================================================== */
+      const TARGET_FPS = 24;
+
+      const CHARSETS = {
+        standard: '@%#*+=-:. ',
+        detailed: '$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\|()1{}[]?-_+~<>i!lI;:,"^`\'. ',
+        blocks: '█▓▒░ ',
+        simple: '#*+-. ',
+        binary: '10 '
+      };
+
+      const CANVAS_THEMES = {
+        dark: { bg: '#090b10', fg: '#f1f5f9', isDarkBg: true },
+        light: { bg: '#ffffff', fg: '#0f172a', isDarkBg: false },
+        matrix: { bg: '#040b06', fg: '#22c55e', isDarkBg: true },
+        amber: { bg: '#0c0904', fg: '#f59e0b', isDarkBg: true }
+      };
+
+      // Mapa de bits padrão Unicode Braille para grade 2x4 (dy: 0..3, dx: 0..1)
+      const BRAILLE_DOT_BITS = [
+        [0x01, 0x08],
+        [0x02, 0x10],
+        [0x04, 0x20],
+        [0x40, 0x80]
+      ];
+
+      /* ========================================================================
+         Referências aos Elementos do DOM
+         ======================================================================== */
+      const el = {
+        dropzone: document.getElementById('dropzone'),
+        dropzoneTitle: document.getElementById('dropzoneTitle'),
+        fileInput: document.getElementById('fileInput'),
+        previewBox: document.getElementById('previewBox'),
+        previewThumb: document.getElementById('previewThumb'),
+        previewVideo: document.getElementById('previewVideo'),
+        previewName: document.getElementById('previewName'),
+        previewDims: document.getElementById('previewDims'),
+        loadDemoBtn: document.getElementById('loadDemoBtn'),
+        loadDemoVideoBtn: document.getElementById('loadDemoVideoBtn'),
+        webcamBtn: document.getElementById('webcamBtn'),
+        webcamBtnLabel: document.getElementById('webcamBtnLabel'),
+
+        widthRange: document.getElementById('widthRange'),
+        widthValue: document.getElementById('widthValue'),
+        charsetSelect: document.getElementById('charsetSelect'),
+        customCharsWrap: document.getElementById('customCharsWrap'),
+        customCharsInput: document.getElementById('customCharsInput'),
+        canvasStyleSelect: document.getElementById('canvasStyleSelect'),
+        brightnessRange: document.getElementById('brightnessRange'),
+        brightnessValue: document.getElementById('brightnessValue'),
+        contrastRange: document.getElementById('contrastRange'),
+        contrastValue: document.getElementById('contrastValue'),
+        sharpnessRange: document.getElementById('sharpnessRange'),
+        sharpnessValue: document.getElementById('sharpnessValue'),
+        aspectRange: document.getElementById('aspectRange'),
+        aspectValue: document.getElementById('aspectValue'),
+        ditherToggle: document.getElementById('ditherToggle'),
+        colorModeToggle: document.getElementById('colorModeToggle'),
+        invertToggle: document.getElementById('invertToggle'),
+        resetSettingsBtn: document.getElementById('resetSettingsBtn'),
+
+        asciiViewport: document.getElementById('asciiViewport'),
+        emptyState: document.getElementById('emptyState'),
+        asciiFitContainer: document.getElementById('asciiFitContainer'),
+        asciiOutput: document.getElementById('asciiOutput'),
+        videoAsciiCanvas: document.getElementById('videoAsciiCanvas'),
+        gridStats: document.getElementById('gridStats'),
+        stageStats: document.getElementById('stageStats'),
+        stageActions: document.getElementById('stageActions'),
+        stageActionsLabel: document.getElementById('stageActionsLabel'),
+        fpsStats: document.getElementById('fpsStats'),
+
+        videoToolbar: document.getElementById('videoToolbar'),
+        playPauseBtn: document.getElementById('playPauseBtn'),
+        videoSeekWrap: document.getElementById('videoSeekWrap'),
+        videoSeekRange: document.getElementById('videoSeekRange'),
+        videoTimeLabel: document.getElementById('videoTimeLabel'),
+        muteBtn: document.getElementById('muteBtn'),
+        renderVideoBtn: document.getElementById('renderVideoBtn'),
+        renderVideoLabel: document.getElementById('renderVideoLabel'),
+
+        renderProgressBar: document.getElementById('renderProgressBar'),
+        renderProgressText: document.getElementById('renderProgressText'),
+        renderProgressFill: document.getElementById('renderProgressFill'),
+        renderProgressTrack: document.getElementById('renderProgressTrack'),
+        cancelRenderBtn: document.getElementById('cancelRenderBtn'),
+
+        copyBtn: document.getElementById('copyBtn'),
+        downloadTxtBtn: document.getElementById('downloadTxtBtn'),
+        downloadHtmlBtn: document.getElementById('downloadHtmlBtn'),
+        downloadPngBtn: document.getElementById('downloadPngBtn'),
+
+        canvas: document.getElementById('workCanvas'),
+        demoVideoCanvas: document.getElementById('demoVideoCanvas'),
+        toastContainer: document.getElementById('toastContainer')
+      };
+
+      const previewSampler = createFrameSampler(el.canvas);
+      const videoOutCtx = el.videoAsciiCanvas.getContext('2d', { alpha: false, willReadFrequently: true });
+      const demoVideoCtx = el.demoVideoCanvas.getContext('2d', { willReadFrequently: true });
+
+      /* ========================================================================
+         Estado da Aplicação
+         ======================================================================== */
+      const state = {
+        mode: 'none', // 'none' | 'image' | 'video' | 'webcam' | 'demo-video'
+        sourceImage: null,
+        imageName: 'ascii-art',
+        objectUrl: null,
+        frame: null,
+        rafId: null,
+        debounceTimer: null,
+
+        // Estado específico para Vídeo / Webcam / 24 FPS
+        cancelVideoFrame: null,
+        mediaVersion: 0,
+        videoPlaying: false,
+        webcamStream: null,
+        demoStartTime: 0,
+        demoPausedOffset: 0,
+        fpsFrames: 0,
+        fpsLastTime: 0,
+        isSeeking: false,
+
+        exportJob: null,
+        sourceFile: null,
+        webcamRecording: null
+      };
+
+      /* ========================================================================
+         Funções Utilitárias
+         ======================================================================== */
+      function clamp(val, min, max) {
+        return val < min ? min : val > max ? max : val;
+      }
+
+      function formatTime(seconds) {
+        if (!isFinite(seconds) || seconds < 0) return '00:00';
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /**
+       * Exibe uma notificação temporária na tela (substitui alert/confirm).
+       */
+      function showToast(message, type = 'info') {
+        if (!el.toastContainer) return;
+        const toast = document.createElement('div');
+        toast.className = 'toast' + (type === 'success' ? ' success' : type === 'error' ? ' error' : '');
+        toast.textContent = message;
+        el.toastContainer.replaceChildren(toast);
+
+        setTimeout(() => toast.remove(), 3500);
+      }
+
+      /**
+       * Habilita ou desabilita os botões de ação e exportação do palco.
+       */
+      function setActionButtonsEnabled(enabled) {
+        const disabled = !enabled;
+        const isImage = state.mode === 'image';
+        el.stageActions.hidden = disabled;
+        el.stageStats.hidden = disabled;
+        el.stageActionsLabel.textContent = isImage ? 'Exportar arte' : 'Exportar quadro atual';
+        el.downloadPngBtn.classList.toggle('pill-btn--lime', isImage && enabled);
+        el.dropzoneTitle.textContent = enabled ? 'Trocar arquivo' : 'Escolher arquivo';
+        el.copyBtn.disabled = disabled;
+        el.downloadTxtBtn.disabled = disabled;
+        el.downloadHtmlBtn.disabled = disabled;
+        el.downloadPngBtn.disabled = disabled;
+      }
+
+      /**
+       * Retorna o conjunto de caracteres ativo (predefinido ou personalizado).
+       */
+      function getActiveCharset() {
+        const selected = el.charsetSelect.value;
+        if (selected === 'custom') {
+          const custom = el.customCharsInput.value;
+          return custom && custom.length >= 2 ? custom : CHARSETS.standard;
+        }
+        return CHARSETS[selected] || CHARSETS.standard;
+      }
+
+      /**
+       * Agenda a renderização mantendo os sliders fluidos mesmo em resoluções altas (até 800 cols).
+       */
+      function scheduleRender() {
+        currentSettings = null;
+        if (state.mode === 'none') return;
+
+        // Se o vídeo/webcam estiver rodando, o próximo quadro (24fps) já lerá os novos ajustes
+        if (state.mode !== 'image' && state.videoPlaying) return;
+
+        if (state.rafId !== null) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+        if (state.debounceTimer !== null) {
+          clearTimeout(state.debounceTimer);
+          state.debounceTimer = null;
+        }
+
+        const targetCols = parseInt(el.widthRange.value, 10);
+        if (targetCols > 250) {
+          state.debounceTimer = setTimeout(() => {
+            state.debounceTimer = null;
+            renderAscii();
+          }, 55);
+        } else {
+          state.rafId = requestAnimationFrame(() => {
+            state.rafId = null;
+            renderAscii();
+          });
+        }
+      }
+
+      /**
+       * Encerra loops de vídeo, streams da webcam e renderizações ativas ao trocar de mídia.
+       */
+      function stopActiveMedia() {
+        stopVideoLoop();
+        state.mediaVersion++;
+        state.videoPlaying = false;
+        state.isSeeking = false;
+        cancelAnimationFrame(state.rafId);
+        clearTimeout(state.debounceTimer);
+        state.rafId = state.debounceTimer = null;
+        if (state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+        state.objectUrl = null;
+        state.sourceFile = null;
+        state.sourceImage = null;
+        state.frame = null;
+        el.videoAsciiCanvas.style.display = 'none';
+        el.asciiFitContainer.style.display = 'none';
+        el.emptyState.hidden = false;
+        setActionButtonsEnabled(false);
+
+        if (state.exportJob) {
+          cancelFullVideoRender(true);
+        }
+
+        if (state.webcamRecording) {
+          stopWebcam1080pRecording();
+        }
+
+        if (state.webcamStream) {
+          state.webcamStream.getTracks().forEach((track) => track.stop());
+          state.webcamStream = null;
+        }
+
+        el.previewVideo.onloadedmetadata = null;
+        el.previewVideo.onerror = null;
+        el.previewVideo.pause();
+        el.previewVideo.srcObject = null;
+        el.previewVideo.removeAttribute('src');
+        el.previewVideo.load();
+        el.previewBox.classList.remove('visible');
+
+        el.webcamBtn.classList.remove('btn-danger');
+        el.webcamBtnLabel.textContent = 'Usar webcam';
+        state.mode = 'none';
+        updateVideoToolbarUI();
+      }
+
+      function stopVideoLoop() {
+        state.cancelVideoFrame?.();
+        state.cancelVideoFrame = null;
+      }
+
+      function updateVideoToolbarUI() {
+        const isVideoMode = state.mode === 'video' || state.mode === 'webcam' || state.mode === 'demo-video';
+        el.videoToolbar.classList.toggle('visible', isVideoMode);
+        el.fpsStats.hidden = !isVideoMode;
+
+        if (!isVideoMode) return;
+
+        el.renderVideoBtn.disabled = Boolean(state.exportJob || (state.mode === 'webcam' && !state.frame));
+        const isFileVideo = state.mode === 'video';
+        el.videoSeekWrap.classList.toggle('hidden', !isFileVideo);
+        el.muteBtn.style.display = isFileVideo ? 'inline-flex' : 'none';
+
+        if (state.mode === 'webcam') {
+          el.playPauseBtn.textContent = state.videoPlaying ? 'Pausar prévia' : 'Retomar';
+          el.renderVideoLabel.textContent = state.webcamRecording
+            ? 'Finalizar e baixar'
+            : 'Gravar em 1080p';
+        } else {
+          el.playPauseBtn.textContent = state.videoPlaying ? 'Pausar' : 'Reproduzir';
+          el.renderVideoLabel.textContent = state.exportJob
+            ? 'Exportando…'
+            : 'Baixar WebM 1080p';
+        }
+
+        el.muteBtn.textContent = el.previewVideo.muted ? 'Ativar som' : 'Silenciar';
+      }
+
+      /**
+       * Aplica um filtro de nitidez (convolução 3x3) para realçar bordas e micro-detalhes.
+       */
+      function applySharpen(srcData, out, width, height, strength) {
+        out.set(srcData);
+        const amount = (strength / 100) * 1.15;
+        const centerWeight = 1 + 4 * amount;
+
+        for (let y = 1; y < height - 1; y++) {
+          for (let x = 1; x < width - 1; x++) {
+            const idx = (y * width + x) * 4;
+            if (srcData[idx + 3] < 20) continue;
+
+            const up = ((y - 1) * width + x) * 4;
+            const down = ((y + 1) * width + x) * 4;
+            const left = (y * width + (x - 1)) * 4;
+            const right = (y * width + (x + 1)) * 4;
+
+            for (let c = 0; c < 3; c++) {
+              const val =
+                srcData[idx + c] * centerWeight -
+                (srcData[up + c] + srcData[down + c] + srcData[left + c] + srcData[right + c]) * amount;
+              out[idx + c] = clamp(Math.round(val), 0, 255);
+            }
+          }
+        }
+        return out;
+      }
+
+      /**
+       * Ajusta automaticamente a escala da arte ASCII de imagem para caber perfeitamente na tela.
+       */
+      function fitAsciiToViewport() {
+        if (state.mode !== 'image' || !state.frame) return;
+
+        const natW = el.asciiOutput.offsetWidth;
+        const natH = el.asciiOutput.offsetHeight;
+        if (!natW || !natH) return;
+
+        const inset = parseFloat(getComputedStyle(el.asciiViewport).paddingInlineStart) || 0;
+        const availW = Math.max(1, el.asciiViewport.clientWidth - 2 * inset);
+        const availH = Math.max(1, el.asciiViewport.clientHeight - 2 * inset);
+
+        const scale = Math.min(availW / natW, availH / natH, 4);
+        el.asciiFitContainer.style.width = `${Math.max(1, Math.floor(natW * scale))}px`;
+        el.asciiFitContainer.style.height = `${Math.max(1, Math.floor(natH * scale))}px`;
+        el.asciiOutput.style.transform = `scale(${scale})`;
+      }
+
+      /* ========================================================================
+         Carregamento de Mídia Local (Imagem, Vídeo, Webcam e Demos Procedurais)
+         ======================================================================== */
+      function loadMediaFromFile(file) {
+        if (!file) return;
+        if (file.type.startsWith('video/')) {
+          loadVideoFromFile(file);
+        } else if (file.type.startsWith('image/')) {
+          loadImageFromFile(file);
+        } else {
+          showToast('Por favor, selecione uma imagem ou vídeo válido.', 'error');
+        }
+      }
+
+      function loadImageFromFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Por favor, selecione um arquivo de imagem válido.', 'error');
+          return;
+        }
+
+        try {
+          stopActiveMedia();
+
+          const url = URL.createObjectURL(file);
+          state.objectUrl = url;
+
+          const img = new Image();
+          img.onload = () => {
+            if (state.objectUrl !== url) return;
+            state.mode = 'image';
+            state.sourceImage = img;
+            state.imageName = (file.name || 'imagem').replace(/\.[^/.]+$/, '');
+
+            el.previewThumb.src = url;
+            el.previewThumb.classList.remove('hidden');
+            el.previewVideo.classList.add('hidden');
+            el.previewName.textContent = file.name || 'imagem-colada.png';
+            el.previewDims.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
+            el.previewBox.classList.add('visible');
+
+            updateVideoToolbarUI();
+            renderAscii();
+            showToast('Imagem convertida com sucesso!', 'success');
+          };
+          img.onerror = () => {
+            if (state.objectUrl === url) showToast('Não foi possível ler este arquivo de imagem.', 'error');
+          };
+          img.src = url;
+        } catch (err) {
+          showToast('Erro ao carregar a imagem.', 'error');
+        }
+      }
+
+      /**
+       * Carrega um arquivo de vídeo local (MP4, WebM, OGG) e inicia a conversão em 24 FPS.
+       */
+      function loadVideoFromFile(file) {
+        try {
+          stopActiveMedia();
+
+          const url = URL.createObjectURL(file);
+          state.objectUrl = url;
+          state.sourceImage = null;
+          state.sourceFile = file;
+          state.imageName = (file.name || 'video').replace(/\.[^/.]+$/, '');
+
+          el.previewVideo.muted = true;
+          el.previewVideo.classList.remove('hidden');
+          el.previewThumb.classList.add('hidden');
+
+          el.previewVideo.onloadedmetadata = () => {
+            state.mode = 'video';
+
+            const w = el.previewVideo.videoWidth;
+            const h = el.previewVideo.videoHeight;
+            const dur = formatTime(el.previewVideo.duration);
+
+            el.previewName.textContent = file.name || 'video.mp4';
+            el.previewDims.textContent = `${w} × ${h} px • ${dur}`;
+            el.previewBox.classList.add('visible');
+
+            el.videoSeekRange.max = String(el.previewVideo.duration || 100);
+            el.videoSeekRange.value = '0';
+            el.videoTimeLabel.textContent = `00:00 / ${dur}`;
+
+            el.previewVideo.play().then(() => {
+              if (state.objectUrl !== url || state.exportJob) return;
+              state.videoPlaying = true;
+              updateVideoToolbarUI();
+              startVideoLoop();
+              showToast(`Vídeo carregado em modo ASCII (${TARGET_FPS} FPS)!`, 'success');
+            }).catch(() => {
+              if (state.objectUrl !== url || state.mode !== 'video') return;
+              state.videoPlaying = false;
+              updateVideoToolbarUI();
+              renderAscii();
+              showToast('Vídeo pronto. Clique em Reproduzir para iniciar.');
+            });
+          };
+
+          el.previewVideo.onerror = () => {
+            showToast('Formato de vídeo não suportado por este navegador.', 'error');
+          };
+          el.previewVideo.src = url;
+        } catch (err) {
+          showToast('Erro ao carregar o vídeo.', 'error');
+        }
+      }
+
+      /**
+       * Ativa ou desativa a captura da Webcam ao vivo 100% localmente em 24 FPS.
+       */
+      async function toggleWebcam() {
+        if (state.mode === 'webcam') {
+          stopActiveMedia();
+          showToast('Webcam desativada.');
+          return;
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('Seu navegador ou ambiente não permite acesso à webcam.', 'error');
+          return;
+        }
+
+        try {
+          stopActiveMedia();
+          const version = state.mediaVersion;
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: { width: { ideal: 640 }, height: { ideal: 360 }, frameRate: { ideal: TARGET_FPS } },
+            audio: false
+          });
+
+          if (state.mediaVersion !== version) {
+            stream.getTracks().forEach(track => track.stop());
+            return;
+          }
+          state.webcamStream = stream;
+          state.sourceImage = null;
+          state.imageName = 'webcam-ascii';
+          state.mode = 'webcam';
+
+          el.previewVideo.srcObject = stream;
+          el.previewVideo.muted = true;
+          el.previewVideo.classList.remove('hidden');
+          el.previewThumb.classList.add('hidden');
+
+          await el.previewVideo.play();
+          if (state.webcamStream !== stream) return;
+
+          const w = el.previewVideo.videoWidth || 640;
+          const h = el.previewVideo.videoHeight || 360;
+          el.previewName.textContent = 'Webcam ao Vivo (local)';
+          el.previewDims.textContent = `${w} × ${h} px • ${TARGET_FPS} FPS`;
+          el.previewBox.classList.add('visible');
+
+          el.webcamBtn.classList.add('btn-danger');
+          el.webcamBtnLabel.textContent = 'Parar webcam';
+
+          state.videoPlaying = true;
+          renderAscii();
+          updateVideoToolbarUI();
+          startVideoLoop();
+          showToast(`Webcam ativada em tempo real (${TARGET_FPS} FPS)!`, 'success');
+        } catch (err) {
+          showToast('Não foi possível acessar a webcam (permissão negada ou indisponível).', 'error');
+        }
+      }
+
+      /**
+       * Inicia uma animação procedural local (320x200) para testar Vídeo em ASCII sem enviar arquivos.
+       */
+      function startDemoVideo() {
+        try {
+          stopActiveMedia();
+          state.mode = 'demo-video';
+          state.sourceImage = null;
+          state.imageName = 'animacao-ascii';
+          state.demoStartTime = performance.now();
+          state.demoPausedOffset = 0;
+          state.videoPlaying = true;
+
+          drawDemoVideoFrame(0);
+
+          el.previewThumb.src = el.demoVideoCanvas.toDataURL('image/png');
+          el.previewThumb.classList.remove('hidden');
+          el.previewVideo.classList.add('hidden');
+          el.previewName.textContent = 'animacao-local.webm (procedural)';
+          el.previewDims.textContent = `320 × 200 px • ${TARGET_FPS} FPS`;
+          el.previewBox.classList.add('visible');
+
+          updateVideoToolbarUI();
+          startVideoLoop();
+          showToast(`Vídeo de teste iniciado (${TARGET_FPS} FPS)!`, 'success');
+        } catch (err) {
+          showToast('Erro ao iniciar vídeo de teste.', 'error');
+        }
+      }
+
+      /**
+       * Desenha um quadro animado (planeta 3D com órbita, ondas e estrelas) 100% localmente.
+       */
+      function drawDemoVideoFrame(timeSec, c = demoVideoCtx) {
+        const { width: w, height: h } = c.canvas;
+
+        const bg = c.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, '#050814');
+        bg.addColorStop(0.55, '#131d3b');
+        bg.addColorStop(1, '#261438');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, w, h);
+
+        for (let band = 0; band < 3; band++) {
+          c.beginPath();
+          const hue = (195 + band * 45 + timeSec * 24) % 360;
+          c.strokeStyle = `hsla(${hue}, 90%, 62%, 0.55)`;
+          c.lineWidth = 4;
+          for (let x = 0; x <= w; x += 8) {
+            const y =
+              h * 0.52 +
+              Math.sin(x * 0.025 + timeSec * (2.2 + band * 0.4) + band * 1.6) * (24 + band * 12) +
+              Math.cos(x * 0.012 - timeSec * 1.4) * 14;
+            if (x === 0) c.moveTo(x, y);
+            else c.lineTo(x, y);
+          }
+          c.stroke();
+        }
+
+        const cx = w * 0.5 + Math.sin(timeSec * 0.9) * 26;
+        const cy = h * 0.48 + Math.cos(timeSec * 1.1) * 10;
+        const radius = 44;
+
+        const orbitAngle = timeSec * 1.8;
+        const moonX = cx + Math.cos(orbitAngle) * 86;
+        const moonY = cy + Math.sin(orbitAngle) * 22;
+        const moonBehind = Math.sin(orbitAngle) < 0;
+
+        const drawMoon = () => {
+          const mGrad = c.createRadialGradient(moonX - 4, moonY - 4, 2, moonX, moonY, 14);
+          mGrad.addColorStop(0, '#ffffff');
+          mGrad.addColorStop(0.5, '#38bdf8');
+          mGrad.addColorStop(1, '#1e3a8a');
+          c.fillStyle = mGrad;
+          c.beginPath();
+          c.arc(moonX, moonY, 13, 0, Math.PI * 2);
+          c.fill();
+        };
+
+        if (moonBehind) drawMoon();
+
+        const lightX = cx + Math.cos(timeSec * 1.2) * 18;
+        const lightY = cy - 16;
+        const pGrad = c.createRadialGradient(lightX, lightY, 6, cx, cy, radius);
+        pGrad.addColorStop(0, '#fff7d6');
+        pGrad.addColorStop(0.45, '#f59e0b');
+        pGrad.addColorStop(0.85, '#be185d');
+        pGrad.addColorStop(1, '#1e1b4b');
+        c.fillStyle = pGrad;
+        c.beginPath();
+        c.arc(cx, cy, radius, 0, Math.PI * 2);
+        c.fill();
+
+        c.save();
+        c.translate(cx, cy);
+        c.rotate(Math.sin(timeSec * 0.7) * 0.22 - 0.25);
+        c.strokeStyle = 'rgba(255, 245, 210, 0.88)';
+        c.lineWidth = 5;
+        c.beginPath();
+        c.ellipse(0, 0, 74, 15, 0, 0, Math.PI * 2);
+        c.stroke();
+        c.restore();
+
+        if (!moonBehind) drawMoon();
+
+        c.fillStyle = '#ffffff';
+        for (let i = 0; i < 28; i++) {
+          const sx = ((i * 73 + timeSec * 18) % w + w) % w;
+          const sy = (i * 41 + 17) % h;
+          const sr = 1.2 + Math.abs(Math.sin(timeSec * 3 + i)) * 1.4;
+          c.beginPath();
+          c.arc(sx, sy, sr, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+
+      /**
+       * Loop contínuo de renderização travado em 24 FPS para Vídeo, Webcam e Vídeo de Teste.
+       */
+      function startVideoLoop() {
+        stopVideoLoop();
+        state.fpsFrames = 0;
+        state.fpsLastTime = performance.now();
+        const isDemo = state.mode === 'demo-video';
+        const video = el.previewVideo;
+        const onVideoFrame = !isDemo && typeof video.requestVideoFrameCallback === 'function';
+        const interval = 1 / TARGET_FPS;
+        let nextTime = -Infinity;
+        let lastTime = -Infinity;
+        let lastSeekUpdate = -Infinity;
+
+        function scheduleFrame() {
+          if (onVideoFrame) {
+            const id = video.requestVideoFrameCallback(tick);
+            state.cancelVideoFrame = () => video.cancelVideoFrameCallback(id);
+          } else {
+            const id = requestAnimationFrame(tick);
+            state.cancelVideoFrame = () => cancelAnimationFrame(id);
+          }
+        }
+
+        function tick(now, metadata) {
+          state.cancelVideoFrame = null;
+          if (!state.videoPlaying) return;
+          const time = isDemo ? (now - state.demoStartTime) / 1000 + state.demoPausedOffset
+            : metadata?.mediaTime ?? video.currentTime;
+          if (time < lastTime || nextTime === -Infinity) nextTime = time;
+          lastTime = time;
+
+          if (time + 0.001 >= nextTime) {
+            nextTime += Math.max(1, Math.floor((time - nextTime) / interval) + 1) * interval;
+            if (isDemo) drawDemoVideoFrame(time);
+            if (renderAscii()) state.fpsFrames++;
+          }
+
+          if (state.mode === 'video' && !state.isSeeking && now - lastSeekUpdate >= 150) {
+            lastSeekUpdate = now;
+            el.videoSeekRange.value = String(video.currentTime);
+            const label = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+            if (el.videoTimeLabel.textContent !== label) el.videoTimeLabel.textContent = label;
+          }
+
+          const elapsed = now - state.fpsLastTime;
+          if (elapsed >= 500) {
+            const fps = Math.min(TARGET_FPS, Math.round((state.fpsFrames * 1000) / elapsed));
+            el.fpsStats.textContent = `${fps} / ${TARGET_FPS} FPS`;
+            state.fpsFrames = 0;
+            state.fpsLastTime = now;
+          }
+          scheduleFrame();
+        }
+
+        scheduleFrame();
+      }
+
+      /**
+       * Gera uma imagem detalhada 100% localmente via Canvas (sem qualquer recurso externo).
+       */
+      function generateDemoImage() {
+        try {
+          stopActiveMedia();
+          const version = state.mediaVersion;
+
+          const demoCanvas = document.createElement('canvas');
+          demoCanvas.width = 640;
+          demoCanvas.height = 420;
+          const dctx = demoCanvas.getContext('2d');
+
+          const sky = dctx.createLinearGradient(0, 0, 0, 420);
+          sky.addColorStop(0, '#070b1a');
+          sky.addColorStop(0.55, '#1d2b53');
+          sky.addColorStop(0.85, '#6b2d5c');
+          sky.addColorStop(1, '#f08a5d');
+          dctx.fillStyle = sky;
+          dctx.fillRect(0, 0, 640, 420);
+
+          dctx.fillStyle = '#ffffff';
+          for (let i = 0; i < 65; i++) {
+            const sx = (i * 97 + 23) % 640;
+            const sy = (i * 53 + 11) % 210;
+            const sr = (i % 3 === 0) ? 2.1 : 1.1;
+            dctx.globalAlpha = 0.45 + (i % 5) * 0.12;
+            dctx.beginPath();
+            dctx.arc(sx, sy, sr, 0, Math.PI * 2);
+            dctx.fill();
+          }
+          dctx.globalAlpha = 1;
+
+          const planetGrad = dctx.createRadialGradient(455, 110, 12, 470, 125, 76);
+          planetGrad.addColorStop(0, '#fff7d6');
+          planetGrad.addColorStop(0.5, '#f6c270');
+          planetGrad.addColorStop(1, '#6b3b5b');
+          dctx.fillStyle = planetGrad;
+          dctx.beginPath();
+          dctx.arc(470, 125, 68, 0, Math.PI * 2);
+          dctx.fill();
+
+          dctx.save();
+          dctx.translate(470, 125);
+          dctx.rotate(-0.28);
+          dctx.strokeStyle = 'rgba(255, 240, 200, 0.78)';
+          dctx.lineWidth = 7;
+          dctx.beginPath();
+          dctx.ellipse(0, 0, 112, 22, 0, 0, Math.PI * 2);
+          dctx.stroke();
+          dctx.restore();
+
+          dctx.fillStyle = '#1b1d36';
+          dctx.beginPath();
+          dctx.moveTo(0, 320);
+          dctx.lineTo(110, 185);
+          dctx.lineTo(220, 265);
+          dctx.lineTo(340, 160);
+          dctx.lineTo(475, 270);
+          dctx.lineTo(580, 205);
+          dctx.lineTo(640, 260);
+          dctx.lineTo(640, 420);
+          dctx.lineTo(0, 420);
+          dctx.closePath();
+          dctx.fill();
+
+          dctx.fillStyle = '#3a4170';
+          dctx.beginPath();
+          dctx.moveTo(340, 160);
+          dctx.lineTo(395, 275);
+          dctx.lineTo(315, 280);
+          dctx.closePath();
+          dctx.fill();
+
+          const lake = dctx.createLinearGradient(0, 300, 0, 420);
+          lake.addColorStop(0, '#10162a');
+          lake.addColorStop(1, '#060812');
+          dctx.fillStyle = lake;
+          dctx.fillRect(0, 300, 640, 120);
+
+          dctx.fillStyle = 'rgba(255, 224, 150, 0.65)';
+          for (let y = 308; y < 405; y += 9) {
+            const w = Math.max(18, 120 - (y - 308) * 0.9);
+            dctx.fillRect(470 - w / 2, y, w, 3);
+          }
+
+          dctx.fillStyle = '#070a14';
+          const trees = [
+            { x: 55, y: 315, s: 1.0 },
+            { x: 100, y: 325, s: 0.85 },
+            { x: 145, y: 318, s: 1.15 }
+          ];
+          trees.forEach((t) => {
+            for (let layer = 0; layer < 4; layer++) {
+              const topY = t.y - (78 - layer * 16) * t.s;
+              const botY = topY + 28 * t.s;
+              const halfW = (14 + layer * 8) * t.s;
+              dctx.beginPath();
+              dctx.moveTo(t.x, topY);
+              dctx.lineTo(t.x - halfW, botY);
+              dctx.lineTo(t.x + halfW, botY);
+              dctx.closePath();
+              dctx.fill();
+            }
+          });
+
+          const dataUrl = demoCanvas.toDataURL('image/png');
+          const img = new Image();
+          img.onload = () => {
+            if (state.mediaVersion !== version) return;
+            state.mode = 'image';
+            state.sourceImage = img;
+            state.imageName = 'paisagem-exemplo';
+
+            el.previewThumb.src = dataUrl;
+            el.previewThumb.classList.remove('hidden');
+            el.previewVideo.classList.add('hidden');
+            el.previewName.textContent = 'paisagem-exemplo.png (local)';
+            el.previewDims.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
+            el.previewBox.classList.add('visible');
+
+            updateVideoToolbarUI();
+            renderAscii();
+            showToast('Imagem de teste carregada!', 'success');
+          };
+          img.src = dataUrl;
+        } catch (err) {
+          showToast('Erro ao gerar imagem de teste.', 'error');
+        }
+      }
+
+      /* ========================================================================
+         Motor de Conversão para ASCII Art e Modo Braille Ultra (2x4)
+         ======================================================================== */
+      let currentSettings;
+
+      function getCurrentSettings() {
+        if (currentSettings) return currentSettings;
+        const canvasStyle = el.canvasStyleSelect.value;
+        const brightness = Number(el.brightnessRange.value);
+        const contrast = Number(el.contrastRange.value);
+        const factor = (259 * (contrast + 255)) / (255 * (259 - contrast));
+        const levels = Uint8Array.from({ length: 256 }, (_, value) =>
+          clamp(Math.round(factor * (value - 128) + 128 + brightness), 0, 255)
+        );
+        currentSettings = {
+          cols: parseInt(el.widthRange.value, 10),
+          aspectRatio: parseFloat(el.aspectRange.value),
+          levels,
+          sharpness: parseInt(el.sharpnessRange.value, 10),
+          useDither: el.ditherToggle.checked,
+          isColor: el.colorModeToggle.checked,
+          invert: el.invertToggle.checked,
+          isBraille: el.charsetSelect.value === 'braille',
+          charset: getActiveCharset(),
+          themeInfo: CANVAS_THEMES[canvasStyle] || CANVAS_THEMES.dark
+        };
+        return currentSettings;
+      }
+
+      function getActiveSource() {
+        if (state.mode === 'image' && state.sourceImage) {
+          return {
+            src: state.sourceImage,
+            width: state.sourceImage.naturalWidth || state.sourceImage.width,
+            height: state.sourceImage.naturalHeight || state.sourceImage.height
+          };
+        }
+        if ((state.mode === 'video' || state.mode === 'webcam') && el.previewVideo.readyState >= 2) {
+          return {
+            src: el.previewVideo,
+            width: el.previewVideo.videoWidth,
+            height: el.previewVideo.videoHeight
+          };
+        }
+        if (state.mode === 'demo-video') {
+          return {
+            src: el.demoVideoCanvas,
+            width: el.demoVideoCanvas.width,
+            height: el.demoVideoCanvas.height
+          };
+        }
+        return null;
+      }
+
+      function createFrameSampler(canvas = document.createElement('canvas')) {
+        return { canvas, ctx: canvas.getContext('2d', { willReadFrequently: true }), frame: {} };
+      }
+
+      function samplePixels(sampler, src, width, height, sharpness, highQuality) {
+        const { canvas, ctx } = sampler;
+        if (canvas.width !== width) canvas.width = width;
+        if (canvas.height !== height) canvas.height = height;
+        ctx.imageSmoothingQuality = highQuality ? 'high' : 'medium';
+        ctx.clearRect(0, 0, width, height);
+        if (src.draw) src.draw(ctx, 0, 0, width, height);
+        else ctx.drawImage(src, 0, 0, width, height);
+        const pixels = ctx.getImageData(0, 0, width, height).data;
+        if (sharpness <= 0 || width < 3 || height < 3) return pixels;
+        if (sampler.sharpPixels?.length !== pixels.length) {
+          sampler.sharpPixels = new Uint8ClampedArray(pixels.length);
+        }
+        return applySharpen(pixels, sampler.sharpPixels, width, height, sharpness);
+      }
+
+      function diffuseTone(tones, pixels, index, x, y, width, height, error) {
+        if (x + 1 < width && pixels[index * 4 + 7] >= 20) tones[index + 1] += error * 0.4375;
+        if (y + 1 === height) return;
+        const next = index + width;
+        if (x > 0 && pixels[next * 4 - 1] >= 20) tones[next - 1] += error * 0.1875;
+        if (pixels[next * 4 + 3] >= 20) tones[next] += error * 0.3125;
+        if (x + 1 < width && pixels[next * 4 + 7] >= 20) tones[next + 1] += error * 0.0625;
+      }
+
+      function computeAsciiFrame(sampler, src, srcWidth, srcHeight, settings, highQuality) {
+        const { cols, aspectRatio, sharpness, useDither, isColor, invert, isBraille, charset, themeInfo, levels } = settings;
+        const rows = Math.max(1, Math.round((srcHeight / srcWidth) * cols * aspectRatio));
+        const pxW = isBraille ? cols * 2 : cols;
+        const pxH = isBraille ? rows * 4 : rows;
+        const pixels = samplePixels(sampler, src, pxW, pxH, sharpness, highQuality);
+        const count = cols * rows;
+        const { frame } = sampler;
+        if (frame.chars?.length !== count) frame.chars = new Uint16Array(count);
+        if (isColor && sampler.colors?.length !== count) sampler.colors = new Uint32Array(count);
+        const chars = frame.chars;
+        const colors = isColor ? sampler.colors : null;
+        const maxIndex = charset.length - 1;
+        const darkToLight = isBraille ? !themeInfo.isDarkBg : themeInfo.isDarkBg;
+        const scale = isBraille ? 1 : maxIndex;
+        const pixelCount = pxW * pxH;
+
+        if (useDither && sampler.tones?.length !== pixelCount) sampler.tones = new Float32Array(pixelCount);
+        const tones = useDither ? sampler.tones : null;
+        if (isBraille && sampler.dots?.length !== pixelCount) sampler.dots = new Uint8Array(pixelCount);
+        const dots = sampler.dots;
+
+        for (let i = 0, p = 0; i < pixelCount; i++, p += 4) {
+          if (pixels[p + 3] < 20) {
+            if (isBraille) dots[i] = 0;
+            else chars[i] = 32;
+            continue;
+          }
+          const r = levels[pixels[p]];
+          const g = levels[pixels[p + 1]];
+          const b = levels[pixels[p + 2]];
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          const normalized = darkToLight ? (255 - lum) / 255 : lum / 255;
+          const tone = Math.fround((invert ? 1 - normalized : normalized) * scale);
+          if (tones) tones[i] = tone;
+          else if (isBraille) dots[i] = tone >= 0.5;
+          else chars[i] = charset.charCodeAt(Math.round(tone));
+          if (colors && !isBraille) colors[i] = (r << 16) | (g << 8) | b;
+        }
+
+        if (tones) {
+          for (let y = 0, i = 0; y < pxH; y++) {
+            for (let x = 0; x < pxW; x++, i++) {
+              if (pixels[i * 4 + 3] < 20) continue;
+              const tone = tones[i];
+              const next = clamp(Math.round(tone), 0, scale);
+              if (isBraille) dots[i] = next;
+              else chars[i] = charset.charCodeAt(next);
+              diffuseTone(tones, pixels, i, x, y, pxW, pxH, tone - next);
+            }
+          }
+        }
+
+        if (isBraille) {
+          for (let y = 0, i = 0; y < rows; y++) {
+            for (let x = 0; x < cols; x++, i++) {
+              let mask = 0;
+              let r = 0;
+              let g = 0;
+              let b = 0;
+              let lit = 0;
+              for (let dy = 0; dy < 4; dy++) {
+                const start = (y * 4 + dy) * pxW + x * 2;
+                for (let dx = 0; dx < 2; dx++) {
+                  const dot = start + dx;
+                  if (!dots[dot]) continue;
+                  mask |= BRAILLE_DOT_BITS[dy][dx];
+                  if (colors) {
+                    const p = dot * 4;
+                    r += levels[pixels[p]];
+                    g += levels[pixels[p + 1]];
+                    b += levels[pixels[p + 2]];
+                    lit++;
+                  }
+                }
+              }
+              chars[i] = 0x2800 + mask;
+              if (colors && lit) {
+                colors[i] = (Math.round(r / lit) << 16) | (Math.round(g / lit) << 8) | Math.round(b / lit);
+              }
+            }
+          }
+        }
+
+        Object.assign(frame, { colors, cols, rows, isBraille, pxW, pxH, themeInfo, charset });
+        return frame;
+      }
+
+      function getFrameLine(frame, row) {
+        const start = row * frame.cols;
+        return String.fromCharCode(...frame.chars.subarray(start, start + frame.cols));
+      }
+
+      function getFrameText(frame) {
+        return Array.from({ length: frame.rows }, (_, row) => getFrameLine(frame, row)).join('\n');
+      }
+
+      function rgbStyle(color) {
+        return `rgb(${color >> 16},${(color >> 8) & 255},${color & 255})`;
+      }
+
+      function buildOptimizedColorHtml(frame) {
+        const { chars, colors, rows, cols } = frame;
+        const parts = [];
+        for (let y = 0; y < rows; y++) {
+          const end = (y + 1) * cols;
+          for (let i = y * cols; i < end;) {
+            const start = i++;
+            const char = chars[start];
+            if (char === 32 || char === 0x2800) {
+              parts.push(String.fromCharCode(char));
+              continue;
+            }
+            const color = colors[start] & 0xfcfcfc;
+            while (i < end && chars[i] !== 32 && chars[i] !== 0x2800 && (colors[i] & 0xfcfcfc) === color) i++;
+            const text = String.fromCharCode(...chars.subarray(start, i));
+            parts.push(`<span style="color:${rgbStyle(color)}">${escapeHtml(text)}</span>`);
+          }
+          if (y + 1 < rows) parts.push('\n');
+        }
+        return parts.join('');
+      }
+
+      const FONT_FAMILY = 'ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Monaco, Consolas, "Courier New", monospace';
+      const canvasLayouts = new WeakMap();
+
+      function getCanvasLayout(ctx, frame, pad) {
+        const { width, height } = ctx.canvas;
+        const { cols, rows, isBraille } = frame;
+        const last = canvasLayouts.get(ctx);
+        if (last && last.width === width && last.height === height && last.cols === cols &&
+          last.rows === rows && last.isBraille === isBraille && last.pad === pad) return last;
+        const sample = isBraille ? '\u28ff' : 'M';
+        ctx.font = `100px ${FONT_FAMILY}`;
+        const charAspect = (ctx.measureText(sample).width || 60) / 100;
+        const lineHeight = Math.max(1, Math.min(
+          Math.max(20, width - pad * 2) / (cols * charAspect),
+          Math.max(20, height - pad * 2) / rows
+        ));
+        const font = `${lineHeight.toFixed(2)}px ${FONT_FAMILY}`;
+        ctx.font = font;
+        const charWidth = ctx.measureText(sample).width || lineHeight * charAspect;
+        const x = Math.floor((width - cols * charWidth) / 2);
+        const y = Math.floor((height - rows * lineHeight) / 2);
+        const layout = { width, height, cols, rows, isBraille, pad, lineHeight, font, charWidth, x, y };
+        canvasLayouts.set(ctx, layout);
+        return layout;
+      }
+
+      function paintAsciiCells(ctx, frame, layout, colorMask = 0xffffff) {
+        const { chars, colors, cols, rows, themeInfo } = frame;
+        const { x, y, lineHeight, charWidth, font, width, height } = layout;
+        ctx.fillStyle = themeInfo.bg;
+        ctx.fillRect(0, 0, width, height);
+        ctx.font = font;
+        ctx.textBaseline = 'top';
+
+        if (!colors) {
+          ctx.fillStyle = themeInfo.fg;
+          for (let row = 0; row < rows; row++) ctx.fillText(getFrameLine(frame, row), x, y + row * lineHeight);
+          return;
+        }
+
+        for (let row = 0; row < rows; row++) {
+          const start = row * cols;
+          const end = start + cols;
+          const drawY = y + row * lineHeight;
+          for (let i = start; i < end;) {
+            const run = i++;
+            if (chars[run] === 32 || chars[run] === 0x2800) continue;
+            const color = colors[run] & colorMask;
+            while (i < end && chars[i] !== 32 && chars[i] !== 0x2800 && (colors[i] & colorMask) === color) i++;
+            ctx.fillStyle = rgbStyle(color);
+            ctx.fillText(String.fromCharCode(...chars.subarray(run, i)), x + (run - start) * charWidth, drawY);
+          }
+        }
+      }
+
+      // As fases preservam o antialiasing dos glifos em posições fracionárias.
+      const GLYPH_PHASES = 4;
+      const GLYPH_VARIANTS = GLYPH_PHASES * GLYPH_PHASES;
+      const isLittleEndian = new Uint8Array(Uint32Array.of(1).buffer)[0] === 1;
+
+      function nativeColor(rgb) {
+        return 0xff000000 | ((rgb & 255) << 16) | (rgb & 0xff00) | (rgb >>> 16);
+      }
+
+      function buildGlyphRaster(ctx, frame, layout) {
+        const { cols, rows, isBraille, charset } = frame;
+        const { lineHeight, charWidth, width, height, x, y, font } = layout;
+        if (!isLittleEndian || cols < 100 || lineHeight > 16 || x < 0 || y < 0) return null;
+        const codes = isBraille
+          ? Array.from({ length: 255 }, (_, index) => 0x2801 + index)
+          : [...new Set(charset.split('').map(char => char.charCodeAt(0)))].filter(code => code !== 32);
+        if (!codes.length || codes.length > 256 || codes.some(code => code >= 0xd800 && code <= 0xdfff)) return null;
+
+        const atlas = document.createElement('canvas');
+        const atlasCtx = atlas.getContext('2d', { willReadFrequently: true });
+        const glyphs = codes.map(code => String.fromCharCode(code));
+        atlasCtx.font = font;
+        atlasCtx.textBaseline = 'top';
+        let left = 0;
+        let top = 0;
+        let right = 0;
+        let bottom = 0;
+        for (const glyph of glyphs) {
+          const bounds = atlasCtx.measureText(glyph);
+          left = Math.max(left, Math.ceil(bounds.actualBoundingBoxLeft) + 1);
+          top = Math.max(top, Math.ceil(bounds.actualBoundingBoxAscent) + 1);
+          right = Math.max(right, Math.ceil(bounds.actualBoundingBoxRight) + 2);
+          bottom = Math.max(bottom, Math.ceil(bounds.actualBoundingBoxDescent) + 2);
+        }
+        const tileW = left + right;
+        const tileH = top + bottom;
+        const across = Math.min(64, codes.length * GLYPH_VARIANTS);
+        const variantCount = codes.length * GLYPH_VARIANTS;
+        // A margem deixa os glifos avançarem nas bordas sem invadir outra linha.
+        const gutter = Math.max(left, top, right, bottom) + 2;
+        const stride = width + gutter * 2;
+        const image = ctx.createImageData(stride, height + gutter * 2);
+        const pixels = new Uint32Array(image.data.buffer);
+        const xOffsets = new Int32Array(cols);
+        const yOffsets = new Int32Array(rows);
+        const xPhases = new Uint8Array(cols);
+        const yPhases = new Uint8Array(rows);
+
+        for (let col = 0; col < cols; col++) {
+          const position = Math.round((x + col * charWidth) * GLYPH_PHASES);
+          xOffsets[col] = Math.floor(position / GLYPH_PHASES) + gutter;
+          xPhases[col] = position % GLYPH_PHASES;
+        }
+        for (let row = 0; row < rows; row++) {
+          const position = Math.round((y + row * lineHeight) * GLYPH_PHASES);
+          yOffsets[row] = (Math.floor(position / GLYPH_PHASES) + gutter) * stride;
+          yPhases[row] = (position % GLYPH_PHASES) * GLYPH_PHASES;
+        }
+
+        atlas.width = tileW * across;
+        atlas.height = tileH * Math.ceil(variantCount / across);
+        atlasCtx.font = font;
+        atlasCtx.textBaseline = 'top';
+        for (let index = 0; index < variantCount; index++) {
+          const tileX = (index % across) * tileW;
+          const tileY = Math.floor(index / across) * tileH;
+          const phaseX = (index % GLYPH_PHASES) / GLYPH_PHASES;
+          const phaseY = Math.floor(index / GLYPH_PHASES) % GLYPH_PHASES / GLYPH_PHASES;
+          atlasCtx.fillText(glyphs[Math.floor(index / GLYPH_VARIANTS)], tileX + left + phaseX, tileY + top + phaseY);
+        }
+        const atlasPixels = atlasCtx.getImageData(0, 0, atlas.width, atlas.height).data;
+        const glyphIndex = new Uint16Array(65536);
+        const masks = new Array(variantCount + GLYPH_VARIANTS).fill(null);
+        for (let glyph = 0; glyph < codes.length; glyph++) {
+          glyphIndex[codes[glyph]] = (glyph + 1) * GLYPH_VARIANTS;
+        }
+        for (let index = 0; index < variantCount; index++) {
+          const tileX = (index % across) * tileW;
+          const tileY = Math.floor(index / across) * tileH;
+          const mask = [];
+          for (let dy = 0; dy < tileH; dy++) {
+            const start = ((tileY + dy) * atlas.width + tileX) * 4 + 3;
+            for (let dx = 0; dx < tileW; dx++) {
+              const alpha = atlasPixels[start + dx * 4];
+              if (alpha) mask.push((dy - top) * stride + dx - left, alpha + 1);
+            }
+          }
+          if (mask.length) masks[index + GLYPH_VARIANTS] = Int32Array.from(mask);
+        }
+        return { glyphIndex, masks, image, pixels, gutter, xOffsets, yOffsets, xPhases, yPhases };
+      }
+
+      function paintGlyphRaster(ctx, frame, raster) {
+        const { chars, colors, cols, rows, themeInfo } = frame;
+        const { glyphIndex, masks, image, pixels, gutter, xOffsets, yOffsets, xPhases, yPhases } = raster;
+        const background = nativeColor(parseInt(themeInfo.bg.slice(1), 16));
+        const foreground = nativeColor(parseInt(themeInfo.fg.slice(1), 16));
+        pixels.fill(background);
+
+        for (let row = 0, index = 0; row < rows; row++) {
+          const rowOffset = yOffsets[row];
+          const rowPhase = yPhases[row];
+          for (let col = 0; col < cols; col++, index++) {
+            const mask = masks[glyphIndex[chars[index]] + rowPhase + xPhases[col]];
+            if (!mask) continue;
+            const origin = rowOffset + xOffsets[col];
+            const color = colors ? nativeColor(colors[index] & 0xf8f8f8) : foreground;
+            const rb = color & 0xff00ff;
+            const g = color & 0xff00;
+            for (let point = 0; point < mask.length; point += 2) {
+              const target = origin + mask[point];
+              const alpha = mask[point + 1];
+              const under = pixels[target];
+              const inverse = 256 - alpha;
+              const blendRB = ((rb * alpha + (under & 0xff00ff) * inverse) >>> 8) & 0xff00ff;
+              const blendG = ((g * alpha + (under & 0xff00) * inverse) >>> 8) & 0xff00;
+              pixels[target] = 0xff000000 | blendRB | blendG;
+            }
+          }
+        }
+        ctx.putImageData(image, -gutter, -gutter);
+      }
+
+      function drawAsciiFrameToCanvas(ctx, frame, pad) {
+        const layout = getCanvasLayout(ctx, frame, pad);
+        if (layout.charset !== frame.charset) {
+          layout.charset = frame.charset;
+          layout.raster = buildGlyphRaster(ctx, frame, layout);
+        }
+        if (layout.raster) paintGlyphRaster(ctx, frame, layout.raster);
+        else paintAsciiCells(ctx, frame, layout, 0xf8f8f8);
+      }
+
+      function renderAscii() {
+        const active = getActiveSource();
+        if (!active?.width || !active.height) return false;
+
+        try {
+          const isVideo = state.mode !== 'image';
+          const frame = computeAsciiFrame(previewSampler, active.src, active.width, active.height, getCurrentSettings(), !isVideo);
+          const firstFrame = !state.frame;
+          state.frame = frame;
+          if (firstFrame) {
+            el.emptyState.hidden = true;
+            el.asciiFitContainer.style.display = isVideo ? 'none' : 'block';
+            el.videoAsciiCanvas.style.display = isVideo ? 'block' : 'none';
+            setActionButtonsEnabled(true);
+            if (state.mode === 'webcam') updateVideoToolbarUI();
+          }
+
+          if (isVideo) {
+            const aspect = active.width / active.height;
+            const w = aspect >= 1 ? 1280 : Math.round(720 * aspect);
+            const h = aspect >= 1 ? Math.round(1280 / aspect) : 720;
+            const previewW = Math.max(320, w + (w % 2));
+            const previewH = Math.max(240, h + (h % 2));
+            if (el.videoAsciiCanvas.width !== previewW) el.videoAsciiCanvas.width = previewW;
+            if (el.videoAsciiCanvas.height !== previewH) el.videoAsciiCanvas.height = previewH;
+            drawAsciiFrameToCanvas(videoOutCtx, frame, 0);
+            if (state.webcamRecording) drawAsciiFrameToCanvas(state.webcamRecording.ctx, frame, 12);
+          } else {
+            if (frame.colors) el.asciiOutput.innerHTML = buildOptimizedColorHtml(frame);
+            else el.asciiOutput.textContent = getFrameText(frame);
+            fitAsciiToViewport();
+          }
+
+          const grid = frame.isBraille
+            ? `${frame.cols} × ${frame.rows} Braille (${frame.pxW}×${frame.pxH} pts)`
+            : `${frame.cols} × ${frame.rows} caracteres`;
+          if (el.gridStats.textContent !== grid) el.gridStats.textContent = grid;
+          return true;
+        } catch (err) {
+          if (!state.videoPlaying) showToast('Erro durante a conversão para ASCII.', 'error');
+          return false;
+        }
+      }
+
+      /* ========================================================================
+         Renderização Completa e Download de Vídeo em 1080p 24 FPS (.WEBM)
+         ======================================================================== */
+      const VIDEO_BITRATE = 8000000;
+      const DEMO_DURATION = 10;
+      let mediaLibrary;
+
+      function loadMediaLibrary() {
+        mediaLibrary ??= new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'vendor/mediabunny.min.js';
+          script.onload = () => resolve(window.AsciiMedia);
+          script.onerror = () => reject(new Error('Biblioteca de vídeo indisponível'));
+          document.head.append(script);
+        });
+        return mediaLibrary;
+      }
+
+      function getWebmMimeType(hasAudio) {
+        const codecs = hasAudio ? ['vp8,opus', 'vp9,opus'] : ['vp8', 'vp9'];
+        return [...codecs.map(codec => `video/webm;codecs=${codec}`), 'video/webm']
+          .find(type => MediaRecorder.isTypeSupported(type));
+      }
+
+      function supportsRecording() {
+        return typeof MediaRecorder !== 'undefined' && HTMLCanvasElement.prototype.captureStream;
+      }
+
+      function setRenderProgressUI(visible, percent = 0, label = '') {
+        el.renderProgressBar.classList.toggle('visible', visible);
+        if (visible) {
+          el.renderProgressFill.style.width = `${percent}%`;
+          el.renderProgressTrack.setAttribute('aria-valuenow', String(percent));
+          el.renderProgressText.textContent = label;
+        }
+        el.playPauseBtn.disabled = visible;
+        el.videoSeekRange.disabled = visible;
+      }
+
+      function reportExportProgress(job, progress, realtime = false) {
+        const percent = clamp(Math.floor(progress * 100), 0, 100);
+        if (job.signal.aborted || percent === job.percent) return;
+        const now = performance.now();
+        if (percent > 0 && percent < 100 && now - job.lastProgressUpdate < 120) return;
+        job.percent = percent;
+        job.lastProgressUpdate = now;
+        const label = realtime ? 'Gravando em tempo real' : 'Renderizando';
+        setRenderProgressUI(true, percent, percent === 100
+          ? 'Finalizando arquivo WebM…'
+          : `${label} 1080p ${TARGET_FPS} fps… ${percent}%`);
+      }
+
+      function closeExport(job, resume) {
+        if (state.exportJob !== job) return;
+        const restoreFocus = resume && document.activeElement === el.cancelRenderBtn;
+        state.exportJob = null;
+        setRenderProgressUI(false);
+        updateVideoToolbarUI();
+        if (restoreFocus) el.renderVideoBtn.focus();
+        if (resume && job.wasPlaying) togglePlayPause();
+      }
+
+      function cancelFullVideoRender(silent = false) {
+        const job = state.exportJob;
+        if (!job) return;
+        job.controller.abort();
+        closeExport(job, !silent);
+        if (!silent) showToast('Renderização 1080p cancelada.');
+      }
+
+      async function handleRenderVideoClick() {
+        if (state.mode === 'webcam') {
+          if (supportsRecording() && getWebmMimeType(false)) toggleWebcam1080pRecording();
+          else showToast('Gravação em WebM indisponível neste navegador.', 'error');
+          return;
+        }
+        if (state.exportJob || !['video', 'demo-video'].includes(state.mode)) return;
+
+        const wasPlaying = state.videoPlaying;
+        if (wasPlaying) {
+          if (state.mode === 'demo-video') {
+            state.demoPausedOffset += (performance.now() - state.demoStartTime) / 1000;
+          } else {
+            el.previewVideo.pause();
+          }
+          state.videoPlaying = false;
+          stopVideoLoop();
+        }
+
+        const controller = new AbortController();
+        const job = {
+          controller, signal: controller.signal, wasPlaying, percent: -1,
+          settings: getCurrentSettings(), file: state.sourceFile, url: state.objectUrl,
+          lastProgressUpdate: -Infinity,
+          filename: `${state.imageName}-ascii-1080p-${TARGET_FPS}fps.webm`,
+          isDemo: state.mode === 'demo-video'
+        };
+        const focusWasOnExport = document.activeElement === el.renderVideoBtn;
+        state.exportJob = job;
+        setRenderProgressUI(true, 0, 'Preparando exportação em 1080p…');
+        updateVideoToolbarUI();
+        if (focusWasOnExport) el.cancelRenderBtn.focus();
+
+        try {
+          let blob;
+          if (typeof VideoEncoder !== 'undefined') {
+            try {
+              blob = await encodeVideoOffline(job, await loadMediaLibrary());
+            } catch (error) {
+              job.signal.throwIfAborted();
+              console.warn('Codificação por quadros indisponível', error);
+            }
+          }
+          if (!blob) {
+            job.percent = -1;
+            blob = await recordVideoInRealTime(job);
+          }
+          job.signal.throwIfAborted();
+          triggerFileDownload(blob, job.filename);
+          showToast(`Vídeo 1080p ${TARGET_FPS} fps baixado!`, 'success');
+        } catch (error) {
+          if (!job.signal.aborted) {
+            console.error('Falha na exportação WebM', error);
+            showToast('Não foi possível exportar o vídeo em WebM neste navegador.', 'error');
+          }
+        } finally {
+          closeExport(job, true);
+        }
+      }
+
+      function createExportRenderer(job, sourceWidth, sourceHeight) {
+        const portrait = sourceHeight > sourceWidth;
+        const width = portrait ? 1080 : 1920;
+        const height = portrait ? 1920 : 1080;
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d', { alpha: false, willReadFrequently: true });
+        const sampler = createFrameSampler();
+        const demoCanvas = job.isDemo ? document.createElement('canvas') : null;
+        if (demoCanvas) {
+          demoCanvas.width = sourceWidth;
+          demoCanvas.height = sourceHeight;
+        }
+        const demoCtx = demoCanvas?.getContext('2d', { willReadFrequently: true });
+        return {
+          canvas, width, height,
+          draw(source, time) {
+            if (demoCtx) drawDemoVideoFrame(time, demoCtx);
+            const frame = computeAsciiFrame(sampler, demoCanvas || source, sourceWidth, sourceHeight, job.settings, false);
+            drawAsciiFrameToCanvas(ctx, frame, 12);
+            return canvas;
+          }
+        };
+      }
+
+      function yieldToPage() {
+        return window.scheduler?.yield?.() ?? new Promise(resolve => setTimeout(resolve, 0));
+      }
+
+      async function encodeVideoOffline(job, media) {
+        const { Input, BlobSource, ALL_FORMATS, Conversion, Output, BufferTarget, WebMOutputFormat,
+          CanvasSource, VideoSampleSink, canEncodeVideo } = media;
+        const { signal, isDemo } = job;
+        signal.throwIfAborted();
+        const input = isDemo ? null : new Input({ source: new BlobSource(job.file), formats: ALL_FORMATS });
+        const output = new Output({ format: new WebMOutputFormat(), target: new BufferTarget() });
+        let audioConversion;
+        let cancelAudio;
+        let cancelOutput;
+        function cancel() {
+          cancelOutput ??= output.cancel().catch(() => { });
+          if (audioConversion) cancelAudio ??= audioConversion.cancel().catch(() => { });
+          return Promise.all([cancelOutput, cancelAudio]);
+        }
+        const cancelOnAbort = () => { void cancel(); };
+        signal.addEventListener('abort', cancelOnAbort, { once: true });
+
+        try {
+          const video = await input?.getPrimaryVideoTrack();
+          const audio = await input?.getPrimaryAudioTrack();
+          if (!isDemo && (!video || !await video.canDecode())) throw new Error('Faixa de vídeo incompatível');
+          const sourceWidth = isDemo ? el.demoVideoCanvas.width : await video.getDisplayWidth();
+          const sourceHeight = isDemo ? el.demoVideoCanvas.height : await video.getDisplayHeight();
+          const renderer = createExportRenderer(job, sourceWidth, sourceHeight);
+          const { canvas, width, height } = renderer;
+          const videoStart = video ? await video.getFirstTimestamp() : 0;
+          const start = Math.max(0, audio ? Math.min(videoStart, await audio.getFirstTimestamp()) : videoStart);
+          const end = isDemo ? DEMO_DURATION : Math.max(await video.computeDuration(), audio ? await audio.computeDuration() : 0);
+          const count = Math.ceil((end - start) * TARGET_FPS - 1e-6);
+          if (count < 1) throw new Error('Duração de vídeo inválida');
+          const options = { width, height, bitrate: VIDEO_BITRATE, frameRate: TARGET_FPS };
+          const codec = await canEncodeVideo('vp9', options) ? 'vp9' : 'vp8';
+          signal.throwIfAborted();
+          let written = 0;
+          const source = new CanvasSource(canvas, {
+            codec, bitrate: VIDEO_BITRATE, latencyMode: 'realtime',
+            onEncodedPacket() { written++; }
+          });
+          output.addVideoTrack(source, { frameRate: TARGET_FPS });
+
+          if (audio) {
+            audioConversion = await Conversion.init({
+              input, output, composable: true,
+              video: { discard: true },
+              audio: track => track === audio ? { codec: 'opus' } : { discard: true },
+              trim: { start }, showWarnings: false
+            });
+            if (!audioConversion.utilizedTracks.includes(audio)) throw new Error('Faixa de áudio incompatível');
+          }
+          signal.throwIfAborted();
+          await output.start();
+
+          async function encodeFrames() {
+            let lastYield = performance.now();
+            let previousTimestamp;
+            let frame = 0;
+
+            function* timestamps() {
+              for (let index = 0; index < count; index++) yield start + index / TARGET_FPS;
+            }
+            const samples = video ? new VideoSampleSink(video).samplesAtTimestamps(timestamps()) : timestamps();
+            for await (const sample of samples) {
+              try {
+                signal.throwIfAborted();
+                if (performance.now() - lastYield >= 32) {
+                  await yieldToPage();
+                  signal.throwIfAborted();
+                  lastYield = performance.now();
+                }
+
+                const time = frame / TARGET_FPS;
+                if (isDemo || (sample && sample.timestamp !== previousTimestamp)) {
+                  renderer.draw(sample, time);
+                  if (video) previousTimestamp = sample.timestamp;
+                } else if (frame === 0) {
+                  const ctx = canvas.getContext('2d');
+                  ctx.fillStyle = job.settings.themeInfo.bg;
+                  ctx.fillRect(0, 0, width, height);
+                }
+                await source.add(time, 1 / TARGET_FPS);
+                reportExportProgress(job, ++frame / count);
+              } finally {
+                if (video) sample?.close();
+              }
+            }
+            source.close();
+          }
+
+          await Promise.all([encodeFrames(), audioConversion?.execute()]);
+          signal.throwIfAborted();
+          await output.finalize();
+          signal.throwIfAborted();
+          if (written !== count || !output.target.buffer?.byteLength) throw new Error('O codificador não gerou todos os quadros');
+          return new Blob([output.target.buffer], { type: 'video/webm' });
+        } catch (error) {
+          await cancel();
+          throw error;
+        } finally {
+          signal.removeEventListener('abort', cancelOnAbort);
+          input?.dispose();
+        }
+      }
+
+      function startWebmRecording(stream, hasAudio) {
+        const mimeType = getWebmMimeType(hasAudio);
+        if (!mimeType) throw new Error('Codificador WebM indisponível');
+        const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: VIDEO_BITRATE });
+        const chunks = [];
+        const done = new Promise((resolve, reject) => {
+          recorder.ondataavailable = ({ data }) => {
+            if (data.size) chunks.push(data);
+          };
+          recorder.onerror = event => reject(event.error || new Error('Falha na gravação'));
+          recorder.onstop = () => {
+            const blob = new Blob(chunks, { type: recorder.mimeType });
+            if (blob.size) resolve(blob);
+            else reject(new Error('A gravação não gerou quadros'));
+          };
+        });
+        recorder.start(1000);
+        return {
+          done,
+          stop() {
+            if (recorder.state !== 'inactive') recorder.stop();
+          }
+        };
+      }
+
+      async function recordVideoInRealTime(job) {
+        if (!supportsRecording()) throw new Error('Gravador WebM indisponível');
+        const { signal, isDemo } = job;
+        const video = isDemo ? null : document.createElement('video');
+        let stream;
+        let audioCtx;
+        let recording;
+        let raf;
+        const stop = () => {
+          cancelAnimationFrame(raf);
+          video?.pause();
+          recording?.stop();
+        };
+        signal.addEventListener('abort', stop, { once: true });
+
+        try {
+          if (video) {
+            video.playsInline = true;
+            await new Promise((resolve, reject) => {
+              video.addEventListener('loadeddata', resolve, { once: true, signal });
+              video.addEventListener('error', () => reject(new Error('Falha ao abrir vídeo')), { once: true, signal });
+              signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+              video.src = job.url;
+            });
+          }
+          signal.throwIfAborted();
+          const renderer = createExportRenderer(job, video?.videoWidth || el.demoVideoCanvas.width,
+            video?.videoHeight || el.demoVideoCanvas.height);
+          const duration = video?.duration ?? DEMO_DURATION;
+          renderer.draw(video, 0);
+          stream = renderer.canvas.captureStream(TARGET_FPS);
+
+          if (video) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              audioCtx = new AudioCtx();
+              const destination = audioCtx.createMediaStreamDestination();
+              audioCtx.createMediaElementSource(video).connect(destination);
+              stream.addTrack(destination.stream.getAudioTracks()[0]);
+              await Promise.race([
+                audioCtx.resume(),
+                new Promise((_, reject) => signal.addEventListener('abort', () => reject(signal.reason), { once: true }))
+              ]);
+            } else {
+              video.muted = true;
+            }
+          }
+          signal.throwIfAborted();
+
+          reportExportProgress(job, 0, true);
+          if (video) await video.play();
+          signal.throwIfAborted();
+          recording = startWebmRecording(stream, stream.getAudioTracks().length > 0);
+          if (video) {
+            video.addEventListener('ended', stop, { once: true, signal });
+            video.addEventListener('error', stop, { once: true, signal });
+          }
+          const start = performance.now();
+          let lastFrame = 0;
+          const tick = now => {
+            if (signal.aborted) return;
+            const time = video ? video.currentTime : (now - start) / 1000;
+            if (video ? video.ended : time >= duration) {
+              reportExportProgress(job, 1, true);
+              stop();
+              return;
+            }
+            const frame = Math.floor(time * TARGET_FPS);
+            if (frame > lastFrame && (!video || video.readyState >= 2)) {
+              lastFrame = frame;
+              try {
+                renderer.draw(video, time);
+              } catch (error) {
+                renderError = error;
+                stop();
+                return;
+              }
+              reportExportProgress(job, time / duration, true);
+            }
+            raf = requestAnimationFrame(tick);
+          };
+          let renderError;
+          raf = requestAnimationFrame(tick);
+          const blob = await recording.done;
+          if (renderError || video?.error) throw renderError || new Error('Erro ao ler vídeo durante a gravação');
+          return blob;
+        } finally {
+          signal.removeEventListener('abort', stop);
+          stop();
+          stream?.getTracks().forEach(track => track.stop());
+          if (video) {
+            video.removeAttribute('src');
+            video.load();
+          }
+          if (audioCtx) void audioCtx.close().catch(() => { });
+        }
+      }
+
+      function toggleWebcam1080pRecording() {
+        if (state.webcamRecording) {
+          stopWebcam1080pRecording();
+          return;
+        }
+
+        let stream;
+        try {
+          const frame = state.frame;
+          if (!frame) return;
+          const canvas = document.createElement('canvas');
+          const portrait = el.previewVideo.videoHeight > el.previewVideo.videoWidth;
+          canvas.width = portrait ? 1080 : 1920;
+          canvas.height = portrait ? 1920 : 1080;
+          const ctx = canvas.getContext('2d', { alpha: false });
+          drawAsciiFrameToCanvas(ctx, frame, 12);
+          stream = canvas.captureStream(TARGET_FPS);
+          const recording = startWebmRecording(stream, false);
+          const filename = `${state.imageName}-1080p-${TARGET_FPS}fps.webm`;
+          state.webcamRecording = { ctx, stop: recording.stop };
+          const current = state.webcamRecording;
+          recording.done.then(blob => {
+            triggerFileDownload(blob, filename);
+            showToast(`Vídeo da webcam em 1080p ${TARGET_FPS} fps baixado!`, 'success');
+          }).catch(() => {
+            showToast('Erro ao finalizar vídeo da webcam.', 'error');
+          }).finally(() => {
+            stream.getTracks().forEach(track => track.stop());
+            if (state.webcamRecording === current) stopWebcam1080pRecording();
+          });
+          if (!state.videoPlaying) togglePlayPause();
+          el.renderVideoBtn.classList.remove('pill-btn--lime');
+          el.renderVideoBtn.classList.add('btn-danger');
+          updateVideoToolbarUI();
+        } catch (error) {
+          stream?.getTracks().forEach(track => track.stop());
+          showToast('Erro ao iniciar gravação da webcam em 1080p.', 'error');
+        }
+      }
+
+      function stopWebcam1080pRecording() {
+        if (!state.webcamRecording) return;
+        const { stop } = state.webcamRecording;
+        state.webcamRecording = null;
+        el.renderVideoBtn.classList.remove('btn-danger');
+        el.renderVideoBtn.classList.add('pill-btn--lime');
+        updateVideoToolbarUI();
+        stop();
+      }
+
+      function togglePlayPause() {
+        if (state.mode === 'video') {
+          if (state.videoPlaying) {
+            el.previewVideo.pause();
+            state.videoPlaying = false;
+            stopVideoLoop();
+          } else {
+            const file = state.sourceFile;
+            el.previewVideo.play().then(() => {
+              if (state.sourceFile !== file || state.exportJob) return;
+              state.videoPlaying = true;
+              startVideoLoop();
+              updateVideoToolbarUI();
+            }).catch(() => { });
+          }
+          updateVideoToolbarUI();
+        } else if (state.mode === 'demo-video') {
+          if (state.videoPlaying) {
+            state.demoPausedOffset += (performance.now() - state.demoStartTime) / 1000;
+            state.videoPlaying = false;
+            stopVideoLoop();
+          } else {
+            state.demoStartTime = performance.now();
+            state.videoPlaying = true;
+            startVideoLoop();
+          }
+          updateVideoToolbarUI();
+        } else if (state.mode === 'webcam') {
+          if (state.videoPlaying) {
+            state.videoPlaying = false;
+            stopVideoLoop();
+          } else {
+            state.videoPlaying = true;
+            startVideoLoop();
+          }
+          updateVideoToolbarUI();
+        }
+      }
+
+      /* ========================================================================
+         Exportação Local (Copiar Texto, .TXT, .HTML e .PNG)
+         ======================================================================== */
+      function triggerFileDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function copyAsciiToClipboard() {
+        if (!state.frame) return;
+
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = getFrameText(state.frame);
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.top = '-9999px';
+          tempArea.style.left = '-9999px';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          tempArea.setSelectionRange(0, tempArea.value.length);
+
+          const copied = document.execCommand('copy');
+          tempArea.remove();
+
+          if (copied) {
+            showToast('Arte ASCII copiada para a área de transferência!', 'success');
+          } else {
+            showToast('Não foi possível copiar automaticamente.', 'error');
+          }
+        } catch (err) {
+          showToast('Erro ao copiar texto.', 'error');
+        }
+      }
+
+      function downloadAsTxt() {
+        if (!state.frame) return;
+        const blob = new Blob([getFrameText(state.frame)], { type: 'text/plain;charset=utf-8' });
+        triggerFileDownload(blob, `${state.imageName}-ascii.txt`);
+        showToast('Arquivo .TXT gerado com sucesso!', 'success');
+      }
+
+      function downloadAsHtml() {
+        if (!state.frame) return;
+        const { frame } = state;
+        const theme = frame.themeInfo;
+        const autoFontSize = `${clamp(Math.round(900 / Math.max(1, frame.cols * 0.6)), 2, 12)}px`;
+        const bodyContent = frame.colors ? buildOptimizedColorHtml(frame) : escapeHtml(getFrameText(frame));
+
+        const htmlDoc = [
+          '<!DOCTYPE html>',
+          '<html lang="pt-BR">',
+          '<head>',
+          '  <meta charset="UTF-8">',
+          `  <title>${escapeHtml(state.imageName)} - ASCII Art</title>`,
+          '  <style>',
+          `    body { margin: 0; padding: 24px; background: ${theme.bg}; color: ${theme.fg}; display: flex; justify-content: center; }`,
+          `    pre { margin: 0; font-family: ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace; font-size: ${autoFontSize}; line-height: 1.0; white-space: pre; }`,
+          '  </style>',
+          '</head>',
+          '<body>',
+          `  <pre>${bodyContent}</pre>`,
+          '</body>',
+          '</html>'
+        ].join('\n');
+
+        const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+        triggerFileDownload(blob, `${state.imageName}-ascii.html`);
+        showToast('Arquivo .HTML gerado com sucesso!', 'success');
+      }
+
+      function downloadAsPng() {
+        const { frame } = state;
+        if (!frame) return;
+
+        try {
+          const { cols, rows, isBraille } = frame;
+          const lineHeight = clamp(Math.round(2400 / Math.max(1, cols * 0.6)), 4, 18);
+          const padding = 24;
+          const outCanvas = document.createElement('canvas');
+          const outCtx = outCanvas.getContext('2d', { alpha: false });
+          const font = `${lineHeight}px ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace`;
+          outCtx.font = font;
+          const charWidth = outCtx.measureText(isBraille ? '\u28ff' : 'M').width || lineHeight * 0.6;
+          outCanvas.width = Math.ceil(cols * charWidth + padding * 2);
+          outCanvas.height = Math.ceil(rows * lineHeight + padding * 2);
+          paintAsciiCells(outCtx, frame, {
+            x: padding, y: padding, font, charWidth, lineHeight, width: outCanvas.width, height: outCanvas.height
+          });
+
+          outCanvas.toBlob((blob) => {
+            if (!blob) {
+              showToast('Não foi possível exportar a imagem PNG.', 'error');
+              return;
+            }
+            triggerFileDownload(blob, `${state.imageName}-ascii.png`);
+            showToast('Imagem .PNG exportada com sucesso!', 'success');
+          }, 'image/png');
+        } catch (err) {
+          showToast('Erro ao gerar imagem PNG.', 'error');
+        }
+      }
+
+      /* ========================================================================
+         Eventos de Interação (Upload, Drag & Drop, Colar, Controles e Botões)
+         ======================================================================== */
+      el.dropzone.addEventListener('click', () => el.fileInput.click());
+      el.fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) loadMediaFromFile(file);
+        el.fileInput.value = '';
+      });
+
+      ['dragenter', 'dragover'].forEach((evt) => {
+        el.dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropzone.classList.add('drag-over');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((evt) => {
+        el.dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropzone.classList.remove('drag-over');
+        });
+      });
+
+      el.dropzone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) loadMediaFromFile(file);
+      });
+
+      // Colar imagem ou vídeo diretamente com Ctrl+V
+      window.addEventListener('paste', (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].type.startsWith('image/') || items[i].type.startsWith('video/')) {
+            const file = items[i].getAsFile();
+            if (file) {
+              e.preventDefault();
+              loadMediaFromFile(file);
+              break;
+            }
+          }
+        }
+      });
+
+      // Botões de mídia de teste e webcam
+      el.loadDemoBtn.addEventListener('click', generateDemoImage);
+      el.loadDemoVideoBtn.addEventListener('click', startDemoVideo);
+      el.webcamBtn.addEventListener('click', toggleWebcam);
+
+      // Controles da barra de vídeo
+      el.playPauseBtn.addEventListener('click', togglePlayPause);
+
+      el.muteBtn.addEventListener('click', () => {
+        if (state.mode !== 'video') return;
+        el.previewVideo.muted = !el.previewVideo.muted;
+        updateVideoToolbarUI();
+      });
+
+      el.videoSeekRange.addEventListener('input', () => {
+        if (state.mode !== 'video') return;
+        state.isSeeking = true;
+        const t = parseFloat(el.videoSeekRange.value);
+        el.previewVideo.currentTime = t;
+        el.videoTimeLabel.textContent = `${formatTime(t)} / ${formatTime(el.previewVideo.duration)}`;
+      });
+
+      el.previewVideo.addEventListener('seeked', () => {
+        if (state.mode === 'video' && !state.videoPlaying) renderAscii();
+      });
+
+      el.videoSeekRange.addEventListener('change', () => {
+        state.isSeeking = false;
+      });
+
+      el.renderVideoBtn.addEventListener('click', handleRenderVideoClick);
+      el.cancelRenderBtn.addEventListener('click', () => cancelFullVideoRender(false));
+
+      // Sliders e controles em tempo real
+      el.widthRange.addEventListener('input', () => {
+        el.widthValue.textContent = `${el.widthRange.value} cols`;
+        scheduleRender();
+      });
+
+      el.brightnessRange.addEventListener('input', () => {
+        el.brightnessValue.textContent = el.brightnessRange.value;
+        scheduleRender();
+      });
+
+      el.contrastRange.addEventListener('input', () => {
+        el.contrastValue.textContent = el.contrastRange.value;
+        scheduleRender();
+      });
+
+      el.sharpnessRange.addEventListener('input', () => {
+        el.sharpnessValue.textContent = `${el.sharpnessRange.value}%`;
+        scheduleRender();
+      });
+
+      el.aspectRange.addEventListener('input', () => {
+        el.aspectValue.textContent = parseFloat(el.aspectRange.value).toFixed(2);
+        scheduleRender();
+      });
+
+      el.charsetSelect.addEventListener('change', () => {
+        const isCustom = el.charsetSelect.value === 'custom';
+        el.customCharsWrap.classList.toggle('visible', isCustom);
+        scheduleRender();
+      });
+
+      el.customCharsInput.addEventListener('input', scheduleRender);
+
+      el.canvasStyleSelect.addEventListener('change', () => {
+        el.asciiViewport.setAttribute('data-canvas-style', el.canvasStyleSelect.value);
+        scheduleRender();
+      });
+
+      el.ditherToggle.addEventListener('change', scheduleRender);
+      el.colorModeToggle.addEventListener('change', scheduleRender);
+      el.invertToggle.addEventListener('change', scheduleRender);
+
+      // Resetar configurações
+      el.resetSettingsBtn.addEventListener('click', () => {
+        el.widthRange.value = '500';
+        el.widthValue.textContent = '500 cols';
+        el.charsetSelect.value = 'standard';
+        el.customCharsWrap.classList.remove('visible');
+        el.canvasStyleSelect.value = 'dark';
+        el.asciiViewport.setAttribute('data-canvas-style', 'dark');
+        el.brightnessRange.value = '0';
+        el.brightnessValue.textContent = '0';
+        el.contrastRange.value = '10';
+        el.contrastValue.textContent = '10';
+        el.sharpnessRange.value = '0';
+        el.sharpnessValue.textContent = '0%';
+        el.aspectRange.value = '0.52';
+        el.aspectValue.textContent = '0.52';
+        el.ditherToggle.checked = false;
+        el.colorModeToggle.checked = false;
+        el.invertToggle.checked = false;
+
+        currentSettings = null;
+        if (state.mode !== 'none') renderAscii();
+        showToast('Configurações restauradas para o padrão.');
+      });
+
+      // Ajusta automaticamente a arte ASCII sempre que o tamanho da tela mudar
+      window.addEventListener('resize', fitAsciiToViewport);
+      if (typeof ResizeObserver !== 'undefined') {
+        const viewportObserver = new ResizeObserver(() => fitAsciiToViewport());
+        viewportObserver.observe(el.asciiViewport);
+      }
+
+      // Ações da barra do palco
+      el.copyBtn.addEventListener('click', copyAsciiToClipboard);
+      el.downloadTxtBtn.addEventListener('click', downloadAsTxt);
+      el.downloadHtmlBtn.addEventListener('click', downloadAsHtml);
+      el.downloadPngBtn.addEventListener('click', downloadAsPng);
+    })();
+  </script>
+</body>
+
+</html>

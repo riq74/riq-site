@@ -1,16 +1,37 @@
 <!doctype html>
-<html lang="pt-BR" data-default-theme="dark">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sobre — Riq</title>
   <meta name="description" content="Henrique Coelho, o Riq. Cibersegurança, inteligência artificial aplicada e experimentos com modelos e agentes.">
-  <meta name="theme-color" content="#060a10" data-light="#e9f0f1" data-dark="#060a10">
+  <link rel="canonical" href="https://riq.ia.br/sobre.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sobre — Riq">
+  <meta property="og:description" content="Henrique Coelho, o Riq. Cibersegurança, inteligência artificial aplicada e experimentos com modelos e agentes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://riq.ia.br/sobre.html">
+  <meta property="og:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Logotipo do site RIQ">
+  <meta property="og:site_name" content="RIQ">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sobre — Riq">
+  <meta name="twitter:description" content="Henrique Coelho, o Riq. Cibersegurança, inteligência artificial aplicada e experimentos com modelos e agentes.">
+  <meta name="twitter:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
+  <meta name="twitter:image:alt" content="Logotipo do site RIQ">
+  <meta name="theme-color" content="#060a10">
   <link rel="icon" type="image/png" href="Logo-RIQ-S-Fundo.png">
-  <script src="shared/theme.js"></script>
   <link rel="stylesheet" href="css/redesign.css">
+  <link rel="stylesheet" href="css/home-interactive.css">
 </head>
-<body>
+<body class="site-inner">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <div class="field" aria-hidden="true">
     <div class="field__clip">
@@ -43,14 +64,32 @@
         <a class="dock__link" href="sobre.html" aria-current="page">Sobre</a>
         <a class="dock__link" href="curriculo.html">Currículo</a>
       </nav>
-      <div class="site-preferences dock__prefs">
-        <button type="button" class="site-theme-toggle" data-theme-toggle data-theme-managed hidden>
-          <span data-theme-label>Tema escuro</span>
-        </button>
-        <label class="comfort" hidden><input type="checkbox" data-transparency-toggle> <span class="comfort__text">Reduzir transparência</span></label>
-      </div>
+      <a class="site-back" href="index.html"><span aria-hidden="true">←</span> Voltar à home</a>
     </div>
   </header>
+
+  <nav class="mobile-dock glass" aria-label="Navegação principal">
+    <a href="index.html#oficina">
+      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="15" height="11" rx="1.7"/><path d="m5.5 8 2.5 2-2.5 2m4.3 0h3.7"/></svg>
+      <span>Projetos</span>
+    </a>
+    <a href="trabalho.html">
+      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="6.5" width="15" height="10.5" rx="1.5"/><path d="M7 6.5V4h6v2.5M2.5 10.5h15m-9 0v1.6h3v-1.6"/></svg>
+      <span>Trabalho</span>
+    </a>
+    <a href="index.html#ferramentas">
+      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12.4 10.2 4.6 4.6a1.6 1.6 0 0 1-2.3 2.3l-4.6-4.6A5.2 5.2 0 0 1 3.6 6l3.1 3.1 2.4-2.4L6 3.6a5.2 5.2 0 0 1 6.4 6.6Z"/></svg>
+      <span>Ferramentas</span>
+    </a>
+    <a href="sobre.html" class="is-active" aria-current="page">
+      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="6.3" r="3"/><path d="M4 16v-1a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v1Z"/></svg>
+      <span>Sobre</span>
+    </a>
+    <a href="curriculo.html">
+      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 2.5h6l4 4v11H5zM11 2.5v4h4M7.5 10h5m-5 3h5"/></svg>
+      <span>Currículo</span>
+    </a>
+  </nav>
 
   <main id="conteudo" class="page-main" tabindex="-1">
     <header class="page-intro glass glass--blur">
@@ -103,69 +142,65 @@
         <div class="tool-group">
           <h3>Agentes e fluxo de código</h3>
           <ul class="tool-list" role="list">
-            <li><span class="tool-mark"><img src="assets/ferramentas/claude-code.png" width="24" height="24" alt="" loading="lazy"></span><span>Claude Code</span></li>
-            <li><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/cursor.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/cursor-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>Cursor IDE</span></li>
-            <li><span class="tool-mark"><img src="assets/ferramentas/antigravity.svg" width="24" height="24" alt="" loading="lazy"></span><span>Antigravity IDE</span></li>
-            <li><span class="tool-mark"><img src="assets/ferramentas/codex.png" width="24" height="24" alt="" loading="lazy"></span><span>Codex</span></li>
-            <li><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/opencode.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/opencode-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>OpenCode</span></li>
+            <li id="ferramenta-claude-code"><span class="tool-mark"><img src="assets/ferramentas/claude-code.png" width="24" height="24" alt="" loading="lazy"></span><span>Claude Code</span></li>
+            <li id="ferramenta-cursor-ide"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/cursor.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/cursor-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>Cursor IDE</span></li>
+            <li id="ferramenta-antigravity-ide"><span class="tool-mark"><img src="assets/ferramentas/antigravity.svg" width="24" height="24" alt="" loading="lazy"></span><span>Antigravity IDE</span></li>
+            <li id="ferramenta-codex"><span class="tool-mark"><img src="assets/ferramentas/codex.png" width="24" height="24" alt="" loading="lazy"></span><span>Codex</span></li>
+            <li id="ferramenta-opencode"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/opencode.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/opencode-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>OpenCode</span></li>
           </ul>
         </div>
         <div class="tool-group">
           <h3>IA, modelos e extração de dados</h3>
           <ul class="tool-list" role="list">
-            <li><span class="tool-mark"><img class="tool-mark-surface" src="assets/ferramentas/ollama.png" width="24" height="24" alt="" loading="lazy"></span><span>Ollama</span></li>
-            <li><span class="tool-mark"><img src="assets/ferramentas/hugging-face.svg" width="24" height="24" alt="" loading="lazy"></span><span>Hugging Face</span></li>
-            <li><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/openrouter.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/openrouter-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>OpenRouter</span></li>
-            <li><span class="tool-mark"><img src="assets/ferramentas/firecrawl.png" width="24" height="24" alt="" loading="lazy"></span><span>Firecrawl</span></li>
-            <li><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/tavily.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/tavily-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>Tavily</span></li>
-            <li><span class="tool-mark"><img src="assets/ferramentas/playwright.svg" width="24" height="24" alt="" loading="lazy"></span><span>Playwright</span></li>
+            <li id="ferramenta-ollama"><span class="tool-mark"><img class="tool-mark-surface" src="assets/ferramentas/ollama.png" width="24" height="24" alt="" loading="lazy"></span><span>Ollama</span></li>
+            <li id="ferramenta-hugging-face"><span class="tool-mark"><img src="assets/ferramentas/hugging-face.svg" width="24" height="24" alt="" loading="lazy"></span><span>Hugging Face</span></li>
+            <li id="ferramenta-openrouter"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/openrouter.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/openrouter-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>OpenRouter</span></li>
+            <li id="ferramenta-firecrawl"><span class="tool-mark"><img src="assets/ferramentas/firecrawl.png" width="24" height="24" alt="" loading="lazy"></span><span>Firecrawl</span></li>
+            <li id="ferramenta-tavily"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/tavily.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/tavily-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>Tavily</span></li>
+            <li id="ferramenta-playwright"><span class="tool-mark"><img src="assets/ferramentas/playwright.svg" width="24" height="24" alt="" loading="lazy"></span><span>Playwright</span></li>
           </ul>
         </div>
         <div class="tool-group">
           <h3>Backend, cloud e bancos de dados</h3>
           <ul class="tool-list" role="list">
-            <li><span class="tool-mark"><img src="assets/ferramentas/python.png" width="24" height="24" alt="" loading="lazy"></span><span>Python</span></li>
-            <li><span class="tool-mark"><img src="assets/ferramentas/fastapi.png" width="24" height="24" alt="" loading="lazy"></span><span>FastAPI</span></li>
-            <li><span class="tool-mark"><img src="assets/ferramentas/docker.png" width="24" height="24" alt="" loading="lazy"></span><span>Docker</span></li>
-            <li><span class="tool-mark"><img src="assets/ferramentas/cloudflare.png" width="24" height="24" alt="" loading="lazy"></span><span>Cloudflare</span></li>
-            <li><span class="tool-mark"><img src="assets/ferramentas/supabase.svg" width="24" height="24" alt="" loading="lazy"></span><span>Supabase</span></li>
-            <li><span class="tool-mark"><img src="assets/ferramentas/firebase.png" width="24" height="24" alt="" loading="lazy"></span><span>Firebase</span></li>
-            <li><span class="tool-mark"><img class="tool-mark-surface" src="assets/ferramentas/mysql.webp" width="24" height="24" alt="" loading="lazy"></span><span>MySQL</span></li>
-            <li><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/github.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/github-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>GitHub</span></li>
+            <li id="ferramenta-python"><span class="tool-mark"><img src="assets/ferramentas/python.png" width="24" height="24" alt="" loading="lazy"></span><span>Python</span></li>
+            <li id="ferramenta-fastapi"><span class="tool-mark"><img src="assets/ferramentas/fastapi.png" width="24" height="24" alt="" loading="lazy"></span><span>FastAPI</span></li>
+            <li id="ferramenta-docker"><span class="tool-mark"><img src="assets/ferramentas/docker.png" width="24" height="24" alt="" loading="lazy"></span><span>Docker</span></li>
+            <li id="ferramenta-cloudflare"><span class="tool-mark"><img src="assets/ferramentas/cloudflare.png" width="24" height="24" alt="" loading="lazy"></span><span>Cloudflare</span></li>
+            <li id="ferramenta-supabase"><span class="tool-mark"><img src="assets/ferramentas/supabase.svg" width="24" height="24" alt="" loading="lazy"></span><span>Supabase</span></li>
+            <li id="ferramenta-firebase"><span class="tool-mark"><img src="assets/ferramentas/firebase.png" width="24" height="24" alt="" loading="lazy"></span><span>Firebase</span></li>
+            <li id="ferramenta-mysql"><span class="tool-mark"><img class="tool-mark-surface" src="assets/ferramentas/mysql.webp" width="24" height="24" alt="" loading="lazy"></span><span>MySQL</span></li>
+            <li id="ferramenta-github"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/github.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/github-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>GitHub</span></li>
+          </ul>
+        </div>
+
+        <div class="tool-group">
+          <h3>Vídeo programático, áudio e 3D</h3>
+          <ul class="tool-list" role="list">
+            <li id="ferramenta-remotion"><span class="tool-mark"><img src="assets/ferramentas/remotion.png" width="24" height="24" alt="" loading="lazy"></span><span>Remotion</span></li>
+            <li id="ferramenta-ffmpeg"><span class="tool-mark"><img src="assets/ferramentas/ffmpeg.ico" width="24" height="24" alt="" loading="lazy"></span><span>FFmpeg</span></li>
+            <li id="ferramenta-whisper"><span class="tool-mark"><img class="tool-mark-surface" src="assets/ferramentas/openai.svg" width="24" height="24" alt="" loading="lazy"></span><span>Whisper</span></li>
+            <li id="ferramenta-three-js-react"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/threejs.ico" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/threejs-dark.ico" width="24" height="24" alt="" loading="lazy"><img src="assets/ferramentas/react.png" width="24" height="24" alt="" loading="lazy"></span><span>Three.js / React</span></li>
+            <li id="ferramenta-blender"><span class="tool-mark"><img class="tool-mark-wide tool-mark-surface" src="assets/ferramentas/blender.svg" width="24" height="24" alt="" loading="lazy"></span><span>Blender</span></li>
+          </ul>
+        </div>
+        <div class="tool-group">
+          <h3>Interface e design</h3>
+          <ul class="tool-list" role="list">
+            <li id="ferramenta-motion"><span class="tool-mark"><img src="assets/ferramentas/motion.svg" width="24" height="24" alt="" loading="lazy"></span><span>Motion</span></li>
+            <li id="ferramenta-figma"><span class="tool-mark"><img src="assets/ferramentas/figma.svg" width="24" height="24" alt="" loading="lazy"></span><span>Figma</span></li>
+          </ul>
+        </div>
+        <div class="tool-group">
+          <h3>Automação, testes e gestão</h3>
+          <ul class="tool-list" role="list">
+            <li id="ferramenta-n8n"><span class="tool-mark"><img src="assets/ferramentas/n8n.svg" width="24" height="24" alt="" loading="lazy"></span><span>n8n</span></li>
+            <li id="ferramenta-postman"><span class="tool-mark"><img src="assets/ferramentas/postman.png" width="24" height="24" alt="" loading="lazy"></span><span>Postman</span></li>
+            <li id="ferramenta-vs-code"><span class="tool-mark"><img src="assets/ferramentas/vscode.png" width="24" height="24" alt="" loading="lazy"></span><span>VS Code</span></li>
+            <li id="ferramenta-clickup"><span class="tool-mark"><img src="assets/ferramentas/clickup.png" width="24" height="24" alt="" loading="lazy"></span><span>ClickUp</span></li>
           </ul>
         </div>
       </div>
-      <details class="tools-more">
-        <summary>Mais ferramentas <span class="tools-plus" aria-hidden="true">+</span><span class="tools-minus" aria-hidden="true">−</span></summary>
-        <div class="tool-groups">
-          <div class="tool-group">
-            <h3>Vídeo programático, áudio e 3D</h3>
-            <ul class="tool-list" role="list">
-              <li><span class="tool-mark"><img src="assets/ferramentas/remotion.png" width="24" height="24" alt="" loading="lazy"></span><span>Remotion</span></li>
-              <li><span class="tool-mark"><img src="assets/ferramentas/ffmpeg.ico" width="24" height="24" alt="" loading="lazy"></span><span>FFmpeg</span></li>
-              <li><span class="tool-mark"><img class="tool-mark-surface" src="assets/ferramentas/openai.svg" width="24" height="24" alt="" loading="lazy"></span><span>Whisper</span></li>
-              <li><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/threejs.ico" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/threejs-dark.ico" width="24" height="24" alt="" loading="lazy"><img src="assets/ferramentas/react.png" width="24" height="24" alt="" loading="lazy"></span><span>Three.js / React</span></li>
-              <li><span class="tool-mark"><img class="tool-mark-wide tool-mark-surface" src="assets/ferramentas/blender.svg" width="24" height="24" alt="" loading="lazy"></span><span>Blender</span></li>
-            </ul>
-          </div>
-          <div class="tool-group">
-            <h3>Interface e design</h3>
-            <ul class="tool-list" role="list">
-              <li><span class="tool-mark"><img src="assets/ferramentas/motion.svg" width="24" height="24" alt="" loading="lazy"></span><span>Motion</span></li>
-              <li><span class="tool-mark"><img src="assets/ferramentas/figma.svg" width="24" height="24" alt="" loading="lazy"></span><span>Figma</span></li>
-            </ul>
-          </div>
-          <div class="tool-group">
-            <h3>Automação, testes e gestão</h3>
-            <ul class="tool-list" role="list">
-              <li><span class="tool-mark"><img src="assets/ferramentas/n8n.svg" width="24" height="24" alt="" loading="lazy"></span><span>n8n</span></li>
-              <li><span class="tool-mark"><img src="assets/ferramentas/postman.png" width="24" height="24" alt="" loading="lazy"></span><span>Postman</span></li>
-              <li><span class="tool-mark"><img src="assets/ferramentas/vscode.png" width="24" height="24" alt="" loading="lazy"></span><span>VS Code</span></li>
-              <li><span class="tool-mark"><img src="assets/ferramentas/clickup.png" width="24" height="24" alt="" loading="lazy"></span><span>ClickUp</span></li>
-            </ul>
-          </div>
-        </div>
-      </details>
     </section>
   </main>
 

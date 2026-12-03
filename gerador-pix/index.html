@@ -3,12 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gerador de Pix Estático</title>
+    <title>Gerador de Pix | RIQ</title>
+    <meta name="description" content="Crie um QR Code Pix com sua chave, personalize cores e imagem central e baixe o resultado ou copie o código Pix Copia e Cola.">
+    <link rel="canonical" href="https://riq.ia.br/gerador-pix/">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Gerador de Pix | RIQ">
+    <meta property="og:description" content="Crie um QR Code Pix com sua chave, personalize cores e imagem central e baixe o resultado ou copie o código Pix Copia e Cola.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://riq.ia.br/gerador-pix/">
+    <meta property="og:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1024">
+    <meta property="og:image:alt" content="Logotipo do site RIQ">
+    <meta property="og:site_name" content="RIQ">
+    <meta property="og:locale" content="pt_BR">
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Gerador de Pix | RIQ">
+    <meta name="twitter:description" content="Crie um QR Code Pix com sua chave, personalize cores e imagem central e baixe o resultado ou copie o código Pix Copia e Cola.">
+    <meta name="twitter:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
+    <meta name="twitter:image:alt" content="Logotipo do site RIQ">
     <link rel="icon" type="image/png" sizes="64x64" href="../assets/icones/gerador-pix.png" />
-    <meta
-      name="description"
-      content="Gerador de Pix estático com payload BR Code, CRC16, QR Code e download em imagem."
-    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,6 +35,7 @@
     />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="./riq.css" />
     <script defer src="./app.js"></script>
     <script defer src="../shared/theme.js"></script>
   </head>
@@ -46,7 +65,6 @@
       <section class="layout">
         <form class="panel" id="pix_form" autocomplete="off" novalidate>
           <div class="panel-inner">
-            <div id="notice" class="notice" data-visible="false" role="alert" aria-live="polite"></div>
 
             <div class="form-grid">
               <div class="section-card">
@@ -139,29 +157,12 @@
                   <h3>Personalização do QR</h3>
                 </div>
                 <div class="field" style="margin-bottom: 14px;">
-                  <label for="include_logo">Adicionar logo</label>
+                  <label for="logo_pix">Adicionar logo (opcional)</label>
                   <div class="file-row">
-                    <input id="include_logo" name="include_logo" type="checkbox" />
-                    <p class="helper" style="margin: 0;">Marque para abrir a configuração da logo enviada por você.</p>
+                    <input id="logo_pix" name="logo_pix" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/svg+xml" />
                   </div>
-                </div>
-
-                <div id="logo_config" class="is-hidden">
-                  <div class="field" style="margin-bottom: 14px;">
-                    <label for="logo_pix">Logo opcional</label>
-                    <div class="file-row">
-                      <input
-                        id="logo_pix"
-                        name="logo_pix"
-                        type="file"
-                        accept="image/png,image/jpeg,image/jpg,image/webp,image/gif,image/avif,image/svg+xml"
-                      />
-                    </div>
-                    <div id="logo_preview" class="file-preview" hidden></div>
-                    <p class="helper">
-                      Imagem enviada por você. Para preservar a leitura, o app limita o tamanho da logo no centro e usa correção alta.
-                    </p>
-                  </div>
+                  <div id="logo_preview" class="file-preview" hidden></div>
+                  <p class="helper">Imagens maiores que 1,5 MB serão reduzidas automaticamente. Confira a leitura do QR após adicionar a logo.</p>
                 </div>
 
                 <div class="field-inline">
@@ -178,6 +179,8 @@
                   </div>
                 </div>
               </div>
+
+            <div id="notice" class="notice" data-visible="false" role="alert" aria-live="polite"></div>
 
               <div class="button-row">
                 <button class="primary-button" type="submit" id="generate_qr">Gerar QR Code</button>

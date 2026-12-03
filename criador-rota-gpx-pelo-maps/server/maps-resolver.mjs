@@ -4,7 +4,7 @@ const SHORT_HOSTS = new Set(['maps.app.goo.gl', 'goo.gl', 'www.goo.gl', 'app.goo
 const GOOGLE_SUFFIXES = new Set([
   'com', 'com.br', 'pt', 'es', 'fr', 'de', 'it', 'nl', 'be', 'at', 'ch', 'ca',
   'co.uk', 'ie', 'com.au', 'co.nz', 'co.jp', 'co.in', 'com.mx', 'com.ar',
-  'cl', 'com.co', 'com.pe', 'com.ec', 'com.uy', 'com.py',
+  'cl', 'com.co', 'com.pe', 'com.ec', 'com.uy', 'com.py', 'com.hk',
 ]);
 const REDIRECT_LIMIT = 5;
 
