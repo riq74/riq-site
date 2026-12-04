@@ -1,0 +1,291 @@
+/* ==========================================================================
+   RIQ — WebView Guard (Instagram, TikTok, Facebook, LinkedIn, WhatsApp)
+   Banner discreto + modal de salvamento via Web Share API / long-press.
+   ========================================================================== */
+
+.riq-iab-banner {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 20px));
+  z-index: 10050;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(216, 240, 87, 0.34);
+  background: rgba(9, 15, 27, 0.92);
+  color: #eef4fc;
+  box-shadow: 0 20px 44px rgba(2, 6, 18, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+html[data-theme="light"] .riq-iab-banner {
+  background: rgba(255, 255, 255, 0.95);
+  color: #0b1322;
+  border-color: rgba(11, 95, 165, 0.28);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+}
+
+.riq-iab-banner[data-inline="true"] {
+  position: static;
+  transform: none;
+  width: 100%;
+  z-index: 1;
+}
+
+.riq-iab-banner[hidden] {
+  display: none !important;
+}
+
+.riq-iab-banner__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.riq-iab-banner__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #d8f057;
+  margin-bottom: 3px;
+}
+
+html[data-theme="light"] .riq-iab-banner__badge {
+  color: #3f4900;
+}
+
+.riq-iab-banner__msg {
+  margin: 0;
+  font-size: 13px;
+  color: inherit;
+}
+
+.riq-iab-banner__msg strong {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .riq-iab-banner__msg strong {
+  color: #05080f;
+}
+
+.riq-iab-banner__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+html[data-theme="light"] .riq-iab-banner__close {
+  border-color: rgba(12, 24, 40, 0.14);
+  background: rgba(12, 24, 40, 0.05);
+}
+
+.riq-iab-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.riq-iab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.riq-iab-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="light"] .riq-iab-btn {
+  border-color: rgba(12, 24, 40, 0.16);
+  background: rgba(12, 24, 40, 0.05);
+}
+
+.riq-iab-btn--primary {
+  background: #d8f057;
+  color: #0a0d0a;
+  border-color: transparent;
+}
+
+.riq-iab-btn--primary:hover {
+  background: #e3f678;
+}
+
+html[data-theme="light"] .riq-iab-btn--primary {
+  background: #245e60;
+  color: #ffffff;
+}
+
+.riq-iab-btn:focus-visible,
+.riq-iab-banner__close:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+
+.riq-iab-status {
+  margin: 0;
+  font-size: 12px;
+  color: #7dd3fc;
+}
+
+html[data-theme="light"] .riq-iab-status {
+  color: #0b5fa5;
+}
+
+/* Modal de salvamento alternativo quando <a download> é bloqueado no WebView */
+.riq-iab-dialog {
+  width: min(460px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  background: #0b1322;
+  color: #eef4fc;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  overflow: auto;
+}
+
+html[data-theme="light"] .riq-iab-dialog {
+  background: #ffffff;
+  color: #0b1322;
+  border-color: rgba(12, 24, 40, 0.16);
+}
+
+.riq-iab-dialog::backdrop {
+  background: rgba(3, 6, 14, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.riq-iab-dialog__inner {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.riq-iab-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.riq-iab-dialog__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.riq-iab-dialog__meta {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  opacity: 0.75;
+  word-break: break-word;
+}
+
+.riq-iab-dialog__lead {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.riq-iab-dialog__preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed rgba(216, 240, 87, 0.35);
+}
+
+html[data-theme="light"] .riq-iab-dialog__preview {
+  background: rgba(12, 24, 40, 0.04);
+  border-color: rgba(36, 94, 96, 0.35);
+}
+
+.riq-iab-dialog__preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 42dvh;
+  object-fit: contain;
+  border-radius: 10px;
+  -webkit-touch-callout: default;
+  user-select: auto;
+}
+
+.riq-iab-dialog__tip {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #d8f057;
+  text-align: center;
+}
+
+html[data-theme="light"] .riq-iab-dialog__tip {
+  color: #245e60;
+}
+
+.riq-iab-dialog__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.riq-iab-dialog__actions .riq-iab-btn {
+  width: 100%;
+  min-height: 44px;
+}
+
+.riq-iab-dialog__subactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.riq-iab-dialog__subactions .riq-iab-btn {
+  flex: 1 1 140px;
+}
