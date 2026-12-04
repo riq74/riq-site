@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gerador de Pix | RIQ</title>
-    <meta name="description" content="Crie um QR Code Pix com sua chave, personalize cores e imagem central e baixe o resultado ou copie o código Pix Copia e Cola.">
+    <meta name="description" content="Gere um QR Code Pix gratuito, personalize molduras, pontos, cores, olhos, fundo e logo no popup interativo com correção de 30% e exportação em PNG, SVG e JPG.">
     <link rel="canonical" href="https://riq.ia.br/gerador-pix/">
 
     <!-- Open Graph -->
     <meta property="og:title" content="Gerador de Pix | RIQ">
-    <meta property="og:description" content="Crie um QR Code Pix com sua chave, personalize cores e imagem central e baixe o resultado ou copie o código Pix Copia e Cola.">
+    <meta property="og:description" content="Gere um QR Code Pix gratuito, personalize molduras, pontos, cores, olhos, fundo e logo no popup interativo com correção de 30% e exportação em PNG, SVG e JPG.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://riq.ia.br/gerador-pix/">
     <meta property="og:image" content="https://riq.ia.br/assets/compartilhamento/gerador-pix.png">
@@ -23,7 +23,7 @@
     <!-- X / Twitter -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Gerador de Pix | RIQ">
-    <meta name="twitter:description" content="Crie um QR Code Pix com sua chave, personalize cores e imagem central e baixe o resultado ou copie o código Pix Copia e Cola.">
+    <meta name="twitter:description" content="Gere um QR Code Pix gratuito, personalize molduras, pontos, cores, olhos, fundo e logo no popup interativo com correção de 30% e exportação em PNG, SVG e JPG.">
     <meta name="twitter:image" content="https://riq.ia.br/assets/compartilhamento/gerador-pix.png">
     <meta name="twitter:image:alt" content="Ícone de Gerador de Pix">
     <link rel="icon" type="image/png" href="/assets/icones/gerador-pix.png">
@@ -36,6 +36,8 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="../shared/theme.css" />
     <link rel="stylesheet" href="./riq.css" />
+    <script defer src="../js/vendor/qr-code-styling-1.9.2.js"></script>
+    <script defer src="./qr-engine.js"></script>
     <script defer src="./app.js"></script>
     <script defer src="../shared/theme.js"></script>
   </head>
@@ -46,7 +48,7 @@
           <div class="brand-mark">$</div>
           <div class="brand-copy">
             <p class="brand-title">Gerador de Pix</p>
-            <p class="brand-subtitle">Pix Copia e Cola + QR Code</p>
+            <p class="brand-subtitle">Pix Copia e Cola + QR Code Studio</p>
           </div>
         </div>
         <div class="topbar-actions" data-theme-slot></div>
@@ -57,14 +59,17 @@
       <section class="hero">
         <h1 class="page-title">Gerador de Pix Estático</h1>
         <p class="page-lead">
-          Preencha a chave Pix, o nome do recebedor e se quiser um valor fixo. O app monta
-          o QR Code e prepara tudo para o banco ler.
+          Preencha os dados da cobrança, clique em gerar para ver a prévia ao lado e abra o editor completo para customizar cada detalhe gratuitamente.
         </p>
       </section>
 
-      <section class="layout">
-        <form class="panel" id="pix_form" autocomplete="off" novalidate>
+      <section class="layout has-side-preview">
+        <form class="panel form-panel" id="pix_form" autocomplete="off" novalidate>
           <div class="panel-inner">
+            <div class="form-step-head">
+              <span class="step-pill">1. Dados do Pix</span>
+              <span class="correction-badge">Correção H · 30%</span>
+            </div>
 
             <div class="form-grid">
               <div class="section-card">
@@ -79,7 +84,7 @@
                   <button class="chip-button" type="button" id="key_type_cnpj" data-pix-type="cnpj">CNPJ</button>
                 </div>
                 <p class="helper" style="margin-top: 10px;">
-                  Selecione o tipo de Chave
+                  Selecione o tipo de chave para validar automaticamente.
                 </p>
                 <p class="error" data-error-for="pix_key_type"></p>
               </div>
@@ -98,17 +103,31 @@
                 <p class="error" data-error-for="chave_pix"></p>
               </div>
 
-              <div class="field">
-                <label for="nome_recebedor">Nome do recebedor *</label>
-                <input
-                  id="nome_recebedor"
-                  name="nome_recebedor"
-                  type="text"
-                  placeholder="Ex: Joao da Silva"
-                  maxlength="40"
-                  required
-                />
-                <p class="error" data-error-for="nome_recebedor"></p>
+              <div class="field-inline">
+                <div class="field">
+                  <label for="nome_recebedor">Nome do recebedor *</label>
+                  <input
+                    id="nome_recebedor"
+                    name="nome_recebedor"
+                    type="text"
+                    placeholder="Ex: Joao da Silva"
+                    maxlength="40"
+                    required
+                  />
+                  <p class="error" data-error-for="nome_recebedor"></p>
+                </div>
+
+                <div class="field">
+                  <label for="cidade_recebedor">Cidade (opcional)</label>
+                  <input
+                    id="cidade_recebedor"
+                    name="cidade_recebedor"
+                    type="text"
+                    placeholder="Ex: Sao Paulo (padrão: BRASIL)"
+                    maxlength="25"
+                  />
+                  <p class="error" data-error-for="cidade_recebedor"></p>
+                </div>
               </div>
 
               <div class="section-card">
@@ -144,43 +163,15 @@
                     id="txid_pix"
                     name="txid_pix"
                     type="text"
-                    placeholder="Opcional"
+                    placeholder="Ex: PEDIDO123"
                     maxlength="40"
                   />
-                  <p class="helper">Identificação opcional do Pix. Será sanitizado, sem espaços, em maiúsculas e com até 25 caracteres.</p>
+                  <p class="helper">Identificação opcional sem espaços, até 25 caracteres.</p>
                   <p class="error" data-error-for="txid_pix"></p>
                 </div>
               </div>
 
-              <div class="section-card">
-                <div class="section-card-header">
-                  <h3>Personalização do QR</h3>
-                </div>
-                <div class="field" style="margin-bottom: 14px;">
-                  <label for="logo_pix">Adicionar logo (opcional)</label>
-                  <div class="file-row">
-                    <input id="logo_pix" name="logo_pix" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/svg+xml" />
-                  </div>
-                  <div id="logo_preview" class="file-preview" hidden></div>
-                  <p class="helper">Imagens maiores que 1,5 MB serão reduzidas automaticamente. Confira a leitura do QR após adicionar a logo.</p>
-                </div>
-
-                <div class="field-inline">
-                  <div class="field">
-                    <label for="qr_color">Cor do QR</label>
-                    <input id="qr_color" name="qr_color" type="color" value="#111111" />
-                    <p class="helper">Mantenha contraste forte para não comprometer a leitura.</p>
-                  </div>
-
-                  <div class="field">
-                    <label for="bg_color">Cor de fundo</label>
-                    <input id="bg_color" name="bg_color" type="color" value="#ffffff" />
-                    <p class="helper">Evite fundos escuros ou com contraste baixo.</p>
-                  </div>
-                </div>
-              </div>
-
-            <div id="notice" class="notice" data-visible="false" role="alert" aria-live="polite"></div>
+              <div id="notice" class="notice" data-visible="false" role="alert" aria-live="polite"></div>
 
               <div class="button-row">
                 <button class="primary-button" type="submit" id="generate_qr">Gerar QR Code</button>
@@ -190,42 +181,176 @@
           </div>
         </form>
 
-        <aside class="side-grid is-hidden">
-          <section class="panel">
+        <aside class="generated-workspace" id="generated_workspace" aria-live="polite">
+          <section class="panel preview-panel">
             <div class="panel-inner">
-              <h2 class="panel-title">O que o banco interpreta</h2>
-              <p class="panel-subtitle">
-                O BR Code carrega tudo que o banco precisa em uma sequência TLV: chave Pix,
-                nome, valor opcional, país, cidade, TXID e CRC16 no final.
-              </p>
-              <div class="info-list">
-                <div class="info-item">
-                  <strong>Sem servidor</strong>
-                  <span>
-                    Não há API nem banco de dados. O QR já leva a estrutura completa e o CRC16
-                    valida a integridade do payload.
-                  </span>
+              <div class="preview-heading">
+                <div>
+                  <p class="eyebrow" id="preview_eyebrow">2. Prévia ao lado</p>
+                  <h2 class="panel-title" id="preview_title">Seu QR Code</h2>
                 </div>
-                <div class="info-item">
-                  <strong>Valor opcional</strong>
-                  <span>
-                    Se o campo ficar vazio, o pagador escolhe o valor no app do banco.
-                    Se preencher, o valor vai travado no payload.
-                  </span>
+                <span class="correction-badge" title="Nível H recupera até 30% da área de dados">Correção H · 30%</span>
+              </div>
+
+              <!-- Estado inicial antes de gerar -->
+              <div class="preview-empty-state" id="preview_empty">
+                <div class="qr-stage is-standby">
+                  <div class="qr-placeholder-card" aria-hidden="true">
+                    <svg class="qr-placeholder-svg" viewBox="0 0 120 120" fill="none">
+                      <rect x="10" y="10" width="32" height="32" rx="6" stroke="currentColor" stroke-width="6"/>
+                      <rect x="20" y="20" width="12" height="12" rx="2" fill="currentColor"/>
+                      <rect x="78" y="10" width="32" height="32" rx="6" stroke="currentColor" stroke-width="6"/>
+                      <rect x="88" y="20" width="12" height="12" rx="2" fill="currentColor"/>
+                      <rect x="10" y="78" width="32" height="32" rx="6" stroke="currentColor" stroke-width="6"/>
+                      <rect x="20" y="88" width="12" height="12" rx="2" fill="currentColor"/>
+                      <rect x="52" y="14" width="8" height="8" rx="2" fill="currentColor"/>
+                      <rect x="64" y="26" width="8" height="8" rx="2" fill="currentColor"/>
+                      <rect x="52" y="38" width="8" height="8" rx="2" fill="currentColor"/>
+                      <rect x="16" y="54" width="8" height="8" rx="2" fill="currentColor"/>
+                      <rect x="30" y="54" width="8" height="8" rx="2" fill="currentColor"/>
+                      <rect x="48" y="52" width="24" height="24" rx="5" fill="currentColor" opacity="0.22"/>
+                      <rect x="80" y="54" width="8" height="8" rx="2" fill="currentColor"/>
+                      <rect x="96" y="54" width="8" height="8" rx="2" fill="currentColor"/>
+                      <rect x="54" y="84" width="8" height="8" rx="2" fill="currentColor"/>
+                      <rect x="70" y="84" width="8" height="8" rx="2" fill="currentColor"/>
+                      <rect x="88" y="82" width="16" height="16" rx="4" fill="currentColor"/>
+                      <rect x="60" y="98" width="16" height="8" rx="2" fill="currentColor"/>
+                    </svg>
+                    <p class="qr-placeholder-text">Seu QR Code aparecerá aqui</p>
+                  </div>
                 </div>
-                <div class="info-item">
-                  <strong>Cidade fixa</strong>
-                  <span>
-                    O merchant city fica sempre como BRASIL, conforme a regra que você pediu.
-                  </span>
+                <p class="preview-empty-hint">
+                  Preencha a chave Pix e o recebedor ao lado e clique em <strong>Gerar QR Code</strong>. Depois, clique em <strong>Customizar</strong> para abrir o estúdio completo.
+                </p>
+              </div>
+
+              <!-- Estado após gerar -->
+              <div class="preview-ready-state" id="preview_ready" hidden>
+                <div class="qr-stage" id="side_qr_stage">
+                  <div class="qr-frame" id="qr_container" aria-label="QR Code gerado"></div>
+                </div>
+
+                <p class="helper">Antes de usar ou compartilhar este QR Code, teste a leitura no app do seu banco.</p>
+
+                <div class="generated-actions">
+                  <button class="secondary-button customize-trigger" type="button" id="open_customization" aria-haspopup="dialog">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/></svg>
+                    <span>Customizar</span>
+                  </button>
+                  <button class="primary-button" type="button" id="download_qr">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/></svg>
+                    <span>Baixar</span>
+                  </button>
+                </div>
+
+                <div class="download-quick-bar">
+                  <label class="download-format-label" for="download_format">
+                    <span>Formato</span>
+                    <select id="download_format" aria-label="Formato do arquivo">
+                      <option value="png">PNG (alta qualidade)</option>
+                      <option value="svg">SVG (vetorial)</option>
+                      <option value="jpg">JPG (fundo sólido)</option>
+                    </select>
+                  </label>
+                  <button class="ghost-button print-plaque-btn" type="button" id="print_plaque">
+                    Imprimir plaquinha Pix
+                  </button>
+                </div>
+
+                <p class="status-line" id="download_status" data-tone="" aria-live="polite"></p>
+
+                <div class="generated-details">
+                  <div class="detail-row"><span class="detail-label">Recebedor</span><span class="detail-value" id="result_name"></span></div>
+                  <div class="detail-row"><span class="detail-label">Valor</span><span class="detail-value" id="result_value"></span></div>
+                  <div class="code-box">
+                    <div class="code-box-header"><span>Pix Copia e Cola</span><span id="payload_length"></span></div>
+                    <pre id="payload_text" tabindex="0"></pre>
+                  </div>
+                  <button class="secondary-button" type="button" id="copy_payload">Copiar Pix</button>
+                  <p class="status-line" id="copy_status" data-tone="" aria-live="polite"></p>
                 </div>
               </div>
             </div>
           </section>
-
         </aside>
       </section>
     </main>
+
+    <!-- Popup Modal de Customização Total (100% gratuito e desbloqueado) -->
+    <dialog id="customizer_modal" class="customizer-dialog" aria-labelledby="customizerModalTitle">
+      <div class="customizer-modal-surface">
+        <header class="customizer-modal-header">
+          <div class="customizer-modal-title-group">
+            <p class="customizer-modal-kicker">Customização completa gratuita</p>
+            <div class="customizer-modal-title-row">
+              <h2 id="customizerModalTitle">Estúdio de Personalização</h2>
+              <span class="correction-badge">Correção H · 30%</span>
+            </div>
+          </div>
+          <div class="customizer-header-actions">
+            <button type="button" class="customizer-icon-btn" id="cust_clear" aria-label="Limpar customização" title="Limpar customização">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.086 2.207a2 2 0 0 1 2.828 0l3.879 3.879a2 2 0 0 1 0 2.828l-5.5 5.5A2 2 0 0 1 7.879 15H5.12a2 2 0 0 1-1.414-.586l-2.5-2.5a2 2 0 0 1 0-2.828zm2.121.707a1 1 0 0 0-1.414 0L4.16 7.547l5.293 5.293 4.633-4.633a1 1 0 0 0 0-1.414zM8.746 13.547 3.453 8.254 1.914 9.793a1 1 0 0 0 0 1.414l2.5 2.5a1 1 0 0 0 .707.293H7.88a1 1 0 0 0 .707-.293z"/></svg>
+            </button>
+            <button type="button" class="customizer-icon-btn" id="cust_undo" aria-label="Desfazer (Ctrl+Z)" title="Desfazer (Ctrl+Z)" disabled>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2z"/><path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466"/></svg>
+            </button>
+            <button type="button" class="customizer-icon-btn" id="cust_redo" aria-label="Refazer (Ctrl+Y)" title="Refazer (Ctrl+Y)" disabled>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/><path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466"/></svg>
+            </button>
+            <button type="button" class="customizer-close-btn" id="cust_close" aria-label="Fechar customizador" title="Fechar (ESC)">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="customizer-modal-body">
+          <div class="customizer-shell">
+            <div class="customizer-controls-col" id="cust_controls"></div>
+
+            <aside class="customizer-preview-col">
+              <div class="customizer-preview-card">
+                <div class="qr-stage customizer-modal-stage" id="modal_qr_stage">
+                  <div class="qr-frame customizer-modal-frame">
+                    <canvas id="modal_qr_canvas" aria-label="Prévia ao vivo do QR Code customizado"></canvas>
+                  </div>
+                </div>
+
+                <label class="toggle-row safe-guide-toggle" for="cust_show_safe_guide">
+                  <input type="checkbox" id="cust_show_safe_guide" />
+                  <span>Mostrar guia dos pontos de referência laterais</span>
+                </label>
+
+                <p class="helper">Antes de usar ou compartilhar este QR Code, teste a leitura no app do seu banco.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+        <footer class="customizer-modal-footer-actions">
+          <button type="button" class="secondary-button" id="cust_apply_close">Aplicar e fechar</button>
+          <button type="button" class="primary-button" id="cust_download_now">Baixar agora</button>
+        </footer>
+      </div>
+
+      <!-- Drawer da Biblioteca de Logos -->
+      <div class="logo-library-backdrop" id="logo_library_backdrop" hidden></div>
+      <aside class="logo-library-drawer" id="logo_library_drawer" hidden role="dialog" aria-modal="true" aria-labelledby="logoLibraryTitle" tabindex="-1">
+        <div class="logo-library-head">
+          <div>
+            <h3 id="logoLibraryTitle">Biblioteca de Logos</h3>
+            <p>Ícones gratuitos para aplicar ao centro ou fundo do seu Pix.</p>
+          </div>
+          <button type="button" class="customizer-close-btn" id="logo_library_close" aria-label="Fechar biblioteca">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg>
+          </button>
+        </div>
+        <div class="logo-library-search">
+          <input type="search" id="logo_library_search" placeholder="Buscar por nome ou categoria..." aria-label="Buscar logos" />
+        </div>
+        <div class="logo-library-tabs" id="logo_library_tabs" role="tablist"></div>
+        <div class="logo-library-grid" id="logo_library_grid"></div>
+      </aside>
+    </dialog>
+
     <footer class="site-footer">
       <div class="footer-credit">feito por <span>riq</span><small>Email: dev@riq.ia.br</small></div>
       <div class="social-links">
