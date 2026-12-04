@@ -37,7 +37,8 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="../shared/theme.css" />
     <link rel="stylesheet" href="./riq.css" />
-    <script defer src="https://unpkg.com/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
+    <script defer src="../js/vendor/qr-code-styling-1.9.2.js"></script>
+    <script defer src="./qr-engine.js"></script>
     <script defer src="./app.js"></script>
     <script defer src="../shared/theme.js"></script>
   </head>
@@ -73,7 +74,7 @@
           <section class="panel">
             <div class="panel-inner">
               <h2 class="panel-title">QR Code</h2>
-              <p class="panel-subtitle">Escaneie com o app do banco.</p>
+              <p class="panel-subtitle">Antes de usar ou compartilhar este QR Code, teste a leitura no app do seu banco.</p>
               <div class="qr-stage">
                 <div class="qr-frame" id="qr_container" aria-label="QR Code gerado"></div>
               </div>
