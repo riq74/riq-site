@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="t d">
+  <title id="t">Henrique Coelho | riq.ia.br</title>
+  <desc id="d">Portfólio e oficina digital: cibersegurança, inteligência artificial aplicada, ferramentas e experimentos para a web.</desc>
+  <defs>
+    <radialGradient id="glow" cx="78%" cy="30%" r="60%">
+      <stop offset="0" stop-color="#1a2a4a" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#05080e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="route" x1="0" x2="1">
+      <stop offset="0" stop-color="#d8f057"/>
+      <stop offset="1" stop-color="#7fd3ff"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 76px "Space Grotesk", "Segoe UI", Inter, system-ui, sans-serif; fill: #e8eef8; letter-spacing: -2px; }
+      .sub { font: 400 22px Inter, "Segoe UI", system-ui, sans-serif; fill: #a3b0c4; }
+      .mono { font: 500 16px "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+      .star { fill: #c7d2e2; animation: blink 4s ease-in-out infinite; }
+      .s2 { animation-delay: 1.3s; } .s3 { animation-delay: 2.6s; }
+      .path { stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 6s ease-in-out infinite; }
+      @keyframes blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+      @keyframes draw { 0% { stroke-dashoffset: 900; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -900; } }
+      @media (prefers-reduced-motion: reduce) { .star, .path { animation: none; stroke-dashoffset: 0; } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="360" rx="24" fill="#05080e"/>
+  <rect width="1200" height="360" rx="24" fill="url(#glow)"/>
+  <rect x=".5" y=".5" width="1199" height="359" rx="23.5" fill="none" stroke="#1c2638"/>
+
+  <g>
+    <circle class="star" cx="120" cy="40" r="1.4"/>
+    <circle class="star s2" cx="410" cy="62" r="1.1"/>
+    <circle class="star s3" cx="640" cy="34" r="1.5"/>
+    <circle class="star" cx="760" cy="300" r="1.2"/>
+    <circle class="star s2" cx="1120" cy="60" r="1.3"/>
+    <circle class="star s3" cx="1060" cy="320" r="1.1"/>
+    <circle class="star s2" cx="560" cy="330" r="1.2"/>
+    <circle class="star" cx="300" cy="320" r="1"/>
+    <circle class="star s3" cx="920" cy="44" r="1"/>
+  </g>
+
+  <g transform="translate(64 70)">
+    <rect width="320" height="34" rx="17" fill="#0a1120" stroke="#243047"/>
+    <circle cx="20" cy="17" r="4" fill="#d8f057"/>
+    <text class="mono" x="34" y="22" fill="#d8f057">Portfólio &amp; oficina digital</text>
+  </g>
+
+  <text class="title" x="60" y="196">Henrique Coelho<tspan fill="#d8f057">.</tspan></text>
+  <text class="sub" x="64" y="240">Cibersegurança, IA aplicada e ferramentas para a web.</text>
+  <text class="mono" x="64" y="296" fill="#8794a9">→ <tspan fill="#e8eef8">riq.ia.br</tspan></text>
+
+  <g transform="translate(800 70)">
+    <rect width="336" height="220" rx="18" fill="#0a1120" stroke="#243047"/>
+    <text class="mono" x="20" y="34" fill="#c7d2e2" font-size="13">Lisboa → Porto</text>
+    <path class="path" d="M30 180 C 80 170, 90 140, 130 146 S 190 120, 210 104 S 260 92, 280 70 S 300 50, 312 44"
+          fill="none" stroke="url(#route)" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="30" cy="180" r="6" fill="#d8f057"/>
+    <circle cx="312" cy="44" r="5" fill="#7fd3ff"/>
+    <text class="mono" x="316" y="204" fill="#8794a9" font-size="12" text-anchor="end">314,4 km</text>
+  </g>
+</svg>
