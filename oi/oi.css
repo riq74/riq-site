@@ -1,0 +1,208 @@
+/* ==========================================================================
+   /oi/ — Porta de entrada mobile-first para público vindo do Instagram
+   ========================================================================== */
+
+.oi-page {
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.oi-dock-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.oi-shell {
+  position: relative;
+  z-index: 2;
+  width: min(640px, 100%);
+  margin: 0 auto;
+  padding: calc(var(--dock-h) + 20px) 16px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.oi-banner-slot[hidden] {
+  display: none;
+}
+
+.oi-hero,
+.oi-about {
+  border-radius: var(--radius-xl);
+  padding: 20px;
+}
+
+.oi-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.oi-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--glass-border);
+  object-fit: contain;
+  flex: none;
+}
+
+.oi-handle {
+  margin: 0 0 2px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--lime-text);
+}
+
+.oi-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 5vw, 2.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.oi-lede {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.oi-share-status {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: var(--cyan-text);
+}
+
+/* Grupos de links */
+.oi-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oi-group__title {
+  margin: 4px 4px 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
+.oi-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oi-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 160ms var(--ease), border-color 160ms ease, background-color 160ms ease;
+}
+
+.oi-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(216, 240, 87, 0.42);
+}
+
+.oi-card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--tile-bg);
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.oi-card__icon img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.oi-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.oi-card__body strong {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.oi-card__body small {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-dim);
+}
+
+.oi-card__arrow {
+  font-size: 18px;
+  color: var(--lime-text);
+  flex: none;
+}
+
+.oi-subnote {
+  margin: 2px 4px 0;
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+
+.oi-subnote a {
+  color: var(--cyan-text);
+}
+
+/* Sobre curto */
+.oi-about h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.oi-about p {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.oi-about__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 440px) {
+  .oi-dock-actions .pill-btn:not(.pill-btn--lime) {
+    display: none;
+  }
+
+  .oi-hero,
+  .oi-about {
+    padding: 16px;
+  }
+}
