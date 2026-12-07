@@ -388,7 +388,7 @@ html[data-theme="dark"] .section-card {
   margin-bottom: 14px;
 }
 
-.section-card-header h3,
+.section-card-header h2,
 .section-card-header h4 {
   margin: 0;
   font-size: 16px;

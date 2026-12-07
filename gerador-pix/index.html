@@ -3,13 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gerador de Pix | RIQ</title>
-    <meta name="description" content="Gere um QR Code Pix gratuito, personalize molduras, pontos, cores, olhos, fundo e logo no popup interativo com correção de 30% e exportação em PNG, SVG e JPG.">
+    <title>Gerador de QR Code Pix grátis e editável | RIQ</title>
+    <meta name="description" content="Gere um QR Code Pix estático com sua chave e escolha se quer fixar um valor. Personalize cores e logo, baixe em PNG, SVG ou JPG e copie o código Pix.">
     <link rel="canonical" href="https://riq.ia.br/gerador-pix/">
+    <meta name="robots" content="index, follow, max-image-preview:large">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Gerador de Pix | RIQ">
-    <meta property="og:description" content="Gere um QR Code Pix gratuito, personalize molduras, pontos, cores, olhos, fundo e logo no popup interativo com correção de 30% e exportação em PNG, SVG e JPG.">
+    <meta property="og:title" content="Gerador de QR Code Pix grátis e editável | RIQ">
+    <meta property="og:description" content="Gere um QR Code Pix estático com sua chave e escolha se quer fixar um valor. Personalize cores e logo, baixe em PNG, SVG ou JPG e copie o código Pix.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://riq.ia.br/gerador-pix/">
     <meta property="og:image" content="https://riq.ia.br/assets/compartilhamento/gerador-pix.png">
@@ -22,8 +23,8 @@
 
     <!-- X / Twitter -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Gerador de Pix | RIQ">
-    <meta name="twitter:description" content="Gere um QR Code Pix gratuito, personalize molduras, pontos, cores, olhos, fundo e logo no popup interativo com correção de 30% e exportação em PNG, SVG e JPG.">
+    <meta name="twitter:title" content="Gerador de QR Code Pix grátis e editável | RIQ">
+    <meta name="twitter:description" content="Gere um QR Code Pix estático com sua chave e escolha se quer fixar um valor. Personalize cores e logo, baixe em PNG, SVG ou JPG e copie o código Pix.">
     <meta name="twitter:image" content="https://riq.ia.br/assets/compartilhamento/gerador-pix.png">
     <meta name="twitter:image:alt" content="Ícone de Gerador de Pix">
     <link rel="icon" type="image/png" href="/assets/icones/gerador-pix.png">
@@ -74,7 +75,7 @@
             <div class="form-grid">
               <div class="section-card">
                 <div class="section-card-header">
-                  <h3>Tipo da chave Pix</h3>
+                  <h2>Tipo da chave Pix</h2>
                 </div>
                 <div class="chips" role="tablist" aria-label="Tipo da chave Pix">
                   <button class="chip-button" type="button" id="key_type_random" data-pix-type="random">Chave aleatória</button>
@@ -132,7 +133,7 @@
 
               <div class="section-card">
                 <div class="section-card-header">
-                  <h3>Modo de valor</h3>
+                  <h2>Modo de valor</h2>
                 </div>
                 <div class="chips" role="tablist" aria-label="Modo de valor">
                   <button class="chip-button is-active" type="button" id="mode_fixed">Valor fixo</button>
@@ -196,7 +197,7 @@
               <div class="preview-empty-state" id="preview_empty">
                 <div class="qr-stage is-standby">
                   <div class="qr-placeholder-card" aria-hidden="true">
-                    <svg class="qr-placeholder-svg" viewBox="0 0 120 120" fill="none">
+                    <svg class="qr-placeholder-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true" focusable="false">
                       <rect x="10" y="10" width="32" height="32" rx="6" stroke="currentColor" stroke-width="6"/>
                       <rect x="20" y="20" width="12" height="12" rx="2" fill="currentColor"/>
                       <rect x="78" y="10" width="32" height="32" rx="6" stroke="currentColor" stroke-width="6"/>

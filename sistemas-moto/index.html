@@ -4,13 +4,14 @@
   <base href="/sistemas-moto/">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Guia de partida remota | RIQ</title>
-<meta name="description" content="Conheça o projeto de partida remota para motocicleta e o funcionamento do controle por rádio de 433 MHz.">
+<title>Partida remota de moto com controle 433 MHz | RIQ</title>
+<meta name="description" content="Conheça um projeto de partida remota para motocicleta e veja como o controle por rádio de 433 MHz se integra ao sistema elétrico e aos relés.">
 <link rel="canonical" href="https://riq.ia.br/sistemas-moto/">
+<meta name="robots" content="index, follow, max-image-preview:large">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Guia de partida remota | RIQ">
-<meta property="og:description" content="Conheça o projeto de partida remota para motocicleta e o funcionamento do controle por rádio de 433 MHz.">
+<meta property="og:title" content="Partida remota de moto com controle 433 MHz | RIQ">
+<meta property="og:description" content="Conheça um projeto de partida remota para motocicleta e veja como o controle por rádio de 433 MHz se integra ao sistema elétrico e aos relés.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://riq.ia.br/sistemas-moto/">
 <meta property="og:image" content="https://riq.ia.br/assets/compartilhamento/partida-remota.png">
@@ -23,8 +24,8 @@
 
 <!-- X / Twitter -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Guia de partida remota | RIQ">
-<meta name="twitter:description" content="Conheça o projeto de partida remota para motocicleta e o funcionamento do controle por rádio de 433 MHz.">
+<meta name="twitter:title" content="Partida remota de moto com controle 433 MHz | RIQ">
+<meta name="twitter:description" content="Conheça um projeto de partida remota para motocicleta e veja como o controle por rádio de 433 MHz se integra ao sistema elétrico e aos relés.">
 <meta name="twitter:image" content="https://riq.ia.br/assets/compartilhamento/partida-remota.png">
 <meta name="twitter:image:alt" content="Ícone de Partida remota">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Exo+2:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -315,7 +316,7 @@
   <div class="byline">
     <span>Criado por <strong>RIQ</strong></span>
     <a href="https://instagram.com/riq74_" target="_blank">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
       @riq74_
     </a>
   </div>
@@ -380,7 +381,7 @@
 <p>O módulo receptor RF 433 MHz com relé recebe o sinal do controle e aciona o relé interno — funcionando como um <strong>interruptor sem fio</strong>. Temos 5 terminais no bloco verde:</p>
 
 <div class="diagram-wrap">
-<svg viewBox="0 0 660 280" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;">
+<svg role="img" aria-label="Diagrama do módulo receptor de 433 MHz" viewBox="0 0 660 280" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;">
   <rect x="200" y="20" width="370" height="248" rx="8" fill="#0d3321" stroke="#1a6b40" stroke-width="1.5"/>
   <line x1="200" y1="76" x2="570" y2="76" stroke="#0f4028" stroke-width="0.5"/>
   <line x1="200" y1="134" x2="570" y2="134" stroke="#0f4028" stroke-width="0.5"/>
@@ -465,7 +466,7 @@
 </svg>
 <div style="display: flex; justify-content: center;">
   <a href="https://meli.la/1PJua1X" target="_blank">
-    <img src="https://i.ibb.co/JwPq1cSK/D-NQ-NP-2-X-675798-MLB101080176524-122025-F.webp">
+    <img src="https://i.ibb.co/JwPq1cSK/D-NQ-NP-2-X-675798-MLB101080176524-122025-F.webp" alt="Placa receptora de rádio de 433 MHz com relé" loading="lazy">
   </a>
 </div>
 </div>
@@ -532,7 +533,7 @@
 <p>A chave de ignição é um interruptor que conecta o positivo da bateria ao sistema elétrico. O relé do Módulo 1 vai <strong>fechar esse mesmo caminho em paralelo</strong> (ligar direto simulando como se tivesse com a chave) quando o controle for acionado.</p>
 
 <div class="diagram-wrap">
-<svg viewBox="0 0 660 185" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace; font-size:9px;">
+<svg role="img" aria-label="Esquema do circuito da ignição" viewBox="0 0 660 185" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace; font-size:9px;">
   <rect x="20" y="68" width="75" height="52" rx="6" fill="#1a1e2e" stroke="#f59e0b" stroke-width="2"/>
   <text x="57" y="90" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="bold">BATERIA</text>
   <text x="57" y="103" text-anchor="middle" fill="#94a3b8" font-size="8">12V DC</text>
@@ -596,7 +597,7 @@
 <p>O relé do Módulo 2 fica ligado <strong>em paralelo com o botão de arranque no manete direito</strong>. Quando acionado, fecha exatamente o mesmo circuito que o seu dedo fecha ao pressionar o botão. Não toca no relé de arranque, não corre risco de tensão reversa, não modifica nada do sistema original.</p>
 
 <div class="diagram-wrap">
-<svg viewBox="0 0 620 170" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace; font-size:9px;">
+<svg role="img" aria-label="Esquema do circuito do botão de partida" viewBox="0 0 620 170" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace; font-size:9px;">
   <!-- Handlebar -->
   <rect x="20" y="52" width="125" height="68" rx="6" fill="#1a1e2e" stroke="#60a5fa" stroke-width="2"/>
   <text x="82" y="76" text-anchor="middle" fill="#60a5fa" font-size="10" font-weight="bold">MANETE</text>
@@ -678,7 +679,7 @@
 </div>
 
 <div class="diagram-wrap">
-<svg viewBox="0 0 490 118" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace; font-size:9px;">
+<svg role="img" aria-label="Diagrama do sensor de embreagem" viewBox="0 0 490 118" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace; font-size:9px;">
   <text x="110" y="18" text-anchor="middle" fill="#64748b" font-size="9">SEM JUMPER (original)</text>
   <line x1="20" y1="57" x2="78" y2="57" stroke="#f97316" stroke-width="2.5"/>
   <rect x="78" y="46" width="80" height="22" rx="4" fill="#1a1e2e" stroke="#22c55e" stroke-width="1.5"/>
@@ -742,7 +743,7 @@
 </div>
 
 <div class="diagram-wrap">
-<svg viewBox="0 0 610 188" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace; font-size:9px;">
+<svg role="img" aria-label="Esquema do circuito ligado ao indicador de ponto morto" viewBox="0 0 610 188" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace; font-size:9px;">
   <!-- Neutral sensor -->
   <rect x="20" y="66" width="98" height="52" rx="5" fill="#1a1e2e" stroke="#22c55e" stroke-width="1.5"/>
   <text x="69" y="86" text-anchor="middle" fill="#22c55e" font-size="9" font-weight="bold">SENSOR</text>
@@ -802,7 +803,7 @@
 </div>
 
 <div class="diagram-wrap">
-<svg viewBox="0 0 560 95" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace; font-size:9px;">
+<svg role="img" aria-label="Diagrama da chave geral de alimentação" viewBox="0 0 560 95" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace; font-size:9px;">
   <rect x="10" y="28" width="68" height="38" rx="5" fill="#1a1e2e" stroke="#f59e0b" stroke-width="1.5"/>
   <text x="44" y="44" text-anchor="middle" fill="#f59e0b" font-weight="bold">BATERIA</text>
   <text x="44" y="56" text-anchor="middle" fill="#64748b">12V</text>
@@ -972,7 +973,7 @@
   </div>
   <div style="margin-bottom:0.9rem">
     <a href="https://instagram.com/riq74_" target="_blank" class="ig-link">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
       instagram.com/riq74_
     </a>
   </div>

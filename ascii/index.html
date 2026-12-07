@@ -5,13 +5,14 @@
   <base href="/ascii/">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Conversor ASCII | RIQ</title>
-  <meta name="description" content="Converta imagens, vídeos ou a webcam em arte ASCII ou Braille. Exporte imagens e vídeos com processamento local.">
+  <title>Conversor ASCII: imagem, vídeo e webcam | RIQ</title>
+  <meta name="description" content="Transforme imagens, vídeos ou a webcam em arte ASCII ou Braille. Ajuste a composição e exporte a arte com processamento direto no navegador.">
   <link rel="canonical" href="https://riq.ia.br/ascii/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Conversor ASCII | RIQ">
-  <meta property="og:description" content="Converta imagens, vídeos ou a webcam em arte ASCII ou Braille. Exporte imagens e vídeos com processamento local.">
+  <meta property="og:title" content="Conversor ASCII: imagem, vídeo e webcam | RIQ">
+  <meta property="og:description" content="Transforme imagens, vídeos ou a webcam em arte ASCII ou Braille. Ajuste a composição e exporte a arte com processamento direto no navegador.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://riq.ia.br/ascii/">
   <meta property="og:image" content="https://riq.ia.br/assets/compartilhamento/conversor-ascii.png">
@@ -24,8 +25,8 @@
 
   <!-- X / Twitter -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Conversor ASCII | RIQ">
-  <meta name="twitter:description" content="Converta imagens, vídeos ou a webcam em arte ASCII ou Braille. Exporte imagens e vídeos com processamento local.">
+  <meta name="twitter:title" content="Conversor ASCII: imagem, vídeo e webcam | RIQ">
+  <meta name="twitter:description" content="Transforme imagens, vídeos ou a webcam em arte ASCII ou Braille. Ajuste a composição e exporte a arte com processamento direto no navegador.">
   <meta name="twitter:image" content="https://riq.ia.br/assets/compartilhamento/conversor-ascii.png">
   <meta name="twitter:image:alt" content="Ícone de Conversor ASCII">
   <meta name="theme-color" content="#060a10" data-light="#e9f0f1" data-dark="#060a10">
@@ -687,6 +688,7 @@
             state.sourceImage = img;
             state.imageName = (file.name || 'imagem').replace(/\.[^/.]+$/, '');
 
+            el.previewThumb.alt = "Imagem de origem";
             el.previewThumb.src = url;
             el.previewThumb.classList.remove('hidden');
             el.previewVideo.classList.add('hidden');
@@ -837,6 +839,7 @@
 
           drawDemoVideoFrame(0);
 
+          el.previewThumb.alt = "Quadro da animação de exemplo";
           el.previewThumb.src = el.demoVideoCanvas.toDataURL('image/png');
           el.previewThumb.classList.remove('hidden');
           el.previewVideo.classList.add('hidden');
@@ -1111,6 +1114,7 @@
             state.sourceImage = img;
             state.imageName = 'paisagem-exemplo';
 
+            el.previewThumb.alt = "Paisagem usada no exemplo";
             el.previewThumb.src = dataUrl;
             el.previewThumb.classList.remove('hidden');
             el.previewVideo.classList.add('hidden');
