@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <base href="/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>Dossiê técnico de Henrique Coelho | Cibersegurança e IA</title>
+  <meta name="description" content="Explore os projetos de Henrique Coelho em cibersegurança, proteção de marca, IA e automação. Veja as decisões técnicas e teste exemplos no navegador.">
+  <link rel="canonical" href="https://riq.ia.br/dossie/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dossiê técnico de Henrique Coelho | Cibersegurança e IA">
+  <meta property="og:description" content="Explore os projetos de Henrique Coelho em cibersegurança, proteção de marca, IA e automação. Veja as decisões técnicas e teste exemplos no navegador.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://riq.ia.br/dossie/">
+  <meta property="og:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Logotipo do site RIQ">
+  <meta property="og:site_name" content="RIQ">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dossiê técnico de Henrique Coelho | Cibersegurança e IA">
+  <meta name="twitter:description" content="Explore os projetos de Henrique Coelho em cibersegurança, proteção de marca, IA e automação. Veja as decisões técnicas e teste exemplos no navegador.">
+  <meta name="twitter:image" content="https://riq.ia.br/Logo-RIQ-S-Fundo.png">
+  <meta name="twitter:image:alt" content="Logotipo do site RIQ">
+  <meta name="theme-color" content="#f5f2e8">
+  <link rel="icon" type="image/png" href="Logo-RIQ-S-Fundo.png">
+  <link rel="stylesheet" href="css/redesign.css">
+  <link rel="stylesheet" href="css/home-interactive.css?v=portfolio-1">
+  <link rel="stylesheet" href="css/dossie.css">
+  <script src="js/dossie-core.js" defer></script>
+  <script src="js/dossie.js" defer></script>
+  <script src="js/dossie-bancada.js" defer></script>
+  <link rel="stylesheet" href="css/navegacao.css?v=placas-1">
+  <link rel="stylesheet" href="css/internas.css?v=placas-1">
+  <script src="js/navegacao.js" defer></script>
+</head>
+<body data-page="dossie" class="site-inner dossier">
+  <a class="skip-link" href="/dossie/#conteudo">Pular para o conteúdo</a>
+  <header class="mast">
+    <div class="mast-line">
+      <a class="signature" href="/" aria-label="Riq, página inicial"><img class="riq-mark" src="/Logo-RIQ-S-Fundo.png" width="44" height="44" alt=""><span>riq</span></a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="/#oficina">Projetos<sup>18</sup></a>
+        <a href="/sobre/">Sobre</a>
+        <a class="nav-resume" href="/curriculo/">Currículo</a>
+        <a href="/#contato">Contato</a>
+      </nav>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg></button>
+    </div>
+    <nav class="site-menu" id="mobile-nav" aria-label="Mais páginas">
+      <a href="/#oficina">Projetos</a><a href="/#bancada">Bancada de teste</a>
+      <a href="/trabalho/">Trabalho</a><a aria-current="page" href="/dossie/">Dossiê</a>
+      <a href="/#ferramentas">Ferramentas que uso</a><a href="/sobre/">Sobre</a>
+      <a href="/curriculo/">Currículo</a><a href="/#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="page-main" tabindex="-1">
+    <section class="dossier-hero" aria-labelledby="dossie-titulo">
+      <div class="dossier-hero__intro page-intro glass glass--blur">
+        <h1 id="dossie-titulo">Henrique Coelho</h1>
+        <p class="dossier-hero__for">Dossiê técnico para recrutadores e devs</p>
+        <p class="lede">Trabalho com investigação digital e proteção de marca. Quando a rotina obriga a copiar dados entre telas ou a repetir uma conferência, construo a ferramenta que prepara o caso, e a decisão continua com o analista.</p>
+        <ul class="dossier-areas" aria-label="Áreas">
+          <li>Cibersegurança</li>
+          <li>Brand Protection</li>
+          <li>IA aplicada com guardrails</li>
+          <li>Automação</li>
+          <li>Engenharia web</li>
+        </ul>
+        <nav class="dossier-entries" aria-label="Duas entradas para o mesmo conteúdo">
+          <a class="pill-btn" href="/dossie/#visao-rapida">Visão rápida</a>
+          <a class="pill-btn" href="/dossie/#decisoes">Explorar decisões técnicas</a>
+        </nav>
+      </div>
+
+      <aside class="lead-case glass" aria-labelledby="lead-case-titulo">
+        <h2 id="lead-case-titulo">O cadastro foi enviado?</h2>
+        <p>Desenvolvi uma extensão para reunir dados e evidências antes da conferência do analista. Nas medições antes e depois, o tempo médio da etapa de cadastro caiu de 2 min 23 s para 22 s.</p>
+        <p class="lead-case__figure"><strong>84,9% menos tempo por cadastro</strong> <span>Base: 19 medições antes e 19 depois.</span></p>
+        <p class="lead-case__decision"><strong>Decisão que fica com o analista.</strong> Quando a resposta de um envio se perde, a extensão não reenvia. Ela bloqueia um novo cadastro da mesma página até o analista conferir no destino.</p>
+        <a class="text-link" href="/dossie/#caso-cadastro">Ver o caminho da decisão <span aria-hidden="true">→</span></a>
+      </aside>
+    </section>
+
+    <section class="dossier-section" id="visao-rapida" aria-labelledby="visao-rapida-titulo" tabindex="-1">
+      <div class="dossier-section__head">
+        <h2 id="visao-rapida-titulo">Visão rápida</h2>
+        <p>Três casos, na ordem em que eu explicaria numa conversa. Cada um diz o problema, o que construí, a decisão de engenharia, o efeito que dá para verificar e o limite.</p>
+        <a class="text-link" href="/dossie/#decisoes">Ir para as decisões técnicas <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="brief glass">
+        <article class="brief__case" aria-labelledby="brief-cadastro">
+          <header class="brief__title">
+            <h3 id="brief-cadastro">Cadastro com evidência</h3>
+            <p>Brand Protection, automação e engenharia web</p>
+          </header>
+          <dl class="brief__facts">
+            <div><dt>Problema</dt><dd>Cada cadastro pedia copiar dados e capturas da página investigada para a plataforma da equipe. Uma resposta perdida no envio deixava a dúvida se o registro existia.</dd></div>
+            <div><dt>Minha contribuição</dt><dd>Uma extensão de navegador que lê a página, prepara os campos e uma captura estável, consulta listas conhecidas e só envia depois da conferência.</dd></div>
+            <div><dt>Decisão</dt><dd>Sem confirmação não há reenvio automático. A página fica bloqueada para novo cadastro até o analista conferir no destino.</dd></div>
+            <div><dt>Efeito verificável</dt><dd>O tempo médio da etapa caiu de 143,4 s para 21,6 s, 84,9% a menos, em 19 medições por condição.</dd></div>
+          </dl>
+          <p class="brief__limit"><strong>Limite.</strong> A medição cobre a etapa de cadastro, não a investigação que vem antes dela.</p>
+          <a class="text-link" href="/dossie/#caso-cadastro">Explorar a decisão do cadastro <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="brief__case" aria-labelledby="brief-notificacao">
+          <header class="brief__title">
+            <h3 id="brief-notificacao">Notificação de abuso conferida</h3>
+            <p>Cibersegurança e automação</p>
+          </header>
+          <dl class="brief__facts">
+            <div><dt>Problema</dt><dd>Notificar o provedor de uma página abusiva pedia montar texto e anexos à mão. Uma falha no meio podia gerar notificação incompleta ou duplicada.</dd></div>
+            <div><dt>Minha contribuição</dt><dd>Uma ferramenta de revisão, uma página por vez, com modelos de texto, bloqueio de trechos sem preencher e conferência da cópia salva antes do envio.</dd></div>
+            <div><dt>Decisão</dt><dd>O envio só é pedido quando a cópia salva confere campo a campo e anexo a anexo. Se a resposta se perde, a pendência exige conferência humana.</dd></div>
+            <div><dt>Efeito verificável</dt><dd>Um envio só conta como feito quando a plataforma confirma que enviou. O núcleo dessa reconciliação tem testes automatizados.</dd></div>
+          </dl>
+          <p class="brief__limit"><strong>Limite.</strong> A ferramenta confere o que a plataforma guardou, não a chegada na caixa do provedor.</p>
+          <a class="text-link" href="/dossie/#caso-notificacao">Explorar a conferência da notificação <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="brief__case" aria-labelledby="brief-cidade">
+          <header class="brief__title">
+            <h3 id="brief-cidade">Cidade Viva</h3>
+            <p>IA aplicada com guardrails e engenharia web</p>
+          </header>
+          <dl class="brief__facts">
+            <div><dt>Problema</dt><dd>Um modelo de linguagem decide o que os personagens de uma simulação fazem. Uma resposta quebrada ou inventada não pode alterar o estado do jogo.</dd></div>
+            <div><dt>Minha contribuição</dt><dd>Contrato JSON validado, chave da API só no servidor, limite de chamadas por hora e um motor de regras como reserva.</dd></div>
+            <div><dt>Decisão</dt><dd>O modelo só escolhe entre ações já permitidas. Uma situação nova passa por validação e pela revisão da pessoa antes de valer.</dd></div>
+            <div><dt>Efeito verificável</dt><dd>Sem backend, com tempo esgotado ou acima de 100 chamadas por hora, a simulação segue pelo motor de regras. Testes de fallback e de replay cobrem esse caminho.</dd></div>
+          </dl>
+          <p class="brief__limit"><strong>Limite.</strong> O motor de regras garante uma decisão válida, não uma decisão tão rica quanto a do modelo.</p>
+          <a class="text-link" href="/dossie/#caso-cidade-viva">Explorar o contrato com o modelo <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="dossier-section" id="decisoes" aria-labelledby="decisoes-titulo" tabindex="-1">
+      <div class="dossier-section__head">
+        <h2 id="decisoes-titulo">Decisões técnicas</h2>
+        <p>Os mesmos casos, com a regra que decide cada caminho. Os exemplos usam dados fictícios e domínios reservados.</p>
+        <a class="text-link" href="/dossie/#visao-rapida">Voltar à visão rápida <span aria-hidden="true">→</span></a>
+      </div>
+
+      <nav class="case-index" aria-label="Decisões técnicas">
+        <a href="/dossie/#caso-cadastro">O cadastro foi enviado?</a>
+        <a href="/dossie/#caso-notificacao">A notificação saiu completa?</a>
+        <a href="/dossie/#caso-cidade-viva">Quem decide o que entra na simulação?</a>
+        <a href="/dossie/#bancada-tecnica">Bancada técnica</a>
+      </nav>
+
+      <article class="case work-block" id="caso-cadastro" aria-labelledby="caso-cadastro-titulo" tabindex="-1">
+        <header class="case__head">
+          <h3 id="caso-cadastro-titulo">O cadastro foi enviado?</h3>
+          <p class="case__context">Extensão de cadastro em uso na equipe. Brand Protection, automação e engenharia web.</p>
+        </header>
+
+        <div class="case__story">
+          <p><strong>Problema.</strong> Cada cadastro pedia copiar dados e capturas da página investigada para a plataforma da equipe. Quando a resposta do envio não chegava, ficava a dúvida: repetir podia criar um registro duplicado, e desistir podia deixar o caso sem cadastro.</p>
+          <p><strong>Minha contribuição.</strong> Escrevi a extensão. Ela lê a página conforme o tipo de perfil, prepara os campos, espera a página parar de mudar antes de capturar, consulta listas de casos já conhecidos e só envia depois da conferência do analista.</p>
+          <p><strong>Decisão.</strong> Cada envio fica gravado como pendente antes de sair. Uma recusa explícita volta para correção. Tempo esgotado, falha de rede, erro do servidor ou resposta sem identificador viram resultado incerto, e a página fica bloqueada para novo cadastro até o analista conferir no destino.</p>
+        </div>
+
+        <figure class="flow" data-flow>
+          <figcaption class="flow__caption">
+            <span class="flow__caption-title">Caminho de um envio</span>
+            <span>Escolha a resposta do servidor e percorra as etapas. A sequência em texto vem logo abaixo.</span>
+          </figcaption>
+
+          <div class="flow__controls" role="group" aria-labelledby="flow-cenario-rotulo" data-flow-ui hidden>
+            <span id="flow-cenario-rotulo" class="flow__label">Resposta do servidor</span>
+            <div class="segmented">
+              <button type="button" data-scenario="confirmed" aria-pressed="true"><span class="state-mark state-mark--pass" aria-hidden="true"></span>Registro confirmado</button>
+              <button type="button" data-scenario="uncertain" aria-pressed="false"><span class="state-mark state-mark--unknown" aria-hidden="true"></span>Sem confirmação</button>
+              <button type="button" data-scenario="refused" aria-pressed="false"><span class="state-mark state-mark--fail" aria-hidden="true"></span>Recusa explícita</button>
+            </div>
+          </div>
+
+          <div class="flow__body">
+            <div class="flow__drawing">
+              <svg class="flow-svg" viewBox="0 0 360 500" role="img" aria-labelledby="flow-svg-titulo flow-svg-desc" focusable="false" data-flow-svg>
+                <title id="flow-svg-titulo">Diagrama do caminho de um envio de cadastro</title>
+                <desc id="flow-svg-desc">Quatro etapas em sequência: página lida, conferência, pendência gravada e envio. Depois do envio, o caminho se divide em recusa explícita, registro com identificador ou resultado incerto, cada um com sua próxima ação.</desc>
+                <g class="flow-svg__edges" fill="none">
+                  <path data-edge="ler" d="M180 60V88"/>
+                  <path data-edge="conferir" d="M180 132V160"/>
+                  <path data-edge="pendencia" d="M180 204V232"/>
+                  <path data-edge="refused" d="M180 276V298a6 6 0 0 1-6 6H68a6 6 0 0 0-6 6V328"/>
+                  <path data-edge="confirmed" d="M180 276V328"/>
+                  <path data-edge="uncertain" d="M180 276V298a6 6 0 0 0 6 6H292a6 6 0 0 1 6 6V328"/>
+                  <path data-edge="refused-acao" d="M62 384V410"/>
+                  <path data-edge="confirmed-acao" d="M180 384V410"/>
+                  <path data-edge="uncertain-acao" d="M298 384V410"/>
+                </g>
+                <g class="flow-svg__nodes">
+                  <g class="flow-node" data-node="ler"><rect x="96" y="16" width="168" height="44" rx="10"/><text x="180" y="43">Página lida</text></g>
+                  <g class="flow-node" data-node="conferir"><rect x="96" y="88" width="168" height="44" rx="10"/><text x="180" y="115">Conferência</text></g>
+                  <g class="flow-node" data-node="pendencia"><rect x="96" y="160" width="168" height="44" rx="10"/><text x="180" y="187">Pendência gravada</text></g>
+                  <g class="flow-node" data-node="enviar"><rect x="96" y="232" width="168" height="44" rx="10"/><text x="180" y="259">Envio</text></g>
+
+                  <g class="flow-node flow-node--outcome" data-node="refused">
+                    <rect x="8" y="328" width="108" height="56" rx="10"/>
+                    <rect class="flow-node__mark" x="55" y="337" width="14" height="14" rx="2"/>
+                    <path class="flow-node__glyph" d="M58.5 340.5l7 7m0-7-7 7"/>
+                    <text x="62" y="372">Recusa 4xx</text>
+                  </g>
+                  <g class="flow-node flow-node--outcome" data-node="confirmed">
+                    <rect x="126" y="328" width="108" height="56" rx="10"/>
+                    <circle class="flow-node__mark" cx="180" cy="344" r="8"/>
+                    <path class="flow-node__glyph" d="M176 344.2l2.8 2.8 5.2-5.6"/>
+                    <text x="180" y="372">Com ID</text>
+                  </g>
+                  <g class="flow-node flow-node--outcome" data-node="uncertain">
+                    <rect x="244" y="328" width="108" height="56" rx="10"/>
+                    <path class="flow-node__mark" d="M298 335l9 9-9 9-9-9z"/>
+                    <text class="flow-node__q" x="298" y="348">?</text>
+                    <text x="298" y="372">Incerto</text>
+                  </g>
+
+                  <g class="flow-node" data-node="refused-acao"><rect x="8" y="410" width="108" height="60" rx="10"/><text x="62" y="436">Corrigir e</text><text x="62" y="454">reenviar</text></g>
+                  <g class="flow-node" data-node="confirmed-acao"><rect x="126" y="410" width="108" height="60" rx="10"/><text x="180" y="436">Anexar</text><text x="180" y="454">captura</text></g>
+                  <g class="flow-node" data-node="uncertain-acao"><rect x="244" y="410" width="108" height="60" rx="10"/><text x="298" y="436">Bloquear e</text><text x="298" y="454">conferir</text></g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="flow__side" data-flow-ui hidden>
+              <ol class="flow__steps" aria-label="Etapas do envio">
+                <li><button type="button" data-step="ler"><span class="flow__num" aria-hidden="true">1</span>Ler a página e preparar os campos</button></li>
+                <li><button type="button" data-step="conferir"><span class="flow__num" aria-hidden="true">2</span>Conferência do analista</button></li>
+                <li><button type="button" data-step="pendencia"><span class="flow__num" aria-hidden="true">3</span>Gravar a pendência antes do envio</button></li>
+                <li><button type="button" data-step="enviar"><span class="flow__num" aria-hidden="true">4</span>Enviar o cadastro uma única vez</button></li>
+                <li><button type="button" data-step="resposta"><span class="flow__num" aria-hidden="true">5</span>Classificar a resposta</button></li>
+                <li><button type="button" data-step="acao"><span class="flow__num" aria-hidden="true">6</span>Decidir a próxima ação</button></li>
+              </ol>
+
+              <div class="flow-panel" aria-labelledby="flow-panel-titulo">
+                <p class="flow-panel__status" id="flow-panel-titulo" data-flow-status aria-live="polite"></p>
+                <dl class="flow-panel__reading">
+                  <div><dt>Observado</dt><dd data-flow="observed"></dd></div>
+                  <div><dt>Ainda incerto</dt><dd data-flow="unknown"></dd></div>
+                  <div><dt>Próxima ação</dt><dd data-flow="next"></dd></div>
+                </dl>
+                <dl class="flow-panel__step">
+                  <div><dt>Entrada fictícia</dt><dd data-flow="input"></dd></div>
+                  <div><dt>Regra</dt><dd data-flow="rule"></dd></div>
+                  <div><dt>Saída</dt><dd data-flow="output"></dd></div>
+                  <div><dt>Limite</dt><dd data-flow="limit"></dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <details class="flow__sequence" open data-flow-sequence>
+            <summary>Sequência em texto</summary>
+            <ol>
+              <li>A extensão lê a página e prepara os campos. A captura sai numa janela fixa de 1280 × 768 depois que a página para de mudar.</li>
+              <li>O analista confere a captura e os campos. Um cadastro parecido com outro de uma lista conhecida pede confirmação explícita.</li>
+              <li>Antes da requisição sair, a operação é gravada no navegador como pendente.</li>
+              <li>O cadastro é enviado uma única vez. Envio não se repete sozinho.</li>
+              <li>A resposta decide o caminho:
+                <ul>
+                  <li><strong>Registro confirmado</strong> (resposta 2xx com identificador): a captura é anexada ao registro. Se só a captura falhar, dá para reenviar apenas ela.</li>
+                  <li><strong>Sem confirmação</strong> (tempo esgotado, falha de rede, erro 5xx, códigos 408, 425 ou 429, ou resposta sem identificador): o resultado fica incerto, novo cadastro da página é bloqueado e o analista confere no destino antes de liberar.</li>
+                  <li><strong>Recusa explícita</strong> (demais respostas 4xx): a pendência é removida e o formulário volta para correção.</li>
+                </ul>
+              </li>
+            </ol>
+            <p>Perder a confirmação não basta para concluir que o destino não recebeu.</p>
+          </details>
+        </figure>
+
+        <section class="impact" aria-labelledby="impacto-titulo">
+          <h4 id="impacto-titulo">Efeito medido</h4>
+          <div class="impact__grid">
+            <figure class="impact__chart">
+              <svg class="bars" viewBox="0 0 560 128" role="img" aria-labelledby="barras-titulo" focusable="false">
+                <title id="barras-titulo">Tempo médio da etapa de cadastro: 143,4 segundos antes e 21,6 segundos depois da extensão, na mesma escala a partir de zero.</title>
+                <g class="bars__axis">
+                  <line x1="96" y1="8" x2="96" y2="112"/>
+                  <line x1="96" y1="112" x2="536" y2="112"/>
+                  <text x="96" y="126">0 s</text>
+                  <text x="536" y="126" text-anchor="end">150 s</text>
+                </g>
+                <text class="bars__label" x="84" y="38" text-anchor="end">Antes</text>
+                <rect class="bars__before" x="96" y="18" width="420.6" height="30" rx="4"/>
+                <text class="bars__value bars__value--in" x="504" y="38" text-anchor="end">143,4 s</text>
+                <text class="bars__label" x="84" y="86" text-anchor="end">Depois</text>
+                <rect class="bars__after" x="96" y="66" width="63.4" height="30" rx="4"/>
+                <text class="bars__value" x="170" y="86">21,6 s</text>
+              </svg>
+              <figcaption>Tempo médio da etapa de cadastro, em segundos, na mesma escala a partir de zero. Não há distribuição individual das medições.</figcaption>
+            </figure>
+
+            <div class="impact__read">
+              <p class="impact__headline"><strong>84,9% menos tempo por cadastro</strong></p>
+              <dl class="impact__values">
+                <div><dt>Antes</dt><dd>143,4 s · média de 2,39 min</dd></div>
+                <div><dt>Depois</dt><dd>21,6 s · média de 0,36 min</dd></div>
+                <div><dt>Diferença média</dt><dd>2,03 min por cadastro</dd></div>
+                <div><dt>Base</dt><dd>19 medições em cada condição</dd></div>
+              </dl>
+              <details class="calc">
+                <summary>Como foi calculado</summary>
+                <ul>
+                  <li>Redução: (143,4 − 21,6) ÷ 143,4 = 0,849, ou 84,9%.</li>
+                  <li>Diferença: 143,4 − 21,6 = 121,8 s, ou 2,03 min por cadastro.</li>
+                  <li>Razão entre os tempos médios: 143,4 ÷ 21,6 = 6,64. É uma razão entre médias, não o ganho de cada cadastro.</li>
+                </ul>
+              </details>
+            </div>
+          </div>
+
+          <div class="impact__more">
+            <p><strong>Participação.</strong> Em novembro de 2026, 87,6% dos registros do fluxo analisado passaram pela extensão: 9.200 de 10.500. A conta é por registro. A origem de cada registro só passou a ser identificada no fim de outubro, por isso não há série anterior.</p>
+
+            <div class="estimate" data-estimate>
+              <p class="estimate__title"><strong>Capacidade liberada, uma estimativa.</strong> Multiplica a diferença média pelo volume escolhido. O seletor muda só esta conta.</p>
+              <div class="segmented" role="group" aria-label="Volume da estimativa" data-estimate-ui hidden>
+                <button type="button" data-records="1000" aria-pressed="false">1.000 cadastros · cenário ilustrativo</button>
+                <button type="button" data-records="9200" aria-pressed="true">9.200 cadastros · volume registrado de novembro</button>
+              </div>
+              <p class="estimate__result" data-estimate-result aria-live="polite">
+                <span class="estimate__value">cerca de 311 horas estimadas</span>
+                <span class="estimate__formula">9.200 × 2,03 min ÷ 60 = 311,3 h estimadas</span>
+              </p>
+              <p class="estimate__static" data-estimate-static>Cenário ilustrativo: 1.000 × 2,03 min ÷ 60 = 33,8 h estimadas.</p>
+              <p class="estimate__note">A estimativa supõe a mesma economia em todos os cadastros e não mede o que a equipe fez com o tempo.</p>
+            </div>
+
+            <details class="calc">
+              <summary>Leitura técnica: cadastros por pessoa por mês</summary>
+              <p>Média de 260 cadastros por pessoa por mês de janeiro a maio de 2026, contra pelo menos 584 de julho a novembro de 2026, um aumento de pelo menos 124,7%. A conta divide o volume pelo número de pessoas da equipe em cada período. Junho foi o mês de transição e ficou fora. Novembro entra como limite inferior.</p>
+              <p>É uma comparação observacional. Volume de demanda, experiência da equipe e outras mudanças de processo também podem ter influenciado, então o número não prova que a extensão causou todo o aumento.</p>
+            </details>
+
+            <p class="impact__method">Metodologia: medições agregadas de tempo e volume do fluxo de cadastro.</p>
+          </div>
+        </section>
+
+        <p class="case__limit"><strong>Limite.</strong> A medição cobre a etapa de cadastro, não a investigação que vem antes dela.</p>
+      </article>
+
+      <article class="case work-block" id="caso-notificacao" aria-labelledby="caso-notificacao-titulo" tabindex="-1">
+        <header class="case__head">
+          <h3 id="caso-notificacao-titulo">A notificação saiu completa?</h3>
+          <p class="case__context">Ferramenta de revisão de notificações. Cibersegurança e automação.</p>
+        </header>
+
+        <div class="case__story">
+          <p><strong>Problema.</strong> Para pedir a remoção de uma página abusiva, o analista notifica o provedor de hospedagem com fatos, captura e documentos. A plataforma gera e guarda o e-mail. Se a resposta da geração se perde, um novo clique pode criar uma segunda notificação, e um anexo que não subiu passa despercebido.</p>
+          <p><strong>Minha contribuição.</strong> Escrevi uma ferramenta de revisão. O analista filtra as páginas em andamento e revisa uma por vez: fatos, provedor, contato de abuso, país e o texto do modelo. Trechos de modelo ainda sem preencher bloqueiam o envio, e um texto que promete captura sem imagem anexada também.</p>
+          <p><strong>Decisão.</strong> Antes de pedir a geração, a ferramenta grava quais notificações já existem. Depois, procura exatamente uma nova e confere a cópia salva: precisa ser da página certa, ainda não enviada e ter destinatário, assunto, texto e todos os anexos esperados. Só então pede o envio, e só marca como feito quando a plataforma responde que enviou.</p>
+        </div>
+
+        <div class="gate" data-gate>
+          <div class="gate__controls" role="group" aria-labelledby="gate-rotulo" data-gate-ui hidden>
+            <span id="gate-rotulo" class="flow__label">Cenário</span>
+            <div class="segmented">
+              <button type="button" data-gate-scenario="ready" aria-pressed="true">Cópia confere</button>
+              <button type="button" data-gate-scenario="attachment" aria-pressed="false">Anexo faltando</button>
+              <button type="button" data-gate-scenario="lost" aria-pressed="false">Resposta perdida</button>
+            </div>
+          </div>
+
+          <div class="gate__body" data-gate-ui hidden>
+            <div class="gate__copy">
+              <p class="gate__heading">Cópia salva na plataforma <span>(fictícia)</span></p>
+              <dl data-gate-copy></dl>
+            </div>
+            <div class="gate__checks">
+              <p class="gate__heading">Conferência antes do envio</p>
+              <ul class="checklist" data-gate-checks></ul>
+              <p class="gate__verdict" data-gate-verdict aria-live="polite"></p>
+            </div>
+          </div>
+
+          <dl class="gate__static" data-gate-static>
+            <div><dt>Cópia confere</dt><dd>Uma notificação nova, da página certa, não enviada, com destinatário, assunto, texto e os dois anexos. O envio é liberado.</dd></div>
+            <div><dt>Anexo faltando</dt><dd>A cópia salva tem só a captura, sem o documento de autorização. O envio fica bloqueado e a revisão volta para o analista.</dd></div>
+            <div><dt>Resposta perdida</dt><dd>O pedido de geração não respondeu e três consultas, com esperas de 1 s e 2 s, não acharam notificação nova. A pendência continua até o analista conferir na plataforma.</dd></div>
+          </dl>
+        </div>
+
+        <p class="case__limit"><strong>Limite.</strong> A ferramenta confere o que a plataforma guardou, não a chegada na caixa do provedor.</p>
+      </article>
+
+      <article class="case work-block" id="caso-cidade-viva" aria-labelledby="caso-cidade-titulo" tabindex="-1">
+        <header class="case__head">
+          <h3 id="caso-cidade-titulo">Quem decide o que entra na simulação?</h3>
+          <p class="case__context">Cidade Viva, projeto pessoal. IA aplicada com guardrails e engenharia web.</p>
+        </header>
+
+        <div class="case__story">
+          <p><strong>Problema.</strong> No Cidade Viva, um modelo de linguagem decide o que cada personagem faz. Modelos às vezes devolvem texto em volta do JSON, cortam a resposta ou inventam uma ação. Nada disso pode virar estado do jogo.</p>
+          <p><strong>Minha contribuição.</strong> Desenhei o contrato entre o modelo e a simulação. O modelo recebe a lista de ações permitidas e devolve só um índice e o motivo. A chave da API fica no servidor, que limita as chamadas por hora. Qualquer falha cai num motor de regras, e o motivo da troca fica registrado.</p>
+          <p><strong>Decisão.</strong> O modelo nunca altera o estado sozinho. Uma situação nova escrita pela pessoa precisa ter ação conhecida, pessoas que existem sem repetição, valor entre R$ 0,01 e R$ 100.000 e local conhecido. Mesmo válida, ela só entra depois que a pessoa revisa.</p>
+          <p><strong>Efeito verificável.</strong> Com o backend fora do ar, depois de 25 s sem resposta ou acima de 100 chamadas por hora, a simulação continua pelo motor de regras. Testes de fallback e de replay cobrem esse caminho.</p>
+        </div>
+
+        <p class="case__links">
+          <a class="text-link" href="/oficina/cidade-viva/">Ler o estudo de caso do Cidade Viva <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="/dossie/#lab-guardrails">Provocar uma falha no contrato <span aria-hidden="true">→</span></a>
+        </p>
+
+        <p class="case__limit"><strong>Limite.</strong> O motor de regras garante uma decisão válida, não uma decisão tão rica quanto a do modelo.</p>
+      </article>
+    </section>
+
+    <section class="dossier-section" id="bancada-tecnica" aria-labelledby="bancada-titulo" tabindex="-1">
+      <div class="dossier-section__head">
+        <h2 id="bancada-titulo">Bancada técnica</h2>
+        <p>Quatro experimentos pequenos para inspecionar uma técnica e ver onde ela para de funcionar. Os dados foram criados para esta página, e nada aqui faz requisição de rede.</p>
+      </div>
+
+      <div class="labs">
+        <article class="lab work-block" id="lab-dominios" aria-labelledby="lab-dominios-titulo" tabindex="-1" data-lab="dominios">
+          <header class="lab__head">
+            <h3 id="lab-dominios-titulo">O que o navegador lê quando a grafia engana?</h3>
+            <p class="lab__kind">Experimento didático independente. Domínios fictícios sob <code>.invalid</code>, que nunca resolvem.</p>
+          </header>
+          <p>Compare cada amostra com a referência <code>lojaficticia.invalid</code>. O hostname vem do próprio parser de URL do navegador, sem consulta de DNS.</p>
+          <div class="lab__ui" data-lab-ui hidden>
+            <div class="sample-list" role="group" aria-label="Amostras de domínio" data-domain-samples></div>
+            <dl class="lab__out" data-domain-out aria-live="polite"></dl>
+            <button type="button" class="pill-btn lab__reset" data-lab-reset>Reiniciar</button>
+          </div>
+          <p class="lab__limit"><strong>Limite.</strong> Isto aponta o que merece revisão, não dá veredito. Grafia parecida não prova fraude, e grafia diferente não prova que o site é legítimo.</p>
+          <p class="lab__nojs" data-lab-nojs>Este experimento precisa de JavaScript. Sem ele, fica a explicação acima.</p>
+        </article>
+
+        <article class="lab work-block" id="lab-guardrails" aria-labelledby="lab-guardrails-titulo" tabindex="-1" data-lab="guardrails">
+          <header class="lab__head">
+            <h3 id="lab-guardrails-titulo">O que acontece quando o modelo sai do contrato?</h3>
+            <p class="lab__kind">Reconstrução didática do contrato do Cidade Viva. A resposta do modelo é simulada com textos fixos.</p>
+          </header>
+          <p>Escolha o contrato e a resposta simulada. A validação roda aqui, com as mesmas regras descritas no caso.</p>
+          <div class="lab__ui" data-lab-ui hidden>
+            <div class="lab__controls">
+              <div role="group" aria-labelledby="guard-contrato">
+                <span id="guard-contrato" class="flow__label">Contrato</span>
+                <div class="segmented" data-guard-contract>
+                  <button type="button" data-contract="choice" aria-pressed="true">Escolha de ação</button>
+                  <button type="button" data-contract="situation" aria-pressed="false">Situação proposta</button>
+                </div>
+              </div>
+              <div role="group" aria-labelledby="guard-resposta">
+                <span id="guard-resposta" class="flow__label">Resposta simulada do modelo</span>
+                <div class="segmented" data-guard-proposal>
+                  <button type="button" data-proposal="valid" aria-pressed="true">JSON válido</button>
+                  <button type="button" data-proposal="malformed" aria-pressed="false">JSON malformado</button>
+                  <button type="button" data-proposal="outside" aria-pressed="false">Fora da lista</button>
+                </div>
+              </div>
+            </div>
+            <div class="guard">
+              <div class="guard__context" data-guard-context></div>
+              <div class="guard__raw">
+                <p class="gate__heading">Texto devolvido (simulado)</p>
+                <pre data-guard-raw></pre>
+              </div>
+              <dl class="lab__out" data-guard-out aria-live="polite"></dl>
+            </div>
+            <button type="button" class="pill-btn lab__reset" data-lab-reset>Reiniciar</button>
+          </div>
+          <p class="lab__limit"><strong>Limite.</strong> Validar o formato impede uma ação inventada, mas não garante que a escolha faz sentido na história. Isso continua com o motor de regras e com a pessoa.</p>
+          <p class="lab__nojs" data-lab-nojs>Este experimento precisa de JavaScript. Sem ele, fica a explicação acima.</p>
+        </article>
+
+        <article class="lab work-block" id="lab-dhash" aria-labelledby="lab-dhash-titulo" tabindex="-1" data-lab="dhash">
+          <header class="lab__head">
+            <h3 id="lab-dhash-titulo">Duas imagens são cópia uma da outra?</h3>
+            <p class="lab__kind">Experimento didático independente com padrões geométricos desenhados no navegador. O <a href="/oficina/reconhecimento-visual/">protótipo de reconhecimento visual</a> usa outra combinação, com pHash por DCT e embeddings visuais.</p>
+          </header>
+          <p>O dHash reduz a imagem a 9 × 8 tons de cinza e compara cada ponto com o vizinho da direita. Resultam 64 bits. A distância de Hamming conta quantos bits mudam entre as duas imagens.</p>
+          <div class="lab__ui" data-lab-ui hidden>
+            <div class="segmented" role="group" aria-label="Imagem comparada" data-hash-scenarios>
+              <button type="button" data-hash="copy" aria-pressed="true">Cópia idêntica</button>
+              <button type="button" data-hash="darker" aria-pressed="false">Mais escura</button>
+              <button type="button" data-hash="crop" aria-pressed="false">Recortada</button>
+              <button type="button" data-hash="other" aria-pressed="false">Outro padrão</button>
+            </div>
+            <div class="hash">
+              <figure class="hash__pair">
+                <canvas width="144" height="128" data-hash-a role="img" aria-label="Imagem A: padrão geométrico de referência"></canvas>
+                <figcaption>A · referência</figcaption>
+              </figure>
+              <figure class="hash__pair">
+                <canvas width="144" height="128" data-hash-b role="img" aria-label="Imagem B"></canvas>
+                <figcaption data-hash-b-caption>B</figcaption>
+              </figure>
+              <figure class="hash__matrix">
+                <div class="bitgrid" data-hash-bits role="img" aria-label="Matriz de bits"></div>
+                <figcaption>Bits de B. Contorno e × marcam o que difere de A.</figcaption>
+              </figure>
+            </div>
+            <dl class="lab__out" data-hash-out aria-live="polite"></dl>
+            <button type="button" class="pill-btn lab__reset" data-lab-reset>Reiniciar</button>
+          </div>
+          <p class="lab__limit"><strong>Limite.</strong> Recortes, giros e espelhamentos mudam o hash, enquanto mudar só o brilho costuma preservá-lo. Hash igual não diz quem fez a imagem, e a técnica não serve para identificar pessoas.</p>
+          <p class="lab__nojs" data-lab-nojs>Este experimento precisa de JavaScript. Sem ele, fica a explicação acima.</p>
+        </article>
+
+        <article class="lab work-block" id="lab-http" aria-labelledby="lab-http-titulo" tabindex="-1" data-lab="http">
+          <header class="lab__head">
+            <h3 id="lab-http-titulo">Quando vale repetir uma requisição?</h3>
+            <p class="lab__kind">Experimento didático independente. O servidor é simulado no próprio navegador.</p>
+          </header>
+          <p>Uma consulta de leitura pode ser repetida sem efeito colateral. A política: até 4 tentativas, esperas de 0,5 s, 1 s e 2 s, e parada imediata em erro definitivo.</p>
+          <div class="lab__ui" data-lab-ui hidden>
+            <div class="segmented" role="group" aria-label="Cenário do servidor" data-http-scenarios>
+              <button type="button" data-http="ok" aria-pressed="false">Sucesso</button>
+              <button type="button" data-http="transient" aria-pressed="false">Falha transitória</button>
+              <button type="button" data-http="persistent" aria-pressed="false">Falha persistente</button>
+            </div>
+            <ol class="attempts" data-http-log aria-label="Tentativas"></ol>
+            <p class="lab__status" data-http-status aria-live="polite">Escolha um cenário para disparar a consulta.</p>
+            <button type="button" class="pill-btn lab__reset" data-lab-reset>Reiniciar</button>
+          </div>
+          <p class="lab__limit"><strong>Limite.</strong> Esta política vale para leitura. No <a href="/dossie/#caso-cadastro">envio do cadastro</a>, repetir sem resposta pode duplicar o registro, por isso lá a regra é parar e conferir.</p>
+          <p class="lab__nojs" data-lab-nojs>Este experimento precisa de JavaScript. Sem ele, fica a explicação acima.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-panel glass glass--blur">
+      <div class="footer-panel__row">
+        <a class="footer-name" href="/">Henrique Coelho<span>RIQ</span></a>
+        <nav class="footer-panel__contact" aria-label="Links do rodapé">
+          <a href="https://github.com/riq74/riq-site" target="_blank" rel="noopener">Código deste portfólio</a>
+          <a href="https://github.com/riq74" target="_blank" rel="noopener">GitHub</a>
+          <a href="/curriculo/">Currículo</a>
+          <a href="mailto:dev@riq.ia.br">E-mail</a>
+          <a href="https://linkedin.com/in/henrique-coelho01/" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

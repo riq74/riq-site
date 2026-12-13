@@ -1,0 +1,230 @@
+/* Páginas de leitura. As folhas de impressão originais continuam separadas. */
+@media screen {
+  html body.site-inner {
+    --shell: 1120px;
+    --gutter: 6vw;
+    --accent: var(--blue);
+    --accent-text: var(--blue);
+    --fail: #ac2809;
+    --unknown: #613d26;
+    --panel-well: #edeadf;
+  }
+  .site-inner .page-main {
+    padding-block: clamp(2rem, 5vw, 5rem);
+  }
+  .site-inner
+    :is(.glass, .essay, .work-block, .case-index, .lead-case, .lab, .case, .brief, .footer-panel) {
+    background: none !important;
+    box-shadow: none;
+    border: 0;
+    border-radius: 0;
+    padding-inline: 0;
+    backdrop-filter: none;
+  }
+  .site-inner :is(.glass, .essay, .work-block, .case-index)::before,
+  .site-inner :is(.glass, .essay, .work-block, .case-index)::after {
+    display: none;
+  }
+  .site-inner .page-intro {
+    position: relative;
+    gap: 1.35rem;
+    padding-block: 0;
+    margin-bottom: 2rem;
+    padding-right: 25%;
+  }
+  html[data-theme] .site-inner .page-intro::after {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 0 1% 0 auto;
+    width: 21%;
+    height: 100%;
+    opacity: 1;
+    background: center/contain no-repeat var(--piece);
+    transform: rotate(9deg);
+    mask: none;
+    z-index: 0;
+  }
+  [data-page='trabalho'] {
+    --piece: url(../assets/mesa/trabalho.webp);
+  }
+  .site-inner.dossier .page-intro {
+    padding-right: 0;
+  }
+  html[data-theme] .site-inner:not([data-page='trabalho']) .page-intro::after {
+    display: none;
+  }
+  .site-inner .page-intro h1 {
+    font: 700 clamp(3.5rem, 7vw, 6.8rem) / 0.95 var(--font-display);
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+  .site-inner .page-intro .lede {
+    font-size: clamp(1rem, 1.48vw, 1.22rem);
+    max-width: 42em;
+    line-height: 1.55;
+  }
+  .site-inner .kicker {
+    font: 600 1.7rem/1 var(--pen);
+    text-transform: none;
+    letter-spacing: -0.02em;
+    color: var(--blue);
+  }
+  .site-inner .kicker::before {
+    display: none;
+  }
+  .site-inner :is(.work-block, .essay, .lead-case, .case, .brief, .lab, .footer-panel, .case-index) {
+    border-top: 1px solid var(--line-strong);
+    padding-top: 1.6rem;
+  }
+  .site-inner :is(.essay, .case-index) {
+    margin: 0;
+    width: 100%;
+    max-width: none;
+  }
+  .site-inner .section {
+    padding-block: 1.1rem !important;
+  }
+  .site-inner .case-index,
+  .site-inner .resume-actions,
+  .site-inner .dossier-entries {
+    gap: 0.45rem 1.5rem;
+  }
+  html[data-theme] .site-inner :is(.pill-btn, .case-index a, .footer-panel__contact a) {
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    min-height: 44px;
+    color: var(--ink);
+    font: 600 0.98rem/1.4 var(--font-body);
+    letter-spacing: -0.025em;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    white-space: normal;
+  }
+  html[data-theme] .site-inner :is(.pill-btn, .case-index a, .footer-panel__contact a):hover {
+    color: var(--blue);
+    transform: none;
+  }
+  .site-inner .footer-name span {
+    border: 0;
+    background: none;
+  }
+  .site-inner .tools-section h2 {
+    font-size: clamp(2.7rem, 5vw, 5rem);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+  }
+  .site-inner :is(.work-block, .brief, .lab, .lead-case, .case) h2,
+  .site-inner .work-block h3 {
+    font-family: var(--font-body);
+    letter-spacing: -0.04em;
+    line-height: 1.17;
+  }
+  .site-inner .cases-grid {
+    gap: 2rem;
+  }
+  .site-inner .segmented {
+    border: 0;
+    background: none;
+    gap: 1rem;
+    padding: 0;
+  }
+  .site-inner .segmented button {
+    border: none;
+    background: none;
+    color: var(--ink);
+    padding: 0;
+  }
+  .site-inner .segmented [aria-pressed='true'] {
+    text-decoration: underline 2px;
+    color: var(--blue);
+    text-underline-offset: 5px;
+  }
+  @media (max-width: 700px) {
+    .site-inner .page-intro {
+      padding-right: 0;
+    }
+    html[data-theme] .site-inner .page-intro::after {
+      position: static;
+      width: 120px;
+      height: 90px;
+      order: -1;
+    }
+    .site-inner .page-intro h1 {
+      font-size: clamp(3rem, 11vw, 4.5rem);
+    }
+  }
+}
+
+/* Original photograph, framed differently on each page. */
+@media screen {
+  .site-inner .page-intro:has(.portrait) {
+    min-height: clamp(184px, 19vw, 248px);
+    overflow: visible;
+  }
+  .portrait {
+    position: absolute;
+    width: 21%;
+    right: 1.5%;
+    top: 50%;
+    transform: translateY(-50%) rotate(5deg);
+    background: #fffdf7;
+    padding: 7px 7px 17px;
+    box-shadow:
+      0 2px 3px #34241122,
+      1px 6px 12px #3424111f;
+  }
+  .portrait::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 27%;
+    width: 46%;
+    height: 21px;
+    transform: rotate(-8deg);
+    background: #ead5a4c4;
+    clip-path: polygon(0 4%, 100% 0, 98% 21%, 100% 45%, 98% 72%, 100% 96%, 0 100%, 2% 78%, 0 57%, 2% 31%);
+  }
+  .portrait-window {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+  }
+  .portrait-window img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .resume-page .portrait {
+    width: 20%;
+    right: 2%;
+    padding: 6px;
+    transform: translateY(-50%) rotate(-2deg);
+  }
+  .resume-page .portrait::after {
+    display: none;
+  }
+  .resume-page .portrait-window {
+    aspect-ratio: 4/5;
+  }
+
+  @media (max-width: 700px) {
+    .site-inner .page-intro:has(.portrait) {
+      min-height: 0;
+    }
+    .portrait,
+    .resume-page .portrait {
+      position: relative;
+      inset: auto;
+      width: clamp(124px, 33vw, 162px);
+      transform: rotate(4deg);
+      margin: 0 0 0.25rem 0.4rem;
+    }
+    .resume-page .portrait {
+      transform: rotate(-2deg);
+    }
+  }
+}
+@media print {
+  .portrait {
+    display: none;
+  }
+}

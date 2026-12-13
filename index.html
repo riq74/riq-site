@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -55,75 +55,40 @@
     ]
   }
   </script>
-  <meta name="theme-color" content="#060a10">
+  <meta name="theme-color" content="#f5f2e8">
   <link rel="icon" type="image/png" href="Logo-RIQ-S-Fundo.png">
+  <link rel="modulepreload" href="js/vendor/three/three.core.min.js">
+  <link rel="modulepreload" href="js/vendor/three/three.module.min.js">
+  <link rel="modulepreload" href="js/ilha.js?v=placas-1">
   <script src="js/home.js"></script>
-  <link rel="stylesheet" href="css/redesign.css">
-  <link rel="stylesheet" href="css/home-interactive.css">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="css/home-interactive.css?v=portfolio-1">
+  <link rel="stylesheet" href="css/mesa.css?v=monitor3">
+  <link rel="stylesheet" href="css/navegacao.css?v=placas-1">
+  <script src="js/navegacao.js" defer></script>
 </head>
 <body class="home">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <div class="field" aria-hidden="true">
-    <div class="field__clip">
-      <canvas class="field__canvas" hidden></canvas>
-      <div class="field__stars"></div>
-      <div class="field__stars field__stars--dense"></div>
-      <div class="field__stars field__stars--bright"></div>
-      <div class="field__glow field__glow--top"></div>
-      <div class="field__glow field__glow--side"></div>
-      <div class="field__mesh"></div>
-      <svg class="field__arc" viewBox="0 0 1440 520" preserveAspectRatio="none" focusable="false">
-        <path d="M-80 0C380 190 1060 190 1520 0" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="1.2" stroke-dasharray="14 9"></path>
-        <path d="M-80 46C400 246 1080 246 1560 46" fill="none" stroke="rgba(216,240,87,0.16)" stroke-width="1" stroke-dasharray="3 11"></path>
-        <path d="M-80 96C420 306 1100 306 1580 96" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1"></path>
-      </svg>
-      <div class="field__glow field__glow--base"></div>
-    </div>
-  </div>
-
-  <header class="dock">
-    <div class="dock__inner glass glass--blur">
-      <a class="brand" href="/">
-        <span class="brand__mark"><img src="Logo-RIQ-S-Fundo.png" alt="" width="28" height="28"></span>
-        <span>riq<span class="brand__domain">.ia.br</span></span>
-        <span class="brand__dot" aria-hidden="true"></span>
-      </a>
-      <nav class="dock__nav" aria-label="Navegação principal">
-        <a class="dock__link is-active" href="#oficina">Projetos</a>
-        <a class="dock__link" href="/trabalho/">Trabalho</a>
-        <a class="dock__link" href="#ferramentas">Ferramentas</a>
-        <a class="dock__link" href="/sobre/">Sobre</a>
-        <a class="dock__link" href="/curriculo/">Currículo</a>
+  <header class="mast">
+    <div class="mast-line">
+      <a class="signature" href="/"><img class="riq-mark" src="/Logo-RIQ-S-Fundo.png" width="44" height="44" alt=""><span>riq</span><strong>Henrique Coelho <small>Cibersegurança e IA</small></strong></a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#oficina">Projetos<sup>18</sup></a>
+        <a href="/sobre/">Sobre</a>
+        <a class="nav-resume" href="/curriculo/">Currículo</a>
+        <a href="#contato">Contato</a>
       </nav>
-      <button class="dock-search" type="button" aria-haspopup="dialog" aria-controls="busca" data-open-search hidden>
-        <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.7" cy="8.7" r="4.7"/><path d="m12.2 12.2 3.8 3.8"/></svg>
-        <span>Buscar</span>
-      </button>
+      <button class="search-btn" type="button" aria-label="Buscar no site" title="Buscar (Ctrl + K)" aria-haspopup="dialog" aria-controls="busca" data-open-search hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg></button>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg></button>
     </div>
+    <nav class="site-menu" id="mobile-nav" aria-label="Mais páginas">
+      <a href="#oficina">Projetos</a><a href="#bancada">Bancada de teste</a>
+      <a href="/trabalho/">Trabalho</a><a href="/dossie/">Dossiê</a>
+      <a href="#ferramentas">Ferramentas que uso</a><a href="/sobre/">Sobre</a>
+      <a href="/curriculo/">Currículo</a><a href="#contato">Contato</a>
+      <a href="/oi/">Ferramentas para celular</a><a href="/oficina/route-films/">Route Films</a>
+    </nav>
   </header>
-
-  <nav class="mobile-dock glass" aria-label="Navegação principal">
-    <a href="#oficina" class="is-active">
-      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="15" height="11" rx="1.7"/><path d="m5.5 8 2.5 2-2.5 2m4.3 0h3.7"/></svg>
-      <span>Projetos</span>
-    </a>
-    <a href="/trabalho/">
-      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="6.5" width="15" height="10.5" rx="1.5"/><path d="M7 6.5V4h6v2.5M2.5 10.5h15m-9 0v1.6h3v-1.6"/></svg>
-      <span>Trabalho</span>
-    </a>
-    <a href="#ferramentas">
-      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12.4 10.2 4.6 4.6a1.6 1.6 0 0 1-2.3 2.3l-4.6-4.6A5.2 5.2 0 0 1 3.6 6l3.1 3.1 2.4-2.4L6 3.6a5.2 5.2 0 0 1 6.4 6.6Z"/></svg>
-      <span>Ferramentas</span>
-    </a>
-    <a href="/sobre/">
-      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="6.3" r="3"/><path d="M4 16v-1a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v1Z"/></svg>
-      <span>Sobre</span>
-    </a>
-    <a href="/curriculo/">
-      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 2.5h6l4 4v11H5zM11 2.5v4h4M7.5 10h5m-5 3h5"/></svg>
-      <span>Currículo</span>
-    </a>
-  </nav>
 
   <dialog class="home-search" id="busca" aria-labelledby="busca-titulo">
     <div class="home-search__heading">
@@ -142,551 +107,659 @@
   </dialog>
 
   <main id="conteudo" class="page-main" tabindex="-1">
-    <section id="inicio" class="hero" aria-labelledby="titulo-inicio">
-      <div class="hero__grid">
-        <div class="hero__copy">
-          <p class="eyebrow">Portfólio &amp; oficina digital</p>
-          <h1 id="titulo-inicio" class="hero__title">Henrique<br> Coelho<span class="hero-period">.</span></h1>
-          <p class="hero__lede">Trabalho com cibersegurança e uso inteligência artificial para desenvolver e testar automações. Na oficina, construo ferramentas, jogos e experimentos para a web.</p>
-          <div class="hero__actions">
-            <a class="pill-btn pill-btn--lime pill-btn--lg" href="#oficina">Explorar projetos</a>
-            <a class="pill-btn" href="/trabalho/">Ver casos de trabalho</a>
+    <section class="archipelago" aria-label="Passeio 3D" id="inicio" hidden>
+      <canvas tabindex="0" role="group" aria-label="Gire a paisagem arrastando ou com as setas. Use 1, 2 e 3 para mudar de ilha e Enter para visitar."></canvas>
+      <div class="destinations" role="group" aria-label="Viajar pelo arquipélago">
+        <button type="button" data-stop="1"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8M12 17v4M8 9v1m8-1v1m-6 2q2 2 4 0"/></svg>Oficina</button>
+        <button type="button" data-stop="0"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19q9-6 20 0M10 16q3-5 1-10M4 9q2-5 7-3Q8 2 5 3m6 3q2-5 6-3m-6 3q6-2 9 3m-9-3q5 1 5 6"/></svg>Ilha do Riq</button>
+        <button type="button" data-stop="2"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21h14M8 21l2-11h4l2 11M8 10h8M9 10V6h6v4M8 6l4-4 4 4M2 6l4 1m12 0 4-1M9 15l6-2"/></svg>Farol</button>
+      </div>
+      <div class="landmarks" role="group" aria-label="Atalhos da ilha"></div>
+      <div class="view-options">
+        <button class="plus" aria-label="Aproximar" title="Aproximar"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button class="minus" aria-label="Afastar" title="Afastar"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button class="recenter" aria-label="Restaurar vista" title="Restaurar vista"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+        <button class="time-toggle" aria-label="Anoitecer" title="Anoitecer"><svg viewBox="0 0 24 24" fill="none" width="21" height="21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 14a9 9 0 0 1-10.8-11A9.2 9.2 0 1 0 20.7 14Z"/><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+        <button class="waves" aria-label="Pausar paisagem"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18l14-9Z"/></svg></button>
+      </div>
+      <span class="hover-note" aria-hidden="true" hidden></span>
+      <div class="guide">
+        <button data-rotate="-1" title="Girar para a esquerda" aria-label="Girar para a esquerda"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4 2 9l6 2M3 9C9 0 22 6 22 13q0 6-8 7"/></svg></button>
+        <span>Arraste para girar</span>
+        <button data-rotate="1" title="Girar para a direita" aria-label="Girar para a direita"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 4 4 5-6 2M21 9C15 0 2 6 2 13q0 6 8 7"/></svg></button>
+      </div>
+      <span class="current sr-only" role="status"></span>
+      <a class="visit" href="#mesa"><span>Conhecer a mesa</span> <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+    </section>
+    <section class="desk" id="mesa" aria-labelledby="titulo-inicio">
+      <h1 class="sr-only" id="titulo-inicio">Henrique Coelho — Cibersegurança e IA</h1>
+      <div class="tabletop">
+        <div class="leaf front">
+          <div class="print">
+            <span class="caption" aria-hidden="true">clique nas letras! <svg aria-hidden="true" viewBox="0 0 100 63" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6Q4 49 67 39Q103 33 74 19Q47 11 52 31Q56 53 91 54M79 46L92 54 79 58"/></svg></span>
+            <div class="press" role="group" aria-label="Remonte meu nome com letras de fachadas brasileiras">
+              <span class="word"><button type="button" class="glyph" disabled data-letter="H" style="--width:65" aria-label="Trocar letra H"><svg viewBox="0 0 65 120" aria-hidden="true" preserveAspectRatio="none"><path fill-rule="evenodd" d="M1 1L28 0 27 44 38 44 39 1 65 0 64 120 37 119 38 71 27 70 28 120 0 120Z"/></svg></button>
+            <button type="button" class="glyph" disabled data-letter="E" style="--width:55" aria-label="Trocar letra E"><svg viewBox="0 0 55 120" aria-hidden="true" preserveAspectRatio="none"><path fill-rule="evenodd" d="M0 0L55 1 54 25 27 25 27 46 51 46 50 69 26 69 26 95 55 95 55 120 1 119Z"/></svg></button>
+            <button type="button" class="glyph" disabled data-letter="N" style="--width:67" aria-label="Trocar letra N"><svg viewBox="0 0 67 120" aria-hidden="true" preserveAspectRatio="none"><path fill-rule="evenodd" d="M1 1H27L44 58 42 1 66 0 67 119 42 120 23 61 26 119 0 120Z"/></svg></button>
+            <button type="button" class="glyph" disabled data-letter="R" style="--width:66" aria-label="Trocar letra R"><svg viewBox="0 0 66 120" aria-hidden="true" preserveAspectRatio="none"><path fill-rule="evenodd" d="M1 0H34Q65 0 65 28L65 38Q65 57 50 60Q63 64 63 80L65 120H38L37 80Q37 69 27 70L27 120 0 119ZM27 22V49Q39 50 38 39L38 31Q38 20 27 22Z"/></svg></button>
+            <button type="button" class="glyph" disabled data-letter="I" style="--width:28" aria-label="Trocar letra I"><svg viewBox="0 0 28 120" aria-hidden="true" preserveAspectRatio="none"><path fill-rule="evenodd" d="M0 1L27 0 28 119 0 120Z"/></svg></button>
+            <button type="button" class="glyph" disabled data-letter="Q" style="--width:71" aria-label="Trocar letra Q"><svg viewBox="0 0 71 120" aria-hidden="true" preserveAspectRatio="none"><path fill-rule="evenodd" d="M1 34Q0 0 34 0Q67 0 66 34V86Q66 97 63 104L71 113 57 126 49 118Q43 121 33 121Q0 121 1 87ZM28 31L28 88Q28 100 35 98L31 92 40 84V31Q40 22 34 22Q28 22 28 31Z"/></svg></button>
+            <button type="button" class="glyph" disabled data-letter="U" style="--width:66" aria-label="Trocar letra U"><svg viewBox="0 0 66 120" aria-hidden="true" preserveAspectRatio="none"><path fill-rule="evenodd" d="M1 0L28 1 27 89Q27 98 33 98Q39 98 39 89L39 0 65 1 66 89Q66 121 33 121Q0 121 0 89Z"/></svg></button>
+            <button type="button" class="glyph" disabled data-letter="E" style="--width:55" aria-label="Trocar letra E"><svg viewBox="0 0 55 120" aria-hidden="true" preserveAspectRatio="none"><path fill-rule="evenodd" d="M0 0L55 1 54 25 27 25 27 46 51 46 50 69 26 69 26 95 55 95 55 120 1 119Z"/></svg></button></span>
+              <span class="word"><button type="button" class="glyph" disabled data-letter="C" style="--width:66" aria-label="Trocar letra C"><svg viewBox="0 0 66 120" aria-hidden="true" preserveAspectRatio="none"><path fill-rule="evenodd" d="M65 70V87Q67 121 32 121Q0 121 0 87V35Q0 0 33 0Q66 0 65 35V51H39V31Q39 22 33 22Q27 22 27 31V89Q27 99 33 99Q39 99 39 89V70Z"/></svg></button>
+            <button type="button" class="glyph" disabled data-letter="O" style="--width:67" aria-label="Trocar letra O"><svg viewBox="0 0 67 120" aria-hidden="true" preserveAspectRatio="none"><path fill-rule="evenodd" d="M0 35Q0 0 34 0Q67 0 67 35V87Q67 121 34 121Q0 121 0 87ZM27 32V89Q27 99 34 99Q40 99 40 89L40 32Q40 22 34 22Q27 22 27 32Z"/></svg></button>
+            <button type="button" class="glyph" disabled data-letter="E" style="--width:55" aria-label="Trocar letra E"><svg viewBox="0 0 55 120" aria-hidden="true" preserveAspectRatio="none"><path fill-rule="evenodd" d="M0 0L55 1 54 25 27 25 27 46 51 46 50 69 26 69 26 95 55 95 55 120 1 119Z"/></svg></button>
+            <button type="button" class="glyph" disabled data-letter="L" style="--width:53" aria-label="Trocar letra L"><svg viewBox="0 0 53 120" aria-hidden="true" preserveAspectRatio="none"><path fill-rule="evenodd" d="M0 1L27 0 27 94 53 94 53 120 0 120Z"/></svg></button>
+            <button type="button" class="glyph" disabled data-letter="H" style="--width:65" aria-label="Trocar letra H"><svg viewBox="0 0 65 120" aria-hidden="true" preserveAspectRatio="none"><path fill-rule="evenodd" d="M1 1L28 0 27 44 38 44 39 1 65 0 64 120 37 119 38 71 27 70 28 120 0 120Z"/></svg></button>
+            <button type="button" class="glyph" disabled data-letter="O" style="--width:67" aria-label="Trocar letra O"><svg viewBox="0 0 67 120" aria-hidden="true" preserveAspectRatio="none"><path fill-rule="evenodd" d="M0 35Q0 0 34 0Q67 0 67 35V87Q67 121 34 121Q0 121 0 87ZM27 32V89Q27 99 34 99Q40 99 40 89L40 32Q40 22 34 22Q27 22 27 32Z"/></svg></button></span>
+            </div>
+            <a class="seal" href="/sobre/" aria-label="Sobre o Riq"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="99.0,50.0 88.1,58.1 94.8,69.9 81.6,72.9 82.8,86.4 69.5,83.8 65.1,96.6 54.1,88.8 44.9,98.7 37.9,87.1 25.5,92.4 23.9,79.0 10.4,78.8 14.4,65.9 2.1,60.2 11.0,50.0 2.1,39.8 14.4,34.1 10.4,21.2 23.9,21.0 25.5,7.6 37.9,12.9 44.9,1.3 54.1,11.2 65.1,3.4 69.5,16.2 82.8,13.6 81.6,27.1 94.8,30.1 88.1,41.9"/></svg><span>Riq!</span></a>
+            <p class="bio">Trabalho com cibersegurança e IA.<br>Por aqui, crio ferramentas, jogos<br>e experimentos para a web.</p>
+            <a class="more-type" href="#demo-tipografia" hidden>Escrever com esses recortes <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <a class="scrap monitor" href="/ascii/" draggable="false">
+            <img src="assets/mesa/ascii.webp" draggable="false" alt="" >
+            <svg aria-hidden="true" viewBox="-3 0 52 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 35L1 13M21 29L20 3M30 30L43 8"/></svg><span class="note">Conversor ASCII</span>
+          </a>          <a class="scrap file" href="/trabalho/" draggable="false">
+            <img src="assets/mesa/trabalho.webp" draggable="false" alt="" >
+            <svg aria-hidden="true" viewBox="0 0 180 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14Q80 2 176 8Q43 9 9 18M19 24Q80 12 140 16"/></svg><span class="note">Trabalho</span>
+          </a>          <a class="scrap photo" href="#demo-rota" draggable="false">
+            <img src="assets/mesa/caminho.webp" draggable="false" alt="" >
+            <svg aria-hidden="true" viewBox="0 0 185 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 76C38 78 50 40 86 50S162 78 168 36M6 69l15 15M18 68 8 85M160 29l16 15M175 28l-13 18"/></svg><span class="note">Desenhe seu Caminho</span>
+          </a>          <a class="scrap writer" href="#demo-escrita" draggable="false">
+            <img src="assets/mesa/escrita.webp" draggable="false" alt="" >
+            <svg aria-hidden="true" viewBox="0 0 225 63" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 35C34 20 98 5 161 12Q44 28 11 47Q93 29 154 30Q68 46 43 57Q152 28 218 39"/></svg><span class="note">Escrita à mão</span>
+          </a>
+        </div>
+        <div class="leaf back" hidden>
+          <div class="about-riq">
+            <span class="note">Do outro lado da mesa</span>
+            <h2>O que eu faço</h2>
+            <p>Sou o Henrique, o Riq. Trabalho com investigação digital e proteção de marcas. Quando a mesma conferência se repete todo dia, tento transformar parte dela em código.</p>
+            <div class="links"><a href="/trabalho/">Casos de trabalho</a><a href="/curriculo/">Currículo</a></div>
+          </div>
+          <a class="scrap keys" href="/oficina/era-digital/" draggable="false">
+            <img src="assets/mesa/chaves.webp" draggable="false" alt="" loading="lazy">
+            <span class="note">Segurança digital</span>
+          </a>          <a class="scrap camera" href="#demo-tipografia" draggable="false">
+            <img src="assets/mesa/camera.webp" draggable="false" alt="" loading="lazy">
+            <span class="note">Tipografia de Rua</span>
+          </a>          <a class="scrap eye" href="/dossie/" draggable="false">
+            <img src="assets/mesa/olho.webp" draggable="false" alt="" loading="lazy">
+            <span class="note">Dossiê técnico</span>
+          </a>          <a class="scrap phone" href="#contato" draggable="false">
+            <img src="assets/mesa/telefone.webp" draggable="false" alt="" loading="lazy">
+            <span class="note">Contato</span>
+          </a>
+        </div>
+        <canvas class="ink-layer" hidden aria-hidden="true"></canvas>
+      </div>
+      <div class="desk-bar">
+        <div class="draw-tools" hidden>
+          <button class="draw" type="button" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-7 2ZM14 5l5 5M4 15l5 5"/></svg><span>Rabiscar</span></button>
+          <button type="button" class="undo" aria-label="Desfazer traço" title="Desfazer traço" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="M3 9h12a6 6 0 0 1 0 12H8M9 3 3 9l6 6"/></svg></button>
+        </div>
+        <a class="to-index" href="#oficina">Ver todos os projetos <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+        <div class="turn-tools" hidden>
+          <button class="restore" type="button" title="Restaurar a mesa" aria-label="Restaurar a mesa" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+          <button class="turn" type="button"><span>Virar a folha</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="M3 3h18v10l-8 8H3ZM13 21v-8h8"/></svg></button>
+        </div>
+      </div>
+      <p class="sr-only" role="status" id="desk-status"></p>
+    </section>
+    <div class="wrap collection">
+      <section class="workbench" id="bancada" aria-labelledby="bancada-titulo">
+        <header class="workbench__header">
+          <h2 class="workbench__heading" id="bancada-titulo">Bancada de teste</h2>
+          <p class="workbench__note">Experimente quatro projetos aqui mesmo.</p>
+        </header>
+
+        <div class="workbench__tabs" aria-label="Demonstrações" hidden>
+          <button type="button" id="aba-rota" aria-controls="demo-rota">Rota GPX</button>
+          <button type="button" id="aba-tipografia" aria-controls="demo-tipografia">Tipografia de Rua</button>
+          <button type="button" id="aba-pix" aria-controls="demo-pix">QR Pix</button>
+          <button type="button" id="aba-escrita" aria-controls="demo-escrita">Escrita à mão</button>
+        </div>
+
+        <div class="workbench__demo" id="demo-rota" aria-labelledby="aba-rota">
+          <div class="workbench__screen workbench__screen--route">
+            <span class="workbench__screen-label">Lisboa → Porto</span>
+            <div class="demo-route__frame">
+              <div class="demo-route__scene">
+                <img class="demo-route__map" src="assets/projetos/bancada-lisboa-porto.webp" width="1200" height="460" alt="Imagem de satélite do litoral e do interior de Portugal entre Lisboa e Porto" loading="lazy">
+                <svg class="demo-route" viewBox="0 0 600 230" aria-hidden="true" focusable="false">
+                  <defs>
+                    <path id="demo-route-track" pathLength="100" d="M 67.5 173.2 L 69.1 172.2 L 69.1 171.4 L 71.7 169.8 L 73.0 168.1 L 75.2 171.0 L 76.1 171.4 L 79.1 170.6 L 84.7 171.0 L 91.0 169.7 L 96.0 169.7 L 98.0 170.6 L 105.4 171.7 L 110.8 173.9 L 116.0 174.6 L 117.7 174.2 L 119.2 174.6 L 125.3 174.4 L 130.3 172.7 L 133.3 172.2 L 137.8 172.9 L 140.2 172.4 L 142.0 172.6 L 144.8 171.9 L 146.5 170.4 L 148.4 169.7 L 152.3 172.0 L 158.8 173.6 L 166.7 177.5 L 170.1 178.4 L 175.4 182.0 L 177.9 182.6 L 181.1 182.6 L 183.8 184.4 L 189.1 185.0 L 193.6 188.1 L 196.7 187.9 L 204.9 189.2 L 207.9 188.7 L 212.7 189.9 L 215.0 188.7 L 217.2 186.2 L 224.8 184.7 L 227.8 182.6 L 231.7 181.2 L 234.4 175.9 L 235.2 172.1 L 235.7 171.3 L 238.1 170.8 L 240.2 172.0 L 242.7 170.7 L 245.6 171.1 L 247.8 169.8 L 251.8 164.6 L 254.0 160.0 L 255.2 158.7 L 259.7 157.1 L 262.6 157.2 L 264.7 156.7 L 267.4 153.2 L 268.1 151.2 L 270.9 148.4 L 271.9 145.2 L 271.9 143.3 L 273.8 141.7 L 280.9 140.5 L 284.5 141.1 L 286.3 140.3 L 288.1 140.2 L 289.8 138.8 L 292.5 138.3 L 295.0 138.6 L 298.5 138.2 L 301.2 138.7 L 303.3 137.7 L 308.5 136.9 L 310.6 136.0 L 312.9 136.4 L 314.6 136.1 L 317.3 136.7 L 320.9 139.4 L 323.8 140.2 L 334.3 141.1 L 337.9 141.9 L 341.5 143.7 L 343.7 143.9 L 348.1 142.7 L 351.7 142.4 L 354.1 143.1 L 355.5 144.6 L 356.6 144.9 L 359.5 144.2 L 364.7 141.5 L 368.4 141.0 L 379.3 135.8 L 384.6 135.0 L 386.4 132.9 L 394.2 127.6 L 400.2 125.1 L 403.1 124.5 L 406.4 122.4 L 409.1 119.9 L 411.4 116.0 L 417.6 112.2 L 421.3 108.8 L 422.8 105.2 L 425.9 101.8 L 435.4 97.6 L 444.9 98.8 L 450.6 98.1 L 452.1 96.6 L 454.0 95.8 L 455.8 94.3 L 462.5 91.1 L 467.5 85.4 L 469.5 84.5 L 471.8 82.5 L 475.2 81.0 L 480.8 76.9 L 482.9 76.3 L 486.8 73.5 L 488.0 71.8 L 494.0 69.0 L 497.2 66.4 L 501.4 65.6 L 504.9 61.0 L 510.4 59.2 L 512.9 59.5 L 516.3 58.1 L 519.1 55.0 L 521.0 54.7 L 523.6 51.5 L 525.2 47.9 L 524.9 44.7 L 525.3 43.2 L 528.1 41.9 L 530.3 40.0 L 531.6 41.8 L 532.5 41.1"/>
+                  </defs>
+
+                  <use href="#demo-route-track" class="demo-route__track"/>
+                  <use href="#demo-route-track" class="demo-route__progress" hidden/>
+                  <circle class="demo-route__endpoint" cx="67.5" cy="173.2" r="4"/>
+                  <circle class="demo-route__endpoint" cx="532.5" cy="41.1" r="4"/>
+                  <circle class="demo-route__marker" r="6" hidden/>
+                </svg>
+              </div>
+            </div>
+            <div class="workbench__readout">
+              <span data-route-distance data-total="314.391">314,4 km</span>
+              <details class="demo-route-credit">
+                <summary>© EOxCloudless · OSM</summary>
+                <p><a href="https://cloudless.eox.at/">EOxCloudless</a>, <a href="https://eox.at/">EOX IT Services GmbH</a>. Dados Copernicus Sentinel 2016 modificados, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Rota © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
+              </details>
+            </div>
+          </div>
+          <div class="workbench__control" data-demo-control hidden>
+            <div class="workbench__control-line">
+              <label for="rota-progresso">Linha do tempo</label>
+              <span data-demo-value>0%</span>
+            </div>
+            <div class="workbench__playback">
+              <button class="workbench__minor" type="button" data-route-play>Reproduzir</button>
+              <input type="range" id="rota-progresso" min="0" max="100" value="0">
+            </div>
+          </div>
+          <div class="workbench__caption">
+            <div><h3>Desenhe seu Caminho</h3><p>Reproduza a rota para ver a câmera se aproximar, acompanhar o trajeto e girar sobre o mapa. No editor, desenhe ou importe seu trajeto, escolha o mapa, ajuste a câmera e exporte o vídeo em MP4.</p></div>
+            <a class="pill-btn pill-btn--lime" href="desenhe-seu-caminho/">Abrir editor</a>
           </div>
         </div>
 
-        <section class="hero__feature workbench glass glass--blur" id="bancada" aria-labelledby="bancada-titulo">
-          <header class="workbench__header">
-            <h2 class="workbench__heading" id="bancada-titulo">Bancada de teste</h2>
-            <p class="workbench__note">(Prévias interativas e simplificadas apenas como exemplo)</p>
-          </header>
-
-          <div class="workbench__tabs" aria-label="Demonstrações" hidden>
-            <button type="button" id="aba-rota" aria-controls="demo-rota">Rota GPX</button>
-            <button type="button" id="aba-tipografia" aria-controls="demo-tipografia">Tipografia de Rua</button>
-            <button type="button" id="aba-pix" aria-controls="demo-pix">QR Pix</button>
-            <button type="button" id="aba-escrita" aria-controls="demo-escrita">Escrita à mão</button>
+        <div class="workbench__demo" id="demo-tipografia" aria-labelledby="aba-tipografia" hidden>
+          <div class="workbench__screen workbench__screen--type">
+            <div class="demo-type" role="img" aria-label="Colagem de letras" data-type-preview></div>
           </div>
-
-          <div class="workbench__demo" id="demo-rota" aria-labelledby="aba-rota">
-            <div class="workbench__screen workbench__screen--route">
-              <span class="workbench__screen-label">Lisboa → Porto</span>
-              <div class="demo-route__frame">
-                <div class="demo-route__scene">
-                  <img class="demo-route__map" src="assets/projetos/bancada-lisboa-porto.webp" width="1200" height="460" alt="Imagem de satélite do litoral e do interior de Portugal entre Lisboa e Porto" fetchpriority="high">
-                  <svg class="demo-route" viewBox="0 0 600 230" aria-hidden="true" focusable="false">
-                    <defs>
-                      <path id="demo-route-track" pathLength="100" d="M 67.5 173.2 L 69.1 172.2 L 69.1 171.4 L 71.7 169.8 L 73.0 168.1 L 75.2 171.0 L 76.1 171.4 L 79.1 170.6 L 84.7 171.0 L 91.0 169.7 L 96.0 169.7 L 98.0 170.6 L 105.4 171.7 L 110.8 173.9 L 116.0 174.6 L 117.7 174.2 L 119.2 174.6 L 125.3 174.4 L 130.3 172.7 L 133.3 172.2 L 137.8 172.9 L 140.2 172.4 L 142.0 172.6 L 144.8 171.9 L 146.5 170.4 L 148.4 169.7 L 152.3 172.0 L 158.8 173.6 L 166.7 177.5 L 170.1 178.4 L 175.4 182.0 L 177.9 182.6 L 181.1 182.6 L 183.8 184.4 L 189.1 185.0 L 193.6 188.1 L 196.7 187.9 L 204.9 189.2 L 207.9 188.7 L 212.7 189.9 L 215.0 188.7 L 217.2 186.2 L 224.8 184.7 L 227.8 182.6 L 231.7 181.2 L 234.4 175.9 L 235.2 172.1 L 235.7 171.3 L 238.1 170.8 L 240.2 172.0 L 242.7 170.7 L 245.6 171.1 L 247.8 169.8 L 251.8 164.6 L 254.0 160.0 L 255.2 158.7 L 259.7 157.1 L 262.6 157.2 L 264.7 156.7 L 267.4 153.2 L 268.1 151.2 L 270.9 148.4 L 271.9 145.2 L 271.9 143.3 L 273.8 141.7 L 280.9 140.5 L 284.5 141.1 L 286.3 140.3 L 288.1 140.2 L 289.8 138.8 L 292.5 138.3 L 295.0 138.6 L 298.5 138.2 L 301.2 138.7 L 303.3 137.7 L 308.5 136.9 L 310.6 136.0 L 312.9 136.4 L 314.6 136.1 L 317.3 136.7 L 320.9 139.4 L 323.8 140.2 L 334.3 141.1 L 337.9 141.9 L 341.5 143.7 L 343.7 143.9 L 348.1 142.7 L 351.7 142.4 L 354.1 143.1 L 355.5 144.6 L 356.6 144.9 L 359.5 144.2 L 364.7 141.5 L 368.4 141.0 L 379.3 135.8 L 384.6 135.0 L 386.4 132.9 L 394.2 127.6 L 400.2 125.1 L 403.1 124.5 L 406.4 122.4 L 409.1 119.9 L 411.4 116.0 L 417.6 112.2 L 421.3 108.8 L 422.8 105.2 L 425.9 101.8 L 435.4 97.6 L 444.9 98.8 L 450.6 98.1 L 452.1 96.6 L 454.0 95.8 L 455.8 94.3 L 462.5 91.1 L 467.5 85.4 L 469.5 84.5 L 471.8 82.5 L 475.2 81.0 L 480.8 76.9 L 482.9 76.3 L 486.8 73.5 L 488.0 71.8 L 494.0 69.0 L 497.2 66.4 L 501.4 65.6 L 504.9 61.0 L 510.4 59.2 L 512.9 59.5 L 516.3 58.1 L 519.1 55.0 L 521.0 54.7 L 523.6 51.5 L 525.2 47.9 L 524.9 44.7 L 525.3 43.2 L 528.1 41.9 L 530.3 40.0 L 531.6 41.8 L 532.5 41.1"/>
-                    </defs>
-
-                    <use href="#demo-route-track" class="demo-route__track"/>
-                    <use href="#demo-route-track" class="demo-route__progress" hidden/>
-                    <circle class="demo-route__endpoint" cx="67.5" cy="173.2" r="4"/>
-                    <circle class="demo-route__endpoint" cx="532.5" cy="41.1" r="4"/>
-                    <circle class="demo-route__marker" r="6" hidden/>
-                  </svg>
-                </div>
-              </div>
-              <div class="workbench__readout">
-                <span data-route-distance data-total="314.391">314,4 km</span>
-                <details class="demo-route-credit">
-                  <summary>© EOxCloudless · OSM</summary>
-                  <p><a href="https://cloudless.eox.at/">EOxCloudless</a>, <a href="https://eox.at/">EOX IT Services GmbH</a>. Dados Copernicus Sentinel 2016 modificados, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Rota © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
-                </details>
-              </div>
+          <div class="workbench__controls">
+            <div class="workbench__toolbar">
+              <label for="tipografia-texto">Texto da colagem</label>
+              <input class="demo-type-input" type="text" id="tipografia-texto" value="RIQ DE RUA" maxlength="16" autocomplete="off" spellcheck="false" aria-describedby="tipografia-ajuda">
+              <button class="workbench__minor" type="button" data-type-shuffle>Sortear recortes</button>
             </div>
-            <div class="workbench__control" data-demo-control hidden>
-              <div class="workbench__control-line">
-                <label for="rota-progresso">Linha do tempo</label>
-                <span data-demo-value>0%</span>
-              </div>
-              <div class="workbench__playback">
-                <button class="workbench__minor" type="button" data-route-play>Reproduzir</button>
-                <input type="range" id="rota-progresso" min="0" max="100" value="0">
-              </div>
-            </div>
-            <div class="workbench__caption">
-              <div><h3>Desenhe seu Caminho</h3><p>Reproduza a rota para ver a câmera se aproximar, acompanhar o trajeto e girar sobre o mapa. No editor, desenhe ou importe seu trajeto, escolha o mapa, ajuste a câmera e exporte o vídeo em MP4.</p></div>
-              <a class="pill-btn pill-btn--lime" href="desenhe-seu-caminho/">Abrir editor</a>
-            </div>
+            <p class="workbench__feedback" id="tipografia-ajuda">Use até 16 letras e espaços.</p>
           </div>
-
-          <div class="workbench__demo" id="demo-tipografia" aria-labelledby="aba-tipografia" hidden>
-            <div class="workbench__screen workbench__screen--type">
-              <div class="demo-type" role="img" aria-label="Colagem de letras" data-type-preview></div>
-            </div>
-            <div class="workbench__controls">
-              <div class="workbench__toolbar">
-                <label for="tipografia-texto">Texto da colagem</label>
-                <input class="demo-type-input" type="text" id="tipografia-texto" value="RIQ DE RUA" maxlength="16" autocomplete="off" spellcheck="false" aria-describedby="tipografia-ajuda">
-                <button class="workbench__minor" type="button" data-type-shuffle>Sortear recortes</button>
-              </div>
-              <p class="workbench__feedback" id="tipografia-ajuda">Use até 16 letras e espaços.</p>
-            </div>
-            <div class="workbench__caption">
-              <div><h3>Tipografia de Rua</h3><p>Monte uma colagem com letras recortadas de fachadas brasileiras.</p></div>
-              <a class="pill-btn pill-btn--lime" href="/tipografia-de-rua/">Abrir estúdio</a>
-            </div>
+          <div class="workbench__caption">
+            <div><h3>Tipografia de Rua</h3><p>Monte uma colagem com letras recortadas de fachadas brasileiras.</p></div>
+            <a class="pill-btn pill-btn--lime" href="/tipografia-de-rua/">Abrir estúdio</a>
           </div>
+        </div>
 
-          <div class="workbench__demo" id="demo-pix" aria-labelledby="aba-pix" hidden>
-            <div class="workbench__screen workbench__screen--pix">
-              <div class="workbench__pix-preview">
-                <div class="demo-qr" data-demo-qr role="img" aria-label="QR de demonstração"></div>
-                <div class="workbench__pix-details">
-                  <span class="workbench__pix-tag">QR de demonstração</span>
-                  <strong data-pix-amount>R$ 25,00</strong>
-                  <span data-pix-key-label>E-mail</span>
-                </div>
+        <div class="workbench__demo" id="demo-pix" aria-labelledby="aba-pix" hidden>
+          <div class="workbench__screen workbench__screen--pix">
+            <div class="workbench__pix-preview">
+              <div class="demo-qr" data-demo-qr role="img" aria-label="QR de demonstração"></div>
+              <div class="workbench__pix-details">
+                <span class="workbench__pix-tag">QR de demonstração</span>
+                <strong data-pix-amount>R$ 25,00</strong>
+                <span data-pix-key-label>E-mail</span>
               </div>
-              <p class="workbench__feedback workbench__pix-status" data-pix-feedback role="status" hidden></p>
             </div>
-            <div class="workbench__control workbench__control--pix">
-              <div class="workbench__pix-settings">
-                <div class="workbench__field">
-                  <label for="pix-chave-demo">Tipo de chave</label>
-                  <select id="pix-chave-demo">
-                    <option value="email">E-mail</option>
-                    <option value="telefone">Telefone</option>
-                    <option value="cpf">CPF</option>
-                    <option value="cnpj">CNPJ</option>
-                    <option value="aleatoria">Aleatória</option>
-                  </select>
-                </div>
-                <div class="workbench__field">
-                  <label for="pix-valor">Valor</label>
-                  <select id="pix-valor">
-                    <option value="">Livre</option>
-                    <option value="10">R$ 10,00</option>
-                    <option value="25" selected>R$ 25,00</option>
-                    <option value="50">R$ 50,00</option>
-                    <option value="100">R$ 100,00</option>
-                  </select>
-                </div>
-                <div class="workbench__field">
-                  <label for="pix-paleta">Cores</label>
-                  <select id="pix-paleta">
-                    <option value="lima">Lima</option>
-                    <option value="azul">Azul</option>
-                    <option value="classico">Clássico</option>
-                  </select>
-                </div>
-              </div>
-              <div class="workbench__extras">
-                <label class="workbench__check"><input type="checkbox" data-pix-use-logo checked> Logo no centro</label>
-                <button class="workbench__minor" type="button" data-pix-choose>Usar minha foto</button>
-                <input type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" data-pix-file hidden>
-              </div>
-              <p class="workbench__feedback" data-pix-file-feedback role="status" hidden></p>
-            </div>
-            <div class="workbench__caption">
-              <div><h3>Gerador de Pix</h3><p>Aqui você personaliza um QR de exemplo. No gerador, use sua chave Pix, escolha as cores e baixe o QR ou copie o código Pix.</p></div>
-              <a class="pill-btn pill-btn--lime" href="/gerador-pix/">Abrir gerador</a>
-            </div>
+            <p class="workbench__feedback workbench__pix-status" data-pix-feedback role="status" hidden></p>
           </div>
-          <div class="workbench__demo" id="demo-escrita" aria-labelledby="aba-escrita" hidden>
-            <div class="workbench__screen workbench__screen--writing">
-              <div class="workbench__writing-paper" data-writing-paper role="region" aria-label="Prévia da escrita à mão" tabindex="0"></div>
-            </div>
-            <div class="workbench__control workbench__writing-controls">
-              <div class="workbench__control-line">
-                <label for="escrita-texto">Seu texto</label>
-                <span id="escrita-contagem">19 / 300</span>
-              </div>
-              <textarea id="escrita-texto" rows="2" maxlength="300" aria-describedby="escrita-contagem" placeholder="Escreva seu texto aqui">Escreva oque quiser</textarea>
+          <div class="workbench__control workbench__control--pix">
+            <div class="workbench__pix-settings">
               <div class="workbench__field">
-                <label for="escrita-estilo">Estilo de escrita</label>
-                <select id="escrita-estilo">
-                  <option value="sam">Cursiva</option>
-                  <option value="tp7qm">Arredondada</option>
-                  <option value="9uis5">Letra de forma</option>
-                  <option value="54psw">Compacta</option>
+                <label for="pix-chave-demo">Tipo de chave</label>
+                <select id="pix-chave-demo">
+                  <option value="email">E-mail</option>
+                  <option value="telefone">Telefone</option>
+                  <option value="cpf">CPF</option>
+                  <option value="cnpj">CNPJ</option>
+                  <option value="aleatoria">Aleatória</option>
                 </select>
               </div>
-              <p class="workbench__feedback" data-writing-status role="status">Preparando a caneta…</p>
+              <div class="workbench__field">
+                <label for="pix-valor">Valor</label>
+                <select id="pix-valor">
+                  <option value="">Livre</option>
+                  <option value="10">R$ 10,00</option>
+                  <option value="25" selected>R$ 25,00</option>
+                  <option value="50">R$ 50,00</option>
+                  <option value="100">R$ 100,00</option>
+                </select>
+              </div>
+              <div class="workbench__field">
+                <label for="pix-paleta">Cores</label>
+                <select id="pix-paleta">
+                  <option value="lima">Lima</option>
+                  <option value="azul">Azul</option>
+                  <option value="classico">Clássico</option>
+                </select>
+              </div>
             </div>
-            <div class="workbench__caption">
-              <div><h3>Escrita à mão</h3><p>Aqui você testa uma frase. No estúdio, escreva textos maiores, personalize papel, traço e enquadramento e baixe em PNG ou SVG.</p></div>
-              <a class="pill-btn pill-btn--lime" href="escrita-a-mao/">Abrir estúdio</a>
+            <div class="workbench__extras">
+              <label class="workbench__check"><input type="checkbox" data-pix-use-logo checked> Logo no centro</label>
+              <button class="workbench__minor" type="button" data-pix-choose>Usar minha foto</button>
+              <input type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" data-pix-file hidden>
+            </div>
+            <p class="workbench__feedback" data-pix-file-feedback role="status" hidden></p>
+          </div>
+          <div class="workbench__caption">
+            <div><h3>Gerador de Pix</h3><p>Aqui você personaliza um QR de exemplo. No gerador, use sua chave Pix, escolha as cores e baixe o QR ou copie o código Pix.</p></div>
+            <a class="pill-btn pill-btn--lime" href="/gerador-pix/">Abrir gerador</a>
+          </div>
+        </div>
+        <div class="workbench__demo" id="demo-escrita" aria-labelledby="aba-escrita" hidden>
+          <div class="workbench__screen workbench__screen--writing">
+            <div class="workbench__writing-paper" data-writing-paper role="region" aria-label="Prévia da escrita à mão" tabindex="0"></div>
+          </div>
+          <div class="workbench__control workbench__writing-controls">
+            <div class="workbench__control-line">
+              <label for="escrita-texto">Seu texto</label>
+              <span id="escrita-contagem">19 / 300</span>
+            </div>
+            <textarea id="escrita-texto" rows="2" maxlength="300" aria-describedby="escrita-contagem" placeholder="Escreva seu texto aqui">Escreva oque quiser</textarea>
+            <div class="workbench__field">
+              <label for="escrita-estilo">Estilo de escrita</label>
+              <select id="escrita-estilo">
+                <option value="sam">Cursiva</option>
+                <option value="tp7qm">Arredondada</option>
+                <option value="9uis5">Letra de forma</option>
+                <option value="54psw">Compacta</option>
+              </select>
+            </div>
+            <p class="workbench__feedback" data-writing-status role="status">Preparando a caneta…</p>
+          </div>
+          <div class="workbench__caption">
+            <div><h3>Escrita à mão</h3><p>Aqui você testa uma frase. No estúdio, escreva textos maiores, personalize papel, traço e enquadramento e baixe em PNG ou SVG.</p></div>
+            <a class="pill-btn pill-btn--lime" href="escrita-a-mao/">Abrir estúdio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="oficina" aria-labelledby="indice">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <h2 id="indice">Projetos</h2>
+            <a href="#bancada" class="bench-link">Testar na bancada</a>
+          </div>
+          <div class="filters" role="group" aria-label="Filtrar projetos" hidden>
+            <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+            <button type="button" data-filter="highlights" aria-pressed="false">Destaques</button>
+            <button type="button" data-filter="apps" aria-pressed="false">Ferramentas</button>
+            <button type="button" data-filter="games" aria-pressed="false">Jogos e dinâmicas</button>
+            <button type="button" data-filter="edu" aria-pressed="false">Guias e aulas</button>
+          </div>
+        </div>
+        <p class="sr-only" id="project-status" role="status"></p>
+        <div class="console" hidden>
+          <div class="cabinet">
+            <div class="bezel">
+              <div class="phosphor">
+                <canvas width="720" height="340" aria-hidden="true"></canvas>
+                <div class="readout" aria-live="polite" aria-atomic="true">
+                  <h3></h3><p></p>
+                </div>
+              </div>
+            </div>
+            <div class="switches">
+              <span aria-hidden="true" class="maker">riq</span>
+              <button class="stop-motion" aria-label="Pausar animação"></button>
+              <button class="prev-file" aria-label="Projeto anterior">←</button>
+              <button class="next-file" aria-label="Próximo projeto">→</button>
+              <a class="open-file"></a>
             </div>
           </div>
-        </section>
-      </div>
-    </section>
-
-    <section class="section" id="oficina" aria-labelledby="indice">
-      <div class="section-head">
-        <div class="section-head__meta">
-          <h2 id="indice">Índice de projetos</h2>
         </div>
-        <div class="filters" role="group" aria-label="Filtrar projetos" hidden>
-          <button type="button" data-filter="all" aria-pressed="true">Todos</button>
-          <button type="button" data-filter="highlights" aria-pressed="false">Destaques</button>
-          <button type="button" data-filter="apps" aria-pressed="false">Ferramentas</button>
-          <button type="button" data-filter="games" aria-pressed="false">Jogos e dinâmicas</button>
-          <button type="button" data-filter="edu" aria-pressed="false">Guias e aulas</button>
-        </div>
-      </div>
-      <p class="sr-only" id="project-status" role="status"></p>
-      <ul class="project-grid" role="list">
-          <li class="project-card" data-category="apps" data-highlight="2">
-            <a href="desenhe-seu-caminho/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="desenhe-seu-caminho/favicon.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Desenhe seu Caminho<small>Mapa &amp; vídeo</small></span>
+        <ul class="project-grid" role="list">
+            <li class="project-card" data-category="apps" data-highlight="2">
+              <a href="desenhe-seu-caminho/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="desenhe-seu-caminho/favicon.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Desenhe seu Caminho<small>Mapa &amp; vídeo</small></span>
+                  </span>
                 </span>
-              </span>
-              <span class="project-summary">Uma rota desenhada ou importada vira vídeo, com câmera e sobreposições configuráveis.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Abrir editor</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="apps">
-            <a href="criador-rota-gpx-pelo-maps/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="criador-rota-gpx-pelo-maps/assets/google-maps-gpx.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Google Maps para GPX<small>Ferramenta de rota</small></span>
+                <span class="project-summary">Uma rota desenhada ou importada vira vídeo, com câmera e sobreposições configuráveis.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Abrir editor</span>
                 </span>
-              </span>
-              <span class="project-summary">Converta um link de rota do Google Maps em um arquivo GPX para importar no Desenhe seu Caminho.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Abrir conversor</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="apps" data-highlight="1">
-            <a href="/pdf/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon project-icon--pdf" src="assets/icones/ferramentas-pdf.webp" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Ferramentas de PDF<small>Utilitário</small></span>
+              </a>
+            </li>
+            <li class="project-card" data-category="apps">
+              <a href="criador-rota-gpx-pelo-maps/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="criador-rota-gpx-pelo-maps/assets/google-maps-gpx.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Google Maps para GPX<small>Ferramenta de rota</small></span>
+                  </span>
                 </span>
-              </span>
-              <span class="project-summary">Junte, comprima, divida, organize, gire ou converta PDFs no navegador.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Abrir ferramentas</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="apps" data-highlight="4">
-            <a href="escrita-a-mao/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="assets/icones/escrita-a-mao.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Escrita à mão<small>Texto &amp; caligrafia</small></span>
+                <span class="project-summary">Converta um link de rota do Google Maps em um arquivo GPX para importar no Desenhe seu Caminho.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Abrir conversor</span>
                 </span>
-              </span>
-              <span class="project-summary">Crie frases e transforme seus textos em bilhetes manuscritos com traços que variam a cada versão.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Abrir estúdio</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="apps" data-highlight="6">
-            <a href="/ascii/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="assets/icones/conversor-ascii.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Conversor ASCII<small>Imagem &amp; vídeo</small></span>
+              </a>
+            </li>
+            <li class="project-card" data-category="apps" data-highlight="1">
+              <a href="/pdf/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon project-icon--pdf" src="assets/icones/ferramentas-pdf.webp" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Ferramentas de PDF<small>Utilitário</small></span>
+                  </span>
                 </span>
-              </span>
-              <span class="project-summary">Transforme fotos, vídeos ou a imagem da webcam em desenhos feitos de pontos, vírgulas e símbolos como # e @. Depois, baixe o resultado.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Abrir conversor</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="apps" data-highlight="5">
-            <a href="tipografia-de-rua/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="assets/icones/tipografia-de-rua.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Tipografia de Rua<small>Colagem &amp; pôster</small></span>
+                <span class="project-summary">Junte, comprima, divida, organize, gire ou converta PDFs no navegador.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Abrir ferramentas</span>
                 </span>
-              </span>
-              <span class="project-summary">Monte pôsteres com letras de bares, lojas antigas e placas brasileiras. Você também pode recortar letras das suas fotos.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Abrir estúdio</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="apps" data-highlight="3">
-            <a href="/gerador-pix/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="assets/icones/gerador-pix.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Gerador de Pix<small>Utilitário</small></span>
+              </a>
+            </li>
+            <li class="project-card" data-category="apps" data-highlight="4">
+              <a href="escrita-a-mao/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="assets/icones/escrita-a-mao.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Escrita à mão<small>Texto &amp; caligrafia</small></span>
+                  </span>
                 </span>
-              </span>
-              <span class="project-summary">Monte e personalize seu QR Pix, depois baixe a imagem.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Abrir ferramenta</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="apps" data-highlight="7">
-            <a href="/removedor-fundo/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="assets/icones/removedor-fundo.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Removedor de fundo<small>Utilitário</small></span>
+                <span class="project-summary">Crie frases e transforme seus textos em bilhetes manuscritos com traços que variam a cada versão.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Abrir estúdio</span>
                 </span>
-              </span>
-              <span class="project-summary">Remove o fundo de uma imagem no navegador.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Abrir ferramenta</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="games">
-            <a href="/oficina/cidade-viva/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="assets/icones/cidade-viva.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Cidade Viva<small>Simulação</small></span>
+              </a>
+            </li>
+            <li class="project-card" data-category="apps" data-highlight="6">
+              <a href="/ascii/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="assets/icones/conversor-ascii.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Conversor ASCII<small>Imagem &amp; vídeo</small></span>
+                  </span>
                 </span>
-              </span>
-              <span class="project-summary">Uma cidade em pixels cujos moradores tomam decisões a partir de memória e relações.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Estudo de caso</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="apps">
-            <a href="/oficina/reconhecimento-visual/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="assets/icones/reconhecimento-visual.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Reconhecimento visual de perfis<small>Visão computacional</small></span>
+                <span class="project-summary">Transforme fotos, vídeos ou a imagem da webcam em desenhos feitos de pontos, vírgulas e símbolos como # e @. Depois, baixe o resultado.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Abrir conversor</span>
                 </span>
-              </span>
-              <span class="project-summary">Miniaturas de perfis e um estudo separado para comparar logotipos em imagens.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Protótipo</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="games">
-            <a href="/oficina/operacao-reconhecimento/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="assets/icones/operacao-reconhecimento.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Operação Reconhecimento<small>Jogo de encontro</small></span>
+              </a>
+            </li>
+            <li class="project-card" data-category="apps" data-highlight="5">
+              <a href="tipografia-de-rua/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="assets/icones/tipografia-de-rua.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Tipografia de Rua<small>Colagem &amp; pôster</small></span>
+                  </span>
                 </span>
-              </span>
-              <span class="project-summary">Criado para a confraternização de fim de ano da empresa, com elogios anônimos, um jogo ao vivo e um mural de memórias.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Estudo de caso</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="games">
-            <a href="/oficina/outro-olhar/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="assets/icones/outro-olhar.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Outro Olhar<small>Dinâmica em grupo</small></span>
+                <span class="project-summary">Monte pôsteres com letras de bares, lojas antigas e placas brasileiras. Você também pode recortar letras das suas fotos.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Abrir estúdio</span>
                 </span>
-              </span>
-              <span class="project-summary">Cada pessoa recebe um ponto de vista diferente e o grupo reúne as partes.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Estudo de caso</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="apps">
-            <a href="/oficina/riq-api/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="assets/icones/riq-api.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Riq API<small>Extensão de navegador</small></span>
+              </a>
+            </li>
+            <li class="project-card" data-category="apps" data-highlight="3">
+              <a href="/gerador-pix/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="assets/icones/gerador-pix.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Gerador de Pix<small>Utilitário</small></span>
+                  </span>
                 </span>
-              </span>
-              <span class="project-summary">Respostas simuladas de API para testar carregamento, erro e estados vazios na interface.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Projeto local</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="apps">
-            <a href="/oficina/alertas-discord/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="assets/icones/alertas-discord.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Alertas Discord<small>Aplicativo Windows</small></span>
+                <span class="project-summary">Monte e personalize seu QR Pix, depois baixe a imagem.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Abrir ferramenta</span>
                 </span>
-              </span>
-              <span class="project-summary">Notificações do Windows acionam alertas locais com cartela e som configuráveis.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Protótipo</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="edu">
-            <a href="/oficina/era-digital/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="assets/icones/era-digital.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Segurança na era digital<small>Material educativo</small></span>
+              </a>
+            </li>
+            <li class="project-card" data-category="apps" data-highlight="7">
+              <a href="/removedor-fundo/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="assets/icones/removedor-fundo.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Removedor de fundo<small>Utilitário</small></span>
+                  </span>
                 </span>
-              </span>
-              <span class="project-summary">Dois materiais para conversar com jovens e cuidadores sobre a vida online.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Material preparado</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="apps">
-            <a href="/catalogo-online/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="assets/icones/catalogo-de-pecas.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Catálogo de peças<small>Aplicação web</small></span>
+                <span class="project-summary">Remove o fundo de uma imagem no navegador.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Abrir ferramenta</span>
                 </span>
-              </span>
-              <span class="project-summary">Gerador de catálogo de sapatas de freio para consulta por aplicação e referência.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Abrir catálogo</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="games" data-highlight="8">
-            <a href="/sudoku/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="assets/icones/sudoku.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Sudoku<small>Jogo de lógica</small></span>
+              </a>
+            </li>
+            <li class="project-card" data-category="games">
+              <a href="/oficina/cidade-viva/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="assets/icones/cidade-viva.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Cidade Viva<small>Simulação</small></span>
+                  </span>
                 </span>
-              </span>
-              <span class="project-summary">Partidas no navegador com níveis de dificuldade.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Jogar</span>
-              </span>
-            </a>
-          </li>
-          <li class="project-card" data-category="edu">
-            <a href="/sistemas-moto/">
-              <span class="project-card__top">
-                <span class="project-icon-tile"><img class="project-icon" src="assets/icones/partida-remota.png" width="32" height="32" alt="" loading="lazy"></span>
-                <span class="project-card__ident">
-                  <span class="project-name">Partida remota<small>Guia técnico</small></span>
+                <span class="project-summary">Uma cidade em pixels cujos moradores tomam decisões a partir de memória e relações.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Estudo de caso</span>
                 </span>
-              </span>
-              <span class="project-summary">Guia sobre um sistema de partida por controle de 433 MHz.</span>
-              <span class="project-card__foot">
-                <span class="project-action">Ler guia</span>
-              </span>
-            </a>
-          </li>
-      </ul>
-    </section>
+              </a>
+            </li>
+            <li class="project-card" data-category="apps">
+              <a href="/oficina/reconhecimento-visual/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="assets/icones/reconhecimento-visual.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Reconhecimento visual de perfis<small>Visão computacional</small></span>
+                  </span>
+                </span>
+                <span class="project-summary">Miniaturas de perfis e um estudo separado para comparar logotipos em imagens.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Protótipo</span>
+                </span>
+              </a>
+            </li>
+            <li class="project-card" data-category="games">
+              <a href="/oficina/operacao-reconhecimento/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="assets/icones/operacao-reconhecimento.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Operação Reconhecimento<small>Jogo de encontro</small></span>
+                  </span>
+                </span>
+                <span class="project-summary">Criado para a confraternização de fim de ano da empresa, com elogios anônimos, um jogo ao vivo e um mural de memórias.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Estudo de caso</span>
+                </span>
+              </a>
+            </li>
+            <li class="project-card" data-category="games">
+              <a href="/oficina/outro-olhar/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="assets/icones/outro-olhar.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Outro Olhar<small>Dinâmica em grupo</small></span>
+                  </span>
+                </span>
+                <span class="project-summary">Cada pessoa recebe um ponto de vista diferente e o grupo reúne as partes.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Estudo de caso</span>
+                </span>
+              </a>
+            </li>
+            <li class="project-card" data-category="apps">
+              <a href="/oficina/riq-api/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="assets/icones/riq-api.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Riq API<small>Extensão de navegador</small></span>
+                  </span>
+                </span>
+                <span class="project-summary">Respostas simuladas de API para testar carregamento, erro e estados vazios na interface.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Projeto local</span>
+                </span>
+              </a>
+            </li>
+            <li class="project-card" data-category="apps">
+              <a href="/oficina/alertas-discord/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="assets/icones/alertas-discord.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Alertas Discord<small>Aplicativo Windows</small></span>
+                  </span>
+                </span>
+                <span class="project-summary">Notificações do Windows acionam alertas locais com cartela e som configuráveis.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Protótipo</span>
+                </span>
+              </a>
+            </li>
+            <li class="project-card" data-category="edu">
+              <a href="/oficina/era-digital/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="assets/icones/era-digital.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Segurança na era digital<small>Material educativo</small></span>
+                  </span>
+                </span>
+                <span class="project-summary">Dois materiais para conversar com jovens e cuidadores sobre a vida online.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Material preparado</span>
+                </span>
+              </a>
+            </li>
+            <li class="project-card" data-category="apps">
+              <a href="/catalogo-online/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="assets/icones/catalogo-de-pecas.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Catálogo de peças<small>Aplicação web</small></span>
+                  </span>
+                </span>
+                <span class="project-summary">Gerador de catálogo de sapatas de freio para consulta por aplicação e referência.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Abrir catálogo</span>
+                </span>
+              </a>
+            </li>
+            <li class="project-card" data-category="games" data-highlight="8">
+              <a href="/sudoku/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="assets/icones/sudoku.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Sudoku<small>Jogo de lógica</small></span>
+                  </span>
+                </span>
+                <span class="project-summary">Partidas no navegador com níveis de dificuldade.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Jogar</span>
+                </span>
+              </a>
+            </li>
+            <li class="project-card" data-category="edu">
+              <a href="/sistemas-moto/">
+                <span class="project-card__top">
+                  <span class="project-icon-tile"><img class="project-icon" src="assets/icones/partida-remota.png" width="32" height="32" alt="" loading="lazy"></span>
+                  <span class="project-card__ident">
+                    <span class="project-name">Partida remota<small>Guia técnico</small></span>
+                  </span>
+                </span>
+                <span class="project-summary">Guia sobre um sistema de partida por controle de 433 MHz.</span>
+                <span class="project-card__foot">
+                  <span class="project-action">Ler guia</span>
+                </span>
+              </a>
+            </li>
+        </ul>
+      </section>
 
-    <section class="section" id="no-trabalho" aria-labelledby="casos">
-      <div class="work-band glass glass--blur">
-        <span class="work-band__glow-a" aria-hidden="true"></span>
-        <span class="work-band__glow-b" aria-hidden="true"></span>
-        <div class="work-band__grid">
-          <div class="work-band__copy">
-            <p class="eyebrow">Experiência profissional</p>
-            <h2 id="casos">Ferramentas que nasceram no trabalho.</h2>
-            <div class="hero__actions">
-              <a class="pill-btn pill-btn--lime" href="/trabalho/">Ver casos de trabalho</a>
+      <section class="section" id="no-trabalho" aria-labelledby="casos">
+        <div class="work-band">
+          <span class="work-band__glow-a" aria-hidden="true"></span>
+          <span class="work-band__glow-b" aria-hidden="true"></span>
+          <div class="work-band__grid">
+            <div class="work-band__copy">
+              <p class="eyebrow">Cibersegurança e automação</p>
+              <h2 id="casos">No trabalho</h2>
+              <div class="actions">
+                <a class="pill-btn pill-btn--lime" href="/trabalho/">Ver casos de trabalho</a>
+                <a class="pill-btn" href="/dossie/">Dossiê técnico</a>
+              </div>
             </div>
+            <ul class="work-links" role="list">
+              <li><a href="/trabalho/#cadastro">Cadastro TX Unificado</a></li>
+              <li><a href="/trabalho/#autoform">TX Autoform</a></li>
+              <li><a href="/trabalho/#lusar">Painel de gestão de clientes</a></li>
+              <li><a href="/trabalho/#documentacao">Documentação de Brand Protection</a></li>
+            </ul>
           </div>
-          <ul class="work-links" role="list">
-            <li><a href="/trabalho/#cadastro">Cadastro TX Unificado</a></li>
-            <li><a href="/trabalho/#autoform">TX Autoform</a></li>
-            <li><a href="/trabalho/#lusar">Painel de gestão de clientes</a></li>
-            <li><a href="/trabalho/#documentacao">Documentação de Brand Protection</a></li>
-          </ul>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="section tools-section" id="ferramentas" aria-labelledby="ferramentas-titulo">
-      <div class="section-head">
-        <div class="section-head__meta">
-          <h2 id="ferramentas-titulo">Ferramentas que uso</h2>
+      <section class="section tools-section" id="ferramentas" aria-labelledby="ferramentas-titulo">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <h2 id="ferramentas-titulo">Ferramentas que uso</h2>
+          </div>
         </div>
-      </div>
-      <div class="tool-groups">
-        <div class="tool-group">
-          <h3>Agentes e fluxo de código</h3>
-          <ul class="tool-list" role="list">
-            <li id="ferramenta-claude-code"><span class="tool-mark"><img src="assets/ferramentas/claude-code.png" width="24" height="24" alt="" loading="lazy"></span><span>Claude Code</span></li>
-            <li id="ferramenta-cursor-ide"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/cursor.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/cursor-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>Cursor IDE</span></li>
-            <li id="ferramenta-antigravity-ide"><span class="tool-mark"><img src="assets/ferramentas/antigravity.svg" width="24" height="24" alt="" loading="lazy"></span><span>Antigravity IDE</span></li>
-            <li id="ferramenta-codex"><span class="tool-mark"><img src="assets/ferramentas/codex.png" width="24" height="24" alt="" loading="lazy"></span><span>Codex</span></li>
-            <li id="ferramenta-opencode"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/opencode.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/opencode-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>OpenCode</span></li>
-          </ul>
-        </div>
-        <div class="tool-group">
-          <h3>IA, modelos e extração de dados</h3>
-          <ul class="tool-list" role="list">
-            <li id="ferramenta-ollama"><span class="tool-mark"><img class="tool-mark-surface" src="assets/ferramentas/ollama.png" width="24" height="24" alt="" loading="lazy"></span><span>Ollama</span></li>
-            <li id="ferramenta-hugging-face"><span class="tool-mark"><img src="assets/ferramentas/hugging-face.svg" width="24" height="24" alt="" loading="lazy"></span><span>Hugging Face</span></li>
-            <li id="ferramenta-openrouter"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/openrouter.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/openrouter-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>OpenRouter</span></li>
-            <li id="ferramenta-firecrawl"><span class="tool-mark"><img src="assets/ferramentas/firecrawl.png" width="24" height="24" alt="" loading="lazy"></span><span>Firecrawl</span></li>
-            <li id="ferramenta-tavily"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/tavily.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/tavily-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>Tavily</span></li>
-            <li id="ferramenta-playwright"><span class="tool-mark"><img src="assets/ferramentas/playwright.svg" width="24" height="24" alt="" loading="lazy"></span><span>Playwright</span></li>
-          </ul>
-        </div>
-        <div class="tool-group">
-          <h3>Backend, cloud e bancos de dados</h3>
-          <ul class="tool-list" role="list">
-            <li id="ferramenta-python"><span class="tool-mark"><img src="assets/ferramentas/python.png" width="24" height="24" alt="" loading="lazy"></span><span>Python</span></li>
-            <li id="ferramenta-fastapi"><span class="tool-mark"><img src="assets/ferramentas/fastapi.png" width="24" height="24" alt="" loading="lazy"></span><span>FastAPI</span></li>
-            <li id="ferramenta-docker"><span class="tool-mark"><img src="assets/ferramentas/docker.png" width="24" height="24" alt="" loading="lazy"></span><span>Docker</span></li>
-            <li id="ferramenta-cloudflare"><span class="tool-mark"><img src="assets/ferramentas/cloudflare.png" width="24" height="24" alt="" loading="lazy"></span><span>Cloudflare</span></li>
-            <li id="ferramenta-supabase"><span class="tool-mark"><img src="assets/ferramentas/supabase.svg" width="24" height="24" alt="" loading="lazy"></span><span>Supabase</span></li>
-            <li id="ferramenta-firebase"><span class="tool-mark"><img src="assets/ferramentas/firebase.png" width="24" height="24" alt="" loading="lazy"></span><span>Firebase</span></li>
-            <li id="ferramenta-mysql"><span class="tool-mark"><img class="tool-mark-surface" src="assets/ferramentas/mysql.webp" width="24" height="24" alt="" loading="lazy"></span><span>MySQL</span></li>
-            <li id="ferramenta-github"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/github.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/github-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>GitHub</span></li>
-          </ul>
-        </div>
+        <div class="tool-groups">
+          <div class="tool-group">
+            <h3>Agentes e fluxo de código</h3>
+            <ul class="tool-list" role="list">
+              <li id="ferramenta-claude-code"><span class="tool-mark"><img src="assets/ferramentas/claude-code.png" width="24" height="24" alt="" loading="lazy"></span><span>Claude Code</span></li>
+              <li id="ferramenta-cursor-ide"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/cursor.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/cursor-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>Cursor IDE</span></li>
+              <li id="ferramenta-antigravity-ide"><span class="tool-mark"><img src="assets/ferramentas/antigravity.svg" width="24" height="24" alt="" loading="lazy"></span><span>Antigravity IDE</span></li>
+              <li id="ferramenta-codex"><span class="tool-mark"><img src="assets/ferramentas/codex.png" width="24" height="24" alt="" loading="lazy"></span><span>Codex</span></li>
+              <li id="ferramenta-opencode"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/opencode.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/opencode-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>OpenCode</span></li>
+            </ul>
+          </div>
+          <div class="tool-group">
+            <h3>IA, modelos e extração de dados</h3>
+            <ul class="tool-list" role="list">
+              <li id="ferramenta-ollama"><span class="tool-mark"><img class="tool-mark-surface" src="assets/ferramentas/ollama.png" width="24" height="24" alt="" loading="lazy"></span><span>Ollama</span></li>
+              <li id="ferramenta-hugging-face"><span class="tool-mark"><img src="assets/ferramentas/hugging-face.svg" width="24" height="24" alt="" loading="lazy"></span><span>Hugging Face</span></li>
+              <li id="ferramenta-openrouter"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/openrouter.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/openrouter-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>OpenRouter</span></li>
+              <li id="ferramenta-firecrawl"><span class="tool-mark"><img src="assets/ferramentas/firecrawl.png" width="24" height="24" alt="" loading="lazy"></span><span>Firecrawl</span></li>
+              <li id="ferramenta-tavily"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/tavily.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/tavily-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>Tavily</span></li>
+              <li id="ferramenta-playwright"><span class="tool-mark"><img src="assets/ferramentas/playwright.svg" width="24" height="24" alt="" loading="lazy"></span><span>Playwright</span></li>
+            </ul>
+          </div>
+          <div class="tool-group">
+            <h3>Backend, cloud e bancos de dados</h3>
+            <ul class="tool-list" role="list">
+              <li id="ferramenta-python"><span class="tool-mark"><img src="assets/ferramentas/python.png" width="24" height="24" alt="" loading="lazy"></span><span>Python</span></li>
+              <li id="ferramenta-fastapi"><span class="tool-mark"><img src="assets/ferramentas/fastapi.png" width="24" height="24" alt="" loading="lazy"></span><span>FastAPI</span></li>
+              <li id="ferramenta-docker"><span class="tool-mark"><img src="assets/ferramentas/docker.png" width="24" height="24" alt="" loading="lazy"></span><span>Docker</span></li>
+              <li id="ferramenta-cloudflare"><span class="tool-mark"><img src="assets/ferramentas/cloudflare.png" width="24" height="24" alt="" loading="lazy"></span><span>Cloudflare</span></li>
+              <li id="ferramenta-supabase"><span class="tool-mark"><img src="assets/ferramentas/supabase.svg" width="24" height="24" alt="" loading="lazy"></span><span>Supabase</span></li>
+              <li id="ferramenta-firebase"><span class="tool-mark"><img src="assets/ferramentas/firebase.png" width="24" height="24" alt="" loading="lazy"></span><span>Firebase</span></li>
+              <li id="ferramenta-mysql"><span class="tool-mark"><img class="tool-mark-surface" src="assets/ferramentas/mysql.webp" width="24" height="24" alt="" loading="lazy"></span><span>MySQL</span></li>
+              <li id="ferramenta-github"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/github.svg" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/github-dark.svg" width="24" height="24" alt="" loading="lazy"></span><span>GitHub</span></li>
+            </ul>
+          </div>
 
-        <div class="tool-group">
-          <h3>Vídeo programático, áudio e 3D</h3>
-          <ul class="tool-list" role="list">
-            <li id="ferramenta-remotion"><span class="tool-mark"><img src="assets/ferramentas/remotion.png" width="24" height="24" alt="" loading="lazy"></span><span>Remotion</span></li>
-            <li id="ferramenta-ffmpeg"><span class="tool-mark"><img src="assets/ferramentas/ffmpeg.ico" width="24" height="24" alt="" loading="lazy"></span><span>FFmpeg</span></li>
-            <li id="ferramenta-whisper"><span class="tool-mark"><img class="tool-mark-surface" src="assets/ferramentas/openai.svg" width="24" height="24" alt="" loading="lazy"></span><span>Whisper</span></li>
-            <li id="ferramenta-three-js-react"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/threejs.ico" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/threejs-dark.ico" width="24" height="24" alt="" loading="lazy"><img src="assets/ferramentas/react.png" width="24" height="24" alt="" loading="lazy"></span><span>Three.js / React</span></li>
-            <li id="ferramenta-blender"><span class="tool-mark"><img class="tool-mark-wide tool-mark-surface" src="assets/ferramentas/blender.svg" width="24" height="24" alt="" loading="lazy"></span><span>Blender</span></li>
-          </ul>
+          <div class="tool-group">
+            <h3>Vídeo programático, áudio e 3D</h3>
+            <ul class="tool-list" role="list">
+              <li id="ferramenta-remotion"><span class="tool-mark"><img src="assets/ferramentas/remotion.png" width="24" height="24" alt="" loading="lazy"></span><span>Remotion</span></li>
+              <li id="ferramenta-ffmpeg"><span class="tool-mark"><img src="assets/ferramentas/ffmpeg.ico" width="24" height="24" alt="" loading="lazy"></span><span>FFmpeg</span></li>
+              <li id="ferramenta-whisper"><span class="tool-mark"><img class="tool-mark-surface" src="assets/ferramentas/openai.svg" width="24" height="24" alt="" loading="lazy"></span><span>Whisper</span></li>
+              <li id="ferramenta-three-js-react"><span class="tool-mark"><img class="tool-mark-light" src="assets/ferramentas/threejs.ico" width="24" height="24" alt="" loading="lazy"><img class="tool-mark-dark" src="assets/ferramentas/threejs-dark.ico" width="24" height="24" alt="" loading="lazy"><img src="assets/ferramentas/react.png" width="24" height="24" alt="" loading="lazy"></span><span>Three.js / React</span></li>
+              <li id="ferramenta-blender"><span class="tool-mark"><img class="tool-mark-wide tool-mark-surface" src="assets/ferramentas/blender.svg" width="24" height="24" alt="" loading="lazy"></span><span>Blender</span></li>
+            </ul>
+          </div>
+          <div class="tool-group">
+            <h3>Interface e design</h3>
+            <ul class="tool-list" role="list">
+              <li id="ferramenta-motion"><span class="tool-mark"><img src="assets/ferramentas/motion.svg" width="24" height="24" alt="" loading="lazy"></span><span>Motion</span></li>
+              <li id="ferramenta-figma"><span class="tool-mark"><img src="assets/ferramentas/figma.svg" width="24" height="24" alt="" loading="lazy"></span><span>Figma</span></li>
+            </ul>
+          </div>
+          <div class="tool-group">
+            <h3>Automação, testes e gestão</h3>
+            <ul class="tool-list" role="list">
+              <li id="ferramenta-n8n"><span class="tool-mark"><img src="assets/ferramentas/n8n.svg" width="24" height="24" alt="" loading="lazy"></span><span>n8n</span></li>
+              <li id="ferramenta-postman"><span class="tool-mark"><img src="assets/ferramentas/postman.png" width="24" height="24" alt="" loading="lazy"></span><span>Postman</span></li>
+              <li id="ferramenta-vs-code"><span class="tool-mark"><img src="assets/ferramentas/vscode.png" width="24" height="24" alt="" loading="lazy"></span><span>VS Code</span></li>
+              <li id="ferramenta-clickup"><span class="tool-mark"><img src="assets/ferramentas/clickup.png" width="24" height="24" alt="" loading="lazy"></span><span>ClickUp</span></li>
+            </ul>
+          </div>
         </div>
-        <div class="tool-group">
-          <h3>Interface e design</h3>
-          <ul class="tool-list" role="list">
-            <li id="ferramenta-motion"><span class="tool-mark"><img src="assets/ferramentas/motion.svg" width="24" height="24" alt="" loading="lazy"></span><span>Motion</span></li>
-            <li id="ferramenta-figma"><span class="tool-mark"><img src="assets/ferramentas/figma.svg" width="24" height="24" alt="" loading="lazy"></span><span>Figma</span></li>
-          </ul>
-        </div>
-        <div class="tool-group">
-          <h3>Automação, testes e gestão</h3>
-          <ul class="tool-list" role="list">
-            <li id="ferramenta-n8n"><span class="tool-mark"><img src="assets/ferramentas/n8n.svg" width="24" height="24" alt="" loading="lazy"></span><span>n8n</span></li>
-            <li id="ferramenta-postman"><span class="tool-mark"><img src="assets/ferramentas/postman.png" width="24" height="24" alt="" loading="lazy"></span><span>Postman</span></li>
-            <li id="ferramenta-vs-code"><span class="tool-mark"><img src="assets/ferramentas/vscode.png" width="24" height="24" alt="" loading="lazy"></span><span>VS Code</span></li>
-            <li id="ferramenta-clickup"><span class="tool-mark"><img src="assets/ferramentas/clickup.png" width="24" height="24" alt="" loading="lazy"></span><span>ClickUp</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
-  <footer class="site-footer">
+  <footer id="contato" class="site-footer wrap">
     <div class="footer-panel glass glass--blur">
       <div class="footer-panel__row">
-        <a class="footer-name" href="/">Henrique Coelho<span>RIQ</span></a>
+        <a class="footer-name" href="#conteudo">Voltar ao topo ↑</a>
         <nav class="footer-panel__contact" aria-label="Links do rodapé">
           <a href="/curriculo/">Currículo</a>
-          <a href="/oi/">Ferramentas para celular</a>
-          <a href="/oficina/route-films/">Como fiz o editor de rotas</a>
-          <a href="mailto:dev@riq.ia.br">E-mail</a>
+          <a href="mailto:dev@riq.ia.br">dev@riq.ia.br</a>
           <a href="https://linkedin.com/in/henrique-coelho01/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/riq74" target="_blank" rel="noopener">GitHub</a>
           <a href="https://instagram.com/riq74_" target="_blank" rel="noopener">Instagram</a>
         </nav>
       </div>
@@ -694,10 +767,12 @@
   </footer>
 
   <script src="js/site.js" defer></script>
-  <script src="js/home-search.js" defer></script>
+  <script src="js/home-search.js?v=portfolio-1" defer></script>
   <script src="js/workbench-samples.js" defer></script>
   <script src="tipografia-de-rua/acervo/acervo.js" defer></script>
   <script src="js/workbench.js" defer></script>
-  <script src="js/galaxy.js" defer></script>
+  <script src="js/mesa.js?v=monitor1" defer></script>
+  <script src="js/monitor.js?v=3" defer></script>
+  <script type="module" src="js/ilha.js?v=placas-1"></script>
 </body>
 </html>

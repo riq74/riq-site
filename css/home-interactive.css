@@ -727,8 +727,8 @@ html:has(.home-search[open]) {
     inset: auto max(0.6rem, env(safe-area-inset-right, 0px)) max(0.55rem, env(safe-area-inset-bottom, 0px)) max(0.6rem, env(safe-area-inset-left, 0px));
     z-index: 58;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.85fr) minmax(0, 1fr);
-    gap: 0.25rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.86fr) minmax(0, 1.42fr) minmax(0, 0.76fr) minmax(0, 1.06fr);
+    gap: 0.2rem;
     padding: 0.32rem;
     border: 1px solid var(--glass-border-strong);
     border-radius: var(--radius-lg);
@@ -881,6 +881,26 @@ html[data-reduce-transparency] :is(.home, .site-inner) .mobile-dock {
 
 .site-inner .dock {
   padding-top: calc(0.85rem + env(safe-area-inset-top, 0px));
+}
+
+/* six nav items plus the back link: keep the brand as a mark until there is room */
+@media (min-width: 768px) and (max-width: 959.98px) {
+  .site-inner .brand {
+    padding: 0.4rem;
+  }
+
+  .site-inner .brand > span:not(.brand__mark) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .site-inner .dock__link {
+    padding-inline: 0.55rem;
+  }
 }
 
 .resume-actions {
